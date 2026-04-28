@@ -29,22 +29,21 @@ using namespace std;
 
 ///////////////////////////
 
-bool changeMode=false;
-int mode=0;
+bool changeMode=false; //activation ou non de changement de paramètre homographique
+int mode=0; //numéro de preset du paramètre homographique choisie
 
-PC paramH;
-vector<courbe> courbes;
-float valMaxDist=0.0;
-int courbeSelect=0;
-int pointSelect=0;
-bool courbeChange= false;
+PC paramH; //paramètre homographique
+vector<courbe> courbes; // contiens les courbes à tracer
+float valMaxDist=0.0; // valeur de la distace max entre  2 points dans une courbe
+int courbeSelect=0; //numéro de la courbe séléctionner
+int pointSelect=0; //point de la courbe Sélectionner
+bool courbeChange= false; // activation ou non du changement de selection d'une courbe
 //////////////////////////////////
 float alpha1=0.0;
 double Scal=36;
-float T=0.1;
-int courbeAparcourir=0;
-double trX=0.0,trY=0.0,dist=0.;//,trZ=0.0
-char presse;
+float T=0.0;
+double trX=0.0,trY=0.0,dist=0.;//,trZ=0.0 // pour ce déplacer sur le rendu
+char presse; // pour la souris
 int anglex,angley,x,y,xold,yold;
 
 /* Prototype des fonctions */
@@ -54,13 +53,13 @@ void reshape(int x,int y);
 void idle();
 void mouse(int bouton,int etat,int x,int y);
 void mousemotion(int x,int y);
+void init();
 
 //-************************************************************
 //
 //  Procedure avec mise en file des sommets des primitives
 //
 //-***********************************************************
-void init();
 
 int main(int argc,char **argv)
 {
@@ -151,7 +150,7 @@ void clavier(unsigned char touche,int x,int y)
 {
   switch (touche)
     {
-    case 'c' :
+    case 'c' : //pour activer/Désactiver le mode changement de courbe a modifier
       if(courbeChange==false){
         courbeChange=true;
         changeMode=false;
@@ -159,7 +158,7 @@ void clavier(unsigned char touche,int x,int y)
       else{
         courbeChange=false;
       }
-      printselectionEtat(courbeChange,courbeSelect,pointSelect);
+      printselectionEtat(courbeChange,courbeSelect,pointSelect); //affichage de l'état des selections
       break;
     case 'm' :
       if(changeMode==false){
@@ -169,22 +168,22 @@ void clavier(unsigned char touche,int x,int y)
       else{
         changeMode=false;
       }
-      printMode(changeMode,mode,alpha1,paramH.x,paramH.y,paramH.w);
+      printMode(changeMode,mode,alpha1,paramH.x,paramH.y,paramH.w); //affichage de l'état des selections
 
       break;
     case 'q' : /*la touche 'q' permet de quitter le programme */
         exit(0);
-    case '+' :
+    case '+' : //zoom
       dist+=0.5;
       Scal=Scal+0.5;
       glutPostRedisplay();
       break;
-    case '-' :
+    case '-' : // dézoom
       dist-=0.5;
       Scal=Scal-0.5;
       glutPostRedisplay();
       break;
-    case 'e' : trX+=0.25;  glutPostRedisplay();  break;
+    case 'e' : trX+=0.25;  glutPostRedisplay();  break; //pour se déplacer 
     case 's' : trX-=0.25;  glutPostRedisplay();  break;
     case 'd' : trY-=0.25;  glutPostRedisplay();  break;
     case 'f' : trY+=0.25;  glutPostRedisplay();  break;
@@ -194,18 +193,20 @@ void clavier(unsigned char touche,int x,int y)
 
     case 'a' : alpha1-=0.01;glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
     case 'A' : alpha1+=0.01;glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
+    
+  
+    //Pour le point de la courbe séléctionner
+    case 'x' : courbes[courbeSelect].points[pointSelect].x -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; //modifier coordonnées X
+    case 'X' : courbes[courbeSelect].points[pointSelect].x += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; 
 
-    case 'x' : courbes[courbeSelect].points[pointSelect].x -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
-    case 'X' : courbes[courbeSelect].points[pointSelect].x += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
-
-    case 'y' : courbes[courbeSelect].points[pointSelect].y -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
+    case 'y' : courbes[courbeSelect].points[pointSelect].y -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; //modifier coordonnées Y
     case 'Y' : courbes[courbeSelect].points[pointSelect].y += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
 
 
-    case 'w' : courbes[courbeSelect].points[pointSelect].w -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
+    case 'w' : courbes[courbeSelect].points[pointSelect].w -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; //modifier poid w
     case 'W' : courbes[courbeSelect].points[pointSelect].w += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
 
-    case '0' : changementCoubeGlobal(0);break;
+    case '0' : changementCoubeGlobal(0);break; // attribue la valeur appuyer selon les fonctions activer
     case '1' : changementCoubeGlobal(1);break;
     case '2' : changementCoubeGlobal(2);break;
     case '3' : changementCoubeGlobal(3);break;
@@ -279,23 +280,8 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 }
 
 
-//fonction ou les objets sont a definir
-void initCourbe(){
-  /*
-  float P0X=sqrt(2);
- float P1X=((sqrt(2)/2)-(sqrt(3)/3))*(3+sqrt(3));
- float P1Y=1+(1+sqrt(3))*(1-sqrt(2));
- float P2Y=-sqrt(3);
- courbe c;
- c.points.push_back({P0X, 1.0, 1.0});
- c.points.push_back({P1X, P1Y, 5.0});
- c.points.push_back({2.0, P2Y, 1.0});
+void initCourbe(){ // initialise les courbes 
  
- c.couleur.x=1.0;
- c.couleur.y=0.0;
- c.couleur.w=0.0;
- courbes.push_back(c);
-*/
 courbe c;
  c.points.push_back({1.0, 1.0, 1.0});
  c.points.push_back({0.0, 0.0, 1.0});
@@ -314,7 +300,7 @@ courbe c;
 
 void init()
 { 
-  initCourbe();
+  initCourbe(); //initialise les valeurs des points de contrôle des courbes
   double xO=0.,yO=0.,xI=1.,yI=0.,xJ=0.,yJ=1.;
   glNewList(1,GL_COMPILE_AND_EXECUTE); //liste numero 1 compile une seul fois puis reste statique
     openGL(xI,yI,1.,0.,0.,10.); //I
@@ -363,16 +349,18 @@ void affichage()
   glRotatef(180,0.0,1.0,0.0);
   glRotatef(180,1.0,0.0,0.0);
   glTranslatef(-trX,trY,0.);
+
+
   //glCallList(1); // appel de la liste numero 1
   //glCallList(2);   // appel de la liste numero 2
   //glCallList(3);   // courbe bézier normal
   //glCallList(4);   // courbe bézier massique
 
 
-  for (int i = 0; i < courbes.size(); i++)
-    traceBezierCPH(i,courbes,alpha1,paramH.x,paramH.y,paramH.w);
+  for (int i = 0; i < courbes.size(); i++) //trace toute les courbes
+    traceBezierCPH(i,courbes,alpha1,paramH.x,paramH.y,paramH.w); //avec la logique bézier massique avec changement de paramètre homographique
     //traceBezierMassique(i,courbes);
-  afficheT(T,courbeAparcourir,courbes); 
+  afficheT(T,courbeSelect,courbes); 
  glFlush(); 
   // On echange les buffers
   glutSwapBuffers();

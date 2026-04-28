@@ -1,6 +1,6 @@
 #include "calculeCourbe.h"
 
-PC bezier(float t, int indiceCourbe,vector<courbe> courbes)
+PC bezier(float t, int indiceCourbe,vector<courbe> courbes) //bézier avec casteljau
 {
     vector<PC> P = courbes[indiceCourbe].points;
 
@@ -17,7 +17,7 @@ PC bezier(float t, int indiceCourbe,vector<courbe> courbes)
     return P[0];
 }
 
-PC bezierMassique(float t, int indiceCourbe,vector<courbe> courbes)
+PC bezierMassique(float t, int indiceCourbe,vector<courbe> courbes) //bézier massqiue avec casteljau
 {
     vector<PC> P = courbes[indiceCourbe].points;
 
@@ -48,7 +48,7 @@ PC bezierMassique(float t, int indiceCourbe,vector<courbe> courbes)
     return P[0];
 }
 
-PC bezierCPH(float t, int indiceCourbe, vector<courbe> courbes)
+PC bezierCPH(float t, int indiceCourbe, vector<courbe> courbes) // bézier massique avec changement de paramètre homographique
 {
     vector<PC> P = courbes[indiceCourbe].points;
     int n = P.size();

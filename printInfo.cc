@@ -5,7 +5,7 @@ void printTest(){
     std::cout << "-test : " << std::endl;
 }
 
-void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){
+void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //affichage des états de sélection pour ne pas se perdre
     if(courbeChange==true){
       cout<<"Courbe selection : Activer "<<endl; 
     }
@@ -20,7 +20,7 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){
   
   }
 
-  void printMode(bool changeMode,int modeselect,float alpha1,float b,float c,float d){
+  void printMode(bool changeMode,int modeselect,float alpha1,float b,float c,float d){ //affichage des états de sélection pour ne pas se perdre
     if(changeMode==true){
       cout<<"preset selection : Activer"<<endl; 
     }
