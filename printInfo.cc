@@ -20,6 +20,21 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){
   
   }
 
+  void printMode(bool changeMode,int modeselect,float alpha1,float b,float c,float d){
+    if(changeMode==true){
+      cout<<"preset selection : Activer"<<endl; 
+    }
+    else{
+      cout<<"preset selection : Désactiver "<<endl; 
+  
+    }
+  
+    cout<<"preset selectionner : "<<modeselect<<" / perset selectionner : a = "<<alpha1<<"/ b = "<<b<<"/ c = "<<c<<"/ d = "<<d<<endl; 
+    glutPostRedisplay(); /* on demande un rafraichissement de l'affichage */
+
+  
+  }
+
   void afficheValPoint(int courbeSelect, int pointSelect,vector<courbe> courbes){
     cout<<"X : "<<courbes[courbeSelect].points[pointSelect].x<<" Y : "<<courbes[courbeSelect].points[pointSelect].y<<" W : "<<courbes[courbeSelect].points[pointSelect].w<<endl;
     glutPostRedisplay(); /* on demande un rafraichissement de l'affichage */

@@ -38,12 +38,10 @@ void traceBezier(int indiceCourbe,vector<courbe> courbes)
     tracePointsControle(indiceCourbe,courbes);
 }
 
-void traceBezierCPH(int indiceCourbe,vector<courbe> courbes,float alpha1)
+void traceBezierCPH(int indiceCourbe,vector<courbe> courbes,float alpha1 ,float b,float c,float d)
 {
     float a = alpha1;
-    float b = -1.0;
-    float c = 1.0;
-    float d = 0.0;
+
 
 
     glColor3f(1, 0, 1);

@@ -28,6 +28,7 @@ using namespace std;
 
 
 ///////////////////////////
+PC paramH;
 vector<courbe> courbes;
 float valMaxDist=0.0;
 int courbeSelect=0;
@@ -93,11 +94,15 @@ int main(int argc,char **argv)
   glutMainLoop();
   return 0;
 }
-
-
+bool changeMode=false;
+int mode=0;
 void changementCoubeGlobal(int indiceEnter){
   if(courbeChange==true){
     courbeSelect=indiceEnter;
+  }
+  else if(changeMode==true){
+    mode=indiceEnter;
+
   }
   else{
     pointSelect=indiceEnter;
@@ -115,11 +120,23 @@ void clavier(unsigned char touche,int x,int y)
     case 'c' :
       if(courbeChange==false){
         courbeChange=true;
+        changeMode=false;
       }
       else{
         courbeChange=false;
       }
       printselectionEtat(courbeChange,courbeSelect,pointSelect);
+      break;
+    case 'm' :
+      if(changeMode==false){
+        changeMode=true;
+        courbeChange=false;
+      }
+      else{
+        changeMode=false;
+      }
+      printMode(changeMode,mode,alpha1,paramH.x,paramH.y,paramH.w);
+
       break;
     case 'q' : /*la touche 'q' permet de quitter le programme */
         exit(0);
@@ -133,13 +150,13 @@ void clavier(unsigned char touche,int x,int y)
       Scal=Scal-0.5;
       glutPostRedisplay();
       break;
-    case 'f' : trX+=0.25;  glutPostRedisplay();  break;
+    case 'e' : trX+=0.25;  glutPostRedisplay();  break;
     case 's' : trX-=0.25;  glutPostRedisplay();  break;
-    case 'e' : trY-=0.25;  glutPostRedisplay();  break;
-    case 'd' : trY+=0.25;  glutPostRedisplay();  break;
+    case 'd' : trY-=0.25;  glutPostRedisplay();  break;
+    case 'f' : trY+=0.25;  glutPostRedisplay();  break;
 
-    case 't' : T-=0.01;if(T<0){if(courbeAparcourir==0){T=0;}else{courbeAparcourir-=1;T=1;}};glutPostRedisplay();cout<<"t :"<<T<<endl;break;
-    case 'T' : T+=0.01;if(T>1){if(courbeAparcourir==courbes.size()-1){T=1;}else{courbeAparcourir+=1;T=0;}};glutPostRedisplay();cout<<"t :"<<T<<endl;break;
+    case 't' : T-=0.01;glutPostRedisplay();cout<<"t :"<<T<<endl;break;
+    case 'T' : T+=0.01;glutPostRedisplay();cout<<"t :"<<T<<endl;break;
 
     case 'a' : alpha1-=0.01;glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
     case 'A' : alpha1+=0.01;glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
@@ -149,6 +166,7 @@ void clavier(unsigned char touche,int x,int y)
 
     case 'y' : courbes[courbeSelect].points[pointSelect].y -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
     case 'Y' : courbes[courbeSelect].points[pointSelect].y += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
+
 
     case 'w' : courbes[courbeSelect].points[pointSelect].w -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
     case 'W' : courbes[courbeSelect].points[pointSelect].w += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
@@ -225,7 +243,26 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 	  glVertex2f(x,y);	// coordonnees du point
 	glEnd();	// fin de glBegin
 }
+void initParamH(int mode){
+  if(mode==0){
+    paramH.x=-1.0;
+    paramH.y=1.0;
+    paramH.w=0.0;
+  }
+  else if(mode==1){
+    
+      paramH.x=alpha1+0.01;
+      paramH.y=1.0;
+      paramH.w=1.0;
+    
+  }
+  else{
+    paramH.x=-1.0;
+    paramH.y=1.0;
+    paramH.w=0.0;
+  }
 
+}
 
 //fonction ou les objets sont a definir
 void initCourbe(){
@@ -245,16 +282,16 @@ void initCourbe(){
  courbes.push_back(c);
 */
 courbe c;
- c.points.push_back({1.0, 1.0, 0.0});
+ c.points.push_back({1.0, 1.0, 1.0});
  c.points.push_back({0.0, 0.0, 1.0});
- c.points.push_back({1.0, -1.0, 0.0});
+ c.points.push_back({1.0, -1.0, 1.0});
  
  c.couleur.x=1.0;
  c.couleur.y=0.0;
  c.couleur.w=0.0;
  courbes.push_back(c);
   
-
+ initParamH(0);
   afficheLstPcCourbes(courbes);
 
 }
@@ -318,7 +355,7 @@ void affichage()
 
 
   for (int i = 0; i < courbes.size(); i++)
-    traceBezierCPH(i,courbes,alpha1);
+    traceBezierCPH(i,courbes,alpha1,paramH.x,paramH.y,paramH.w);
     //traceBezierMassique(i,courbes);
   afficheT(T,courbeAparcourir,courbes); 
  glFlush(); 
