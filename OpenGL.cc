@@ -28,6 +28,10 @@ using namespace std;
 
 
 ///////////////////////////
+
+bool changeMode=false;
+int mode=0;
+
 PC paramH;
 vector<courbe> courbes;
 float valMaxDist=0.0;
@@ -94,23 +98,53 @@ int main(int argc,char **argv)
   glutMainLoop();
   return 0;
 }
-bool changeMode=false;
-int mode=0;
+
+
+void initParamH(int mode){
+  if(mode==0){
+    paramH.x=-1.0;
+    paramH.y=1.0;
+    paramH.w=0.0;
+  }
+  else if(mode==1){
+    
+      paramH.x=1.0;
+      paramH.y=1.0;
+      paramH.w=0.0;
+    
+  }
+  else{
+    paramH.x=-1.0;
+    paramH.y=1.0;
+    paramH.w=0.0;
+  }
+
+}
+
 void changementCoubeGlobal(int indiceEnter){
+  cout<<"numéro entrée"<<indiceEnter<<endl;
+
   if(courbeChange==true){
     courbeSelect=indiceEnter;
+
   }
   else if(changeMode==true){
+    initParamH(indiceEnter);
     mode=indiceEnter;
+
 
   }
   else{
     pointSelect=indiceEnter;
+
   }
   printselectionEtat(courbeChange,courbeSelect,pointSelect);
+  printMode(changeMode,indiceEnter,alpha1,paramH.x,paramH.y,paramH.w);
+
 
 
 }
+
 
 
 void clavier(unsigned char touche,int x,int y)
@@ -243,26 +277,7 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 	  glVertex2f(x,y);	// coordonnees du point
 	glEnd();	// fin de glBegin
 }
-void initParamH(int mode){
-  if(mode==0){
-    paramH.x=-1.0;
-    paramH.y=1.0;
-    paramH.w=0.0;
-  }
-  else if(mode==1){
-    
-      paramH.x=alpha1+0.01;
-      paramH.y=1.0;
-      paramH.w=1.0;
-    
-  }
-  else{
-    paramH.x=-1.0;
-    paramH.y=1.0;
-    paramH.w=0.0;
-  }
 
-}
 
 //fonction ou les objets sont a definir
 void initCourbe(){
