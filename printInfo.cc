@@ -1,0 +1,39 @@
+#include "printInfo.h"
+
+
+void printTest(){
+    std::cout << "-test : " << std::endl;
+}
+
+void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){
+    if(courbeChange==true){
+      cout<<"Courbe selection : Activer "<<endl; 
+    }
+    else{
+      cout<<"Courbe selection : Désactiver "<<endl; 
+  
+    }
+  
+    cout<<"Courbe selectionner : "<<courbeSelect<<" / Point selectionner :"<<pointSelect<<endl; 
+    glutPostRedisplay(); /* on demande un rafraichissement de l'affichage */
+
+  
+  }
+
+  void afficheValPoint(int courbeSelect, int pointSelect,vector<courbe> courbes){
+    cout<<"X : "<<courbes[courbeSelect].points[pointSelect].x<<" Y : "<<courbes[courbeSelect].points[pointSelect].y<<" W : "<<courbes[courbeSelect].points[pointSelect].w<<endl;
+    glutPostRedisplay(); /* on demande un rafraichissement de l'affichage */
+  
+  }
+
+void afficheLstPcCourbes(vector<courbe> courbes){
+    for (int i = 0; i < courbes.size(); i++) {
+        cout << "Courbe " << i << endl;
+    
+        for (int j = 0; j < courbes[i].points.size(); j++) {
+          cout << courbes[i].points[j].x << ", "
+          << courbes[i].points[j].y << ", "
+          << courbes[i].points[j].w << endl;
+        }
+      }
+}
