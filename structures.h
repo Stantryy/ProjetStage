@@ -14,6 +14,12 @@ struct PC {
     float w;
 };
 
+struct PH {
+    float a;
+    float b,c,d;
+
+};
+
 struct courbe {
     std::vector<PC> points;
     PC couleur;

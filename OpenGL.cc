@@ -32,14 +32,16 @@ using namespace std;
 bool changeMode=false; //activation ou non de changement de paramètre homographique
 int mode=0; //numéro de preset du paramètre homographique choisie
 
-PC paramH; //paramètre homographique
+PH paramH; //paramètre homographique
 vector<courbe> courbes; // contiens les courbes à tracer
 float valMaxDist=0.0; // valeur de la distace max entre  2 points dans une courbe
 int courbeSelect=0; //numéro de la courbe séléctionner
 int pointSelect=0; //point de la courbe Sélectionner
 bool courbeChange= false; // activation ou non du changement de selection d'une courbe
 //////////////////////////////////
-float alpha1=0.0;
+float alpha1=1.0;
+float alphaQ=-alpha1;
+
 double Scal=36;
 float T=0.0;
 double trX=0.0,trY=0.0,dist=0.;//,trZ=0.0 // pour ce déplacer sur le rendu
@@ -101,21 +103,24 @@ int main(int argc,char **argv)
 
 void initParamH(int mode){
   if(mode==0){
-    paramH.x=-1.0;
-    paramH.y=1.0;
-    paramH.w=0.0;
+    paramH.a= alpha1;
+
+    paramH.b=-1.0;
+    paramH.c=1.0;
+    paramH.d=0.0;
   }
   else if(mode==1){
-    
-      paramH.x=1.0;
-      paramH.y=1.0;
-      paramH.w=0.0;
+    paramH.a= alpha1;
+    paramH.b=1.0;
+    paramH.c=1.0;
+    paramH.d=0.0;
     
   }
   else{
-    paramH.x=-1.0;
-    paramH.y=1.0;
-    paramH.w=0.0;
+    paramH.a= -alphaQ;
+    paramH.b=alpha1;
+    paramH.c=1.0;
+    paramH.d=1.0;
   }
 
 }
@@ -138,7 +143,7 @@ void changementCoubeGlobal(int indiceEnter){
 
   }
   printselectionEtat(courbeChange,courbeSelect,pointSelect);
-  printMode(changeMode,indiceEnter,alpha1,paramH.x,paramH.y,paramH.w);
+  printMode(changeMode,indiceEnter,paramH.a,paramH.b,paramH.c,paramH.d);
 
 
 
@@ -168,7 +173,8 @@ void clavier(unsigned char touche,int x,int y)
       else{
         changeMode=false;
       }
-      printMode(changeMode,mode,alpha1,paramH.x,paramH.y,paramH.w); //affichage de l'état des selections
+      printMode(changeMode,mode,paramH.a,paramH.b,paramH.c,paramH.d);
+
 
       break;
     case 'q' : /*la touche 'q' permet de quitter le programme */
@@ -191,8 +197,11 @@ void clavier(unsigned char touche,int x,int y)
     case 't' : T-=0.01;glutPostRedisplay();cout<<"t :"<<T<<endl;break;
     case 'T' : T+=0.01;glutPostRedisplay();cout<<"t :"<<T<<endl;break;
 
-    case 'a' : alpha1-=0.01;glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
-    case 'A' : alpha1+=0.01;glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
+    case 'a' : alpha1-=0.01;initParamH(mode);glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
+    case 'A' : alpha1+=0.01;initParamH(mode);glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
+
+    case 'z' : alphaQ-=0.01;initParamH(mode);glutPostRedisplay();cout<<"q :"<<alphaQ<<endl;break;
+    case 'Z' : alphaQ+=0.01;initParamH(mode);glutPostRedisplay();cout<<"Q :"<<alphaQ<<endl;break;
     
   
     //Pour le point de la courbe séléctionner
@@ -358,7 +367,7 @@ void affichage()
 
 
   for (int i = 0; i < courbes.size(); i++) //trace toute les courbes
-    traceBezierCPH(i,courbes,alpha1,paramH.x,paramH.y,paramH.w); //avec la logique bézier massique avec changement de paramètre homographique
+    traceBezierCPH(i,courbes,paramH.a,paramH.b,paramH.c,paramH.d); //avec la logique bézier massique avec changement de paramètre homographique
     //traceBezierMassique(i,courbes);
   afficheT(T,courbeSelect,courbes); 
  glFlush(); 
