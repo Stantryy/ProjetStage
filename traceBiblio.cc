@@ -38,9 +38,9 @@ void traceBezier(int indiceCourbe,vector<courbe> courbes)
     tracePointsControle(indiceCourbe,courbes);
 }
 
-void traceBezierCPH(int indiceCourbe,vector<courbe> courbes,float alpha1 ,float b,float c,float d) //trace bézier massique avec changement parametre homographique
+void traceBezierCPH(int indiceCourbe,vector<courbe> courbes,float alpha ,float b,float c,float d) //trace bézier massique avec changement parametre homographique
 {
-    float a = alpha1;
+    float a = alpha;
 
 
 
@@ -49,7 +49,7 @@ void traceBezierCPH(int indiceCourbe,vector<courbe> courbes,float alpha1 ,float 
 
     glBegin(GL_LINE_STRIP);
 
-    for (float u = 0.0; u < 0.99; u += 0.01){     
+    for (float u = 0.0; u <= 1; u += 0.01){     
         float t = h(u, a, b, c, d); 
 
         PC p = bezierCPH(t, indiceCourbe, courbes);

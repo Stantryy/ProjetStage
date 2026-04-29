@@ -72,6 +72,7 @@ PC bezierCPH(float t, int indiceCourbe, vector<courbe> courbes) // bézier massi
 
     // Retour en coordonnées cartésiennes
     PC res;
+
     res.x = H[0].x / H[0].w;
     res.y = H[0].y / H[0].w;
     res.w = 1.0;
@@ -79,11 +80,8 @@ PC bezierCPH(float t, int indiceCourbe, vector<courbe> courbes) // bézier massi
     return res;
 }
 
-float h(float u, float a, float b, float c, float d)
-{
+float h(float u, float a, float b, float c, float d){ // calcule du changement de paramètre homographique
+    float num = (a*(1-u) + b*u);
     float denom = c*(1-u) + d*u;
-
-    if (fabs(denom) < 1e-6) return 0.0; // sécurité
-
-    return (a*(1-u) + b*u) / denom;
+    return  (num/ denom);
 }
