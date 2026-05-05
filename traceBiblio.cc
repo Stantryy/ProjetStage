@@ -127,11 +127,6 @@ void afficheT(float t, int indiceCourbe,vector<courbe> courbes)
     PC pPlus  = bezierMassique(t + h,  indiceCourbe,courbes);
     float dt = 2.0f * h;
 
-    
-
-
-
-
     // ── Sphère (position) ────────────────────────────────────────────
     glColor3f(1, 0, 1);
     glPushMatrix();

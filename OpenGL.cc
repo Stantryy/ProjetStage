@@ -301,17 +301,6 @@ courbe c;
  c.couleur.w=0.0;
  courbes.push_back(c);
   
-/*
-  courbe c;
- c.points.push_back({0.0, 0.0, 1.0});
- c.points.push_back({0.0, 1.0, 1.0});
- c.points.push_back({1.0, 1.0, 1.0});
- c.points.push_back({1.0, -1.0, 1.0});
- 
- c.couleur.x=1.0;
- c.couleur.y=0.0;
- c.couleur.w=0.0;
- courbes.push_back(c);*/
  initParamH(0);
   afficheLstPcCourbes(courbes);
 
@@ -371,16 +360,13 @@ void affichage()
   glTranslatef(-trX,trY,0.);
 
 
-  //glCallList(1); // appel de la liste numero 1
-  //glCallList(2);   // appel de la liste numero 2
-  //glCallList(3);   // courbe bézier normal
-  //glCallList(4);   // courbe bézier massique
+  glCallList(1); // appel de la liste numero 1
+  glCallList(2);   // appel de la liste numero 2
 
 
   for (int i = 0; i < courbes.size(); i++) //trace toute les courbes
-    traceBezierCPH(i,courbes,paramH.a,paramH.b,paramH.c,paramH.d); //avec la logique bézier massique avec changement de paramètre homographique
-    //traceBezierMassique(i,courbes);
-  afficheT(T,courbeSelect,courbes); 
+    //traceBezierCPH(i,courbes,paramH.a,paramH.b,paramH.c,paramH.d); //avec la logique bézier massique avec changement de paramètre homographique
+  //afficheT(T,courbeSelect,courbes); 
  glFlush(); 
   // On echange les buffers
   glutSwapBuffers();
