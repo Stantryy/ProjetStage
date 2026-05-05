@@ -301,6 +301,17 @@ courbe c;
  c.couleur.w=0.0;
  courbes.push_back(c);
   
+/*
+  courbe c;
+ c.points.push_back({0.0, 0.0, 1.0});
+ c.points.push_back({0.0, 1.0, 1.0});
+ c.points.push_back({1.0, 1.0, 1.0});
+ c.points.push_back({1.0, -1.0, 1.0});
+ 
+ c.couleur.x=1.0;
+ c.couleur.y=0.0;
+ c.couleur.w=0.0;
+ courbes.push_back(c);*/
  initParamH(0);
   afficheLstPcCourbes(courbes);
 

@@ -44,19 +44,28 @@ void traceBezierCPH(int indiceCourbe,vector<courbe> courbes,float alpha ,float b
 
 
 
-    glColor3f(1, 0, 1);
     glLineWidth(2.0);
 
     glBegin(GL_LINE_STRIP);
 
-    for (float u = 0.0; u <= 1; u += 0.01){     
-        float t = h(u, a, b, c, d); 
+for (float u = 0.0; u <= 1; u += 0.01)
+{     
+    float t = h(u, a, b, c, d); 
+    //cout<<"t homographique : "<<t<<endl;
 
-        PC p = bezierCPH(t, indiceCourbe, courbes);
-        glVertex2f(p.x, p.y);
-    }
+    PC p = bezierCPH(t, indiceCourbe, courbes);
 
-    glEnd();
+    // couleur dépend de u
+    float r = u;
+    float g = 0.2f;
+    float bcol = 1.0f - u;
+
+    glColor3f(r, g, bcol);
+
+    glVertex2f(p.x, p.y);
+}
+
+glEnd();
     tracePointsControle(indiceCourbe,courbes);
 }
 
@@ -112,10 +121,11 @@ void afficheT(float t, int indiceCourbe,vector<courbe> courbes)
     const float h = 0.001f;
 
     PC p      = bezierMassique(t, indiceCourbe,courbes);
-    PC pMoins = bezierMassique(max(0.0f, t - h), indiceCourbe,courbes);
-    PC pPlus  = bezierMassique(min(1.0f, t + h), indiceCourbe,courbes);
 
-    float dt = min(1.0f, t + h) - max(0.0f, t - h);
+
+    PC pMoins = bezierMassique(t - h,  indiceCourbe,courbes);
+    PC pPlus  = bezierMassique(t + h,  indiceCourbe,courbes);
+    float dt = 2.0f * h;
 
     
 
