@@ -20,7 +20,7 @@ class PointMassique {
         Complexe getCW();
     
         PointMassique SommeMassique(PointMassique b);
-        PointMassique MultiplicationMassique(const PointMassique& b);
+        PointMassique MultiplicationMassique(const Complexe a);
 
     
     };

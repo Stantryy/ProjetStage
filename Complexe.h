@@ -19,6 +19,8 @@ public:
 
     Complexe Somme(Complexe b);
     Complexe Multiplication(const Complexe& b);
+    Complexe Soustraction(const Complexe& b);
+    Complexe Division(const Complexe& b);
     Complexe Conjugee();
 
     float Module();

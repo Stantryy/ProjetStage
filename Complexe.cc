@@ -45,5 +45,18 @@ float Complexe::Argument(){
 }
 
 bool Complexe::isNull(){
-    return (x == 0 && iy == 0);
+    return (x <= 0.0 && iy <= 0.0);
+}
+
+Complexe Complexe::Soustraction(const Complexe& b){
+    return Complexe(x - b.x, iy - b.iy);
+}
+
+Complexe Complexe::Division(const Complexe& b){
+    float denom = b.x*b.x + b.iy*b.iy;
+
+    return Complexe(
+        (x*b.x + iy*b.iy)/denom,
+        (iy*b.x - x*b.iy)/denom
+    );
 }
