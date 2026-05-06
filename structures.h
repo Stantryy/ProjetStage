@@ -1,6 +1,9 @@
 #ifndef STRUCTURES_H
 #define STRUCTURES_H
 
+
+#include "Complexe.h"
+
 #include <GL/glut.h>
 using namespace std;
 #include <vector>

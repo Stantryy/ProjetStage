@@ -1,58 +1,49 @@
 #include "Complexe.h"
 #include <iostream>
+#include <cmath>
 
-// Constructeur
-Complexe::Complexe(float x, float iy)
-    : x(x), iy(iy) {}
+Complexe::Complexe(float x, float iy) : x(x), iy(iy) {}
 
 void Complexe::afficher() const {
-    std::cout << x
-              << " + " 
-              << iy<<"i"
-              << std::endl;
+    std::cout << x;
+
+    if (iy >= 0)
+        std::cout << " + " << iy << "i";
+    else
+        std::cout << " - " << -iy << "i";
+
+    std::cout << std::endl;
 }
 
-void Complexe::setIY(float v) {
-    iy = v;
+void Complexe::setIY(float v) { iy = v; }
+float Complexe::getIY() { return iy; }
+
+void Complexe::setX(float v) { x = v; }
+float Complexe::getX() { return x; }
+
+Complexe Complexe::Somme(Complexe b){
+    return Complexe(x + b.x, iy + b.iy);
 }
 
-float Complexe::getIY(){
-    return iy;
+Complexe Complexe::Multiplication(const Complexe& b){
+    return Complexe(
+        x * b.x - iy * b.iy,
+        x * b.iy + iy * b.x
+    );
 }
 
-void Complexe::setX(float v) {
-    x = v;
+Complexe Complexe::Conjugee(){
+    return Complexe(x, -iy);
 }
 
-float Complexe::getX(){
-    return x;
+float Complexe::Module(){
+    return sqrt(x*x + iy*iy);
 }
 
-Complexe Complexe::Somme(Complexe a,Complexe b){
-    return Complexe(a.x+b.x,a.iy+b.iy);
+float Complexe::Argument(){
+    return atan2(iy, x);
 }
 
-Complexe Complexe::Multiplication(Complexe a,Complexe b){
-    return Complexe(a.x*b.x-a.iy*b.iy,
-                    a.x*b.iy+a.iy*b.x);
-}
-
-Complexe Complexe::Conjugee(Complexe a){
-    return Complexe(a.x,-a.iy);
-}
-
-float Complexe::Module(Complexe a){
-    return sqrt(a.x*a.x+a.iy*a.iy);
-}
-
-Complexe Complexe::Argument(Complexe a,Complexe b){
-    return atan2(a.iy,a.x);
-}
-bool Complexe::isNull(Complexe a){
-    if(a.iy<0){
-        return true;
-    }
-    else{
-        return false;
-    }
+bool Complexe::isNull(){
+    return (x == 0 && iy == 0);
 }

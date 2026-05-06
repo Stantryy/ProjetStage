@@ -76,8 +76,8 @@ int main(int argc,char **argv)
   glColor3f(0.0,0.0,0.0);
   glPointSize(2.0);
   glEnable(GL_DEPTH_TEST);
-
   printTest();
+
    glColor3f(0.0,0.0,0.0);
    //glEdgeFlag(GL_FALSE);
    glEdgeFlag(GL_TRUE);

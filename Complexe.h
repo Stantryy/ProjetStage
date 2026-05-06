@@ -1,36 +1,30 @@
 #ifndef COMPLEXE_H
 #define COMPLEXE_H
 
-#include <string>
-
 class Complexe {
 private:
     float x;
     float iy;
 
 public:
-    Complexe(float x ,float iy);
+    Complexe(float x = 0, float iy = 0);
 
     void afficher() const;
-    void setIY(float v);
-    float getIY();
+
     void setX(float v);
     float getX();
-    Complexe Complexe::Somme(Complexe a,Complexe b);
 
-    
-    Complexe Complexe::Multiplication(Complexe a,Complexe b);
+    void setIY(float v);
+    float getIY();
 
-    
-    Complexe Complexe::Conjugee(Complexe a);
+    Complexe Somme(Complexe b);
+    Complexe Multiplication(const Complexe& b);
+    Complexe Conjugee();
 
-    
-    float Complexe::Module(Complexe a);
+    float Module();
+    float Argument();
 
-    Complexe Complexe::Argument(Complexe a);
-
-    bool Complexe::isNull(Complexe a);
-
+    bool isNull();
 };
 
 #endif
