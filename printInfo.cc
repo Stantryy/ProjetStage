@@ -149,7 +149,7 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //a
   
   }
 
-  void printMode(bool changeMode,int modeselect,float alpha1,float b,float c,float d){ //affichage des états de sélection pour ne pas se perdre
+  void printMode(bool changeMode,int modeselect){ //affichage des états de sélection pour ne pas se perdre
     if(changeMode==true){
       cout<<"preset selection : Activer"<<endl; 
     }
@@ -158,7 +158,7 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //a
   
     }
   
-    cout<<"preset selectionner : "<<modeselect<<" / perset selectionner : a = "<<alpha1<<"/ b = "<<b<<"/ c = "<<c<<"/ d = "<<d<<endl; 
+    cout<<"preset selectionner : "<<modeselect<<endl; 
     glutPostRedisplay(); /* on demande un rafraichissement de l'affichage */
 
   
@@ -169,15 +169,3 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //a
     glutPostRedisplay(); /* on demande un rafraichissement de l'affichage */
   
   }
-
-void afficheLstPcCourbes(vector<courbe> courbes){
-    for (int i = 0; i < courbes.size(); i++) {
-        cout << "Courbe " << i << endl;
-    
-        for (int j = 0; j < courbes[i].points.size(); j++) {
-          cout << courbes[i].points[j].x << ", "
-          << courbes[i].points[j].y << ", "
-          << courbes[i].points[j].w << endl;
-        }
-      }
-}

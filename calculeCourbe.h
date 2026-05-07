@@ -7,4 +7,8 @@ PC bezier(float t, int indiceCourbe,vector<courbe> courbes);
 PC bezierMassique(float t, int indiceCourbe,vector<courbe> courbes);
 PC bezierCPH(float t, int indiceCourbe, vector<courbe> courbes);
 float h(float u, float a, float b, float c, float d);
+Complexe changementPHComplexe(float u, PHComplexe hc);
+
+PointMassique bezierComplexe(float t, int indiceCourbe, vector<courbeC> courbes);
+courbeC calculerQ(courbeC P,PHComplexe hc);
 #endif

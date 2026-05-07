@@ -11,5 +11,5 @@ void printTestMultiplicationPM();
 void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect);
 void afficheValPoint(int courbeSelect, int pointSelect,vector<courbe> courbes);
 void afficheLstPcCourbes(vector<courbe> courbes);
-void printMode(bool changeMode,int modeselect,float alpha1,float b,float c,float d);
+void printMode(bool changeMode,int modeselect);
 #endif

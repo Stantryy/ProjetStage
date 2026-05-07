@@ -3,6 +3,7 @@
 
 
 #include "Complexe.h"
+#include "PointMassique.h"
 
 #include <GL/glut.h>
 using namespace std;
@@ -23,8 +24,19 @@ struct PH {
 
 };
 
+struct PHComplexe {
+    Complexe a;
+    Complexe b,c,d;
+
+};
+
 struct courbe {
     std::vector<PC> points;
+    PC couleur;
+};
+
+struct courbeC {
+    std::vector<PointMassique> points;
     PC couleur;
 };
 

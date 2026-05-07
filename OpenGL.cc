@@ -25,22 +25,23 @@ using namespace std;
 #include "printInfo.h"
 #include "traceBiblio.h"
 
-
+////////////////////
+//complexe
+vector<courbeC> courbesComplexe; // contiens les courbes à tracer
+PHComplexe parametreHC;
 
 ///////////////////////////
 
 bool changeMode=false; //activation ou non de changement de paramètre homographique
 int mode=0; //numéro de preset du paramètre homographique choisie
 
-PH paramH; //paramètre homographique
-vector<courbe> courbes; // contiens les courbes à tracer
 float valMaxDist=0.0; // valeur de la distace max entre  2 points dans une courbe
 int courbeSelect=0; //numéro de la courbe séléctionner
 int pointSelect=0; //point de la courbe Sélectionner
 bool courbeChange= false; // activation ou non du changement de selection d'une courbe
 //////////////////////////////////
 float alpha1=1.0;
-float alphaQ=-alpha1;
+float alphaQ=-alpha1+0.5;
 
 double Scal=36;
 float T=0.0;
@@ -106,24 +107,28 @@ int main(int argc,char **argv)
 
 void initParamH(int mode){
   if(mode==0){
-    paramH.a= alpha1;
 
-    paramH.b=-1.0;
-    paramH.c=1.0;
-    paramH.d=0.0;
+
+    parametreHC.a=Complexe( alpha1,1.0);
+    parametreHC.b=Complexe( -1.0,1.0);
+    parametreHC.c=Complexe( 1.0,1.0);
+    parametreHC.d=Complexe( 0.0,1.0);
   }
   else if(mode==1){
-    paramH.a= alpha1;
-    paramH.b=1.0;
-    paramH.c=1.0;
-    paramH.d=0.0;
+
+    parametreHC.a=Complexe( alpha1,1.0);
+    parametreHC.b=Complexe( 1.0,1.0);
+    parametreHC.c=Complexe( 1.0,1.0);
+    parametreHC.d=Complexe( 0.0,1.0);
     
   }
   else{
-    paramH.a= -alphaQ;
-    paramH.b=alpha1;
-    paramH.c=1.0;
-    paramH.d=1.0;
+
+
+    parametreHC.a=Complexe( -alphaQ,1.0);
+    parametreHC.b=Complexe( alpha1,1.0);
+    parametreHC.c=Complexe( 1.0,1.0);
+    parametreHC.d=Complexe( 1.0,1.0);
   }
 
 }
@@ -146,7 +151,7 @@ void changementCoubeGlobal(int indiceEnter){
 
   }
   printselectionEtat(courbeChange,courbeSelect,pointSelect);
-  printMode(changeMode,indiceEnter,paramH.a,paramH.b,paramH.c,paramH.d);
+  printMode(changeMode,indiceEnter);
 
 
 
@@ -176,7 +181,7 @@ void clavier(unsigned char touche,int x,int y)
       else{
         changeMode=false;
       }
-      printMode(changeMode,mode,paramH.a,paramH.b,paramH.c,paramH.d);
+      printMode(changeMode,mode);
 
 
       break;
@@ -208,6 +213,7 @@ void clavier(unsigned char touche,int x,int y)
     
   
     //Pour le point de la courbe séléctionner
+    /*
     case 'x' : courbes[courbeSelect].points[pointSelect].x -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; //modifier coordonnées X
     case 'X' : courbes[courbeSelect].points[pointSelect].x += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; 
 
@@ -216,7 +222,7 @@ void clavier(unsigned char touche,int x,int y)
 
 
     case 'w' : courbes[courbeSelect].points[pointSelect].w -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; //modifier poid w
-    case 'W' : courbes[courbeSelect].points[pointSelect].w += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
+    case 'W' : courbes[courbeSelect].points[pointSelect].w += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; */
 
     case '0' : changementCoubeGlobal(0);break; // attribue la valeur appuyer selon les fonctions activer
     case '1' : changementCoubeGlobal(1);break;
@@ -292,21 +298,23 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 }
 
 
-void initCourbe(){ // initialise les courbes 
- 
-courbe c;
- c.points.push_back({1.0, 1.0, 1.0});
- c.points.push_back({0.0, 0.0, 1.0});
- c.points.push_back({1.0, -1.0, 1.0});
- 
- c.couleur.x=1.0;
- c.couleur.y=0.0;
- c.couleur.w=0.0;
- courbes.push_back(c);
-  
- initParamH(0);
-  afficheLstPcCourbes(courbes);
+void initCourbe() {
+  initParamH(0);
+  courbeC cc;
 
+  PointMassique p0(Complexe(1.0,  1.0), Complexe(1.0, 0.0));  // coord, poids
+  cc.points.push_back(p0);
+
+  PointMassique p1(Complexe(0.0,  0.0), Complexe(1.0, 5.0));
+  cc.points.push_back(p1);
+
+  PointMassique p2(Complexe(1.0, -1.0), Complexe(1.0, 0.0));
+  cc.points.push_back(p2);
+
+  cc.couleur.x = 1.0;
+  cc.couleur.y = 0.0;
+  cc.couleur.w = 0.0;
+  courbesComplexe.push_back(cc);
 }
 
 
@@ -314,29 +322,7 @@ void init()
 { 
   initCourbe(); //initialise les valeurs des points de contrôle des courbes
   double xO=0.,yO=0.,xI=1.,yI=0.,xJ=0.,yJ=1.;
-  glNewList(1,GL_COMPILE_AND_EXECUTE); //liste numero 1 compile une seul fois puis reste statique
-    openGL(xI,yI,1.,0.,0.,10.); //I
-    openGL(xJ,yJ,0.,0.5,0.,10.); //J
-    openGL(xO,yO,0.,0.,1.,15.);//O
-  glEndList();
-  glNewList(2,GL_COMPILE_AND_EXECUTE);  //liste numero 2
-    trace_segment(xO,yO,xI,yI,1.0,0.0,1.0,2.0); // on trace [OI]
-    trace_segment(xO,yO,xJ,yJ,1.0,0.50,0.0,2.0);// on trace [OJ]
-  glEndList();
-  glNewList(3,GL_COMPILE_AND_EXECUTE);  //liste numero 3
-  for (int i = 0; i < courbes.size(); i++)
-    traceBezier(i,courbes);
-  glEndList();
  
-  glNewList(4,GL_COMPILE_AND_EXECUTE);  //liste numero 4
-  for (int i = 0; i < courbes.size(); i++)
-    traceBezierMassique(i,courbes);
-  glEndList();
- 
-  glNewList(5,GL_COMPILE_AND_EXECUTE);  //liste numero 5
-     
-  glEndList();
-  glNewList(6,GL_COMPILE_AND_EXECUTE); //liste numero 6
       
   glEndList();
 
@@ -362,14 +348,9 @@ void affichage()
   glRotatef(180,1.0,0.0,0.0);
   glTranslatef(-trX,trY,0.);
 
+  for (int i = 0; i < courbesComplexe.size(); i++) //trace toute les courbes
+    traceBezierComplexe(i,courbesComplexe,parametreHC);
 
-  glCallList(1); // appel de la liste numero 1
-  glCallList(2);   // appel de la liste numero 2
-
-
-  for (int i = 0; i < courbes.size(); i++) //trace toute les courbes
-    //traceBezierCPH(i,courbes,paramH.a,paramH.b,paramH.c,paramH.d); //avec la logique bézier massique avec changement de paramètre homographique
-  //afficheT(T,courbeSelect,courbes); 
  glFlush(); 
   // On echange les buffers
   glutSwapBuffers();

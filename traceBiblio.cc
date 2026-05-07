@@ -1,121 +1,39 @@
 #include "printInfo.h"
 #include "traceBiblio.h"
 #include "calculeCourbe.h"
+#include "PointMassique.h"
 
-void tracePointsControle(int indiceCourbe,vector<courbe> courbes)
+
+void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PHComplexe parametreHC)
 {
-    vector<PC> P = courbes[indiceCourbe].points;
+    vector<PointMassique> PM = courbes[indiceCourbe].points;
 
     glColor3f(courbes[indiceCourbe].couleur.x,courbes[indiceCourbe].couleur.y,courbes[indiceCourbe].couleur.w);
-
-    for (int i = 0; i < P.size(); i++)
+    
+    for (int i = 0; i < PM.size(); i++)
     {
         glPushMatrix();
 
-        glTranslatef(P[i].x, P[i].y, 0.0);
+        glTranslatef(PM[i].getCP().getX(), PM[i].getCP().getIY(), 0.0);
 
         glutSolidSphere(0.05, 16, 16);
 
         glPopMatrix();
     }
-}
-
-void traceBezier(int indiceCourbe,vector<courbe> courbes)
-{
-
-    glColor3f(1, 0, 1);
-    glLineWidth(2.0);
-
-    glBegin(GL_LINE_STRIP);
-
-    for (float t = 0.0; t <= 1.0; t += 0.01)
+    courbeC Q = calculerQ(courbes[indiceCourbe], parametreHC);
+    
+    for (int i = 0; i < Q.points.size(); i++)
     {
-      PC p=bezier(t,indiceCourbe,courbes);
-        glVertex2f(p.x,p.y);
+        glColor3f(float(i/Q.points.size()), 0.0, 1.0); // bleu pour les Q
+        glPushMatrix();
+        glTranslatef(Q.points[i].getCP().getX(), Q.points[i].getCP().getIY(), 0.0);
+        glutSolidSphere(0.05, 16, 16);
+        glPopMatrix();
     }
 
-    glEnd();
-    tracePointsControle(indiceCourbe,courbes);
 }
 
-void traceBezierCPH(int indiceCourbe,vector<courbe> courbes,float alpha ,float b,float c,float d) //trace bézier massique avec changement parametre homographique
-{
-    float a = alpha;
-
-
-
-    glLineWidth(2.0);
-
-    glBegin(GL_LINE_STRIP);
-
-for (float u = 0.0; u <= 1; u += 0.01)
-{     
-    float t = h(u, a, b, c, d); 
-    //cout<<"t homographique : "<<t<<endl;
-
-    PC p = bezierCPH(t, indiceCourbe, courbes);
-
-    // couleur dépend de u
-    float r = u;
-    float g = 0.2f;
-    float bcol = 1.0f - u;
-
-    glColor3f(r, g, bcol);
-
-    glVertex2f(p.x, p.y);
-}
-
-glEnd();
-    tracePointsControle(indiceCourbe,courbes);
-}
-
-void traceBezierMassique(int indiceCourbe,vector<courbe> courbes)
-{
-    glLineWidth(2.0);
-    vector<PC> cacheCourbe;
-
-    cacheCourbe.clear();
-
-    for (float t = 0.0; t <= 1.0; t += 0.01)
-    {
-        cacheCourbe.push_back(bezierMassique(t, indiceCourbe,courbes));
-    }
-
-    float valMaxDist = 0.0;
-
-    // calcule distance max entre 2 point
-    for (size_t i = 1; i < cacheCourbe.size(); i++)
-    {
-        float dx = cacheCourbe[i].x - cacheCourbe[i-1].x;
-        float dy = cacheCourbe[i].y - cacheCourbe[i-1].y;
-        float D = sqrt(dx*dx + dy*dy);
-
-        valMaxDist = max(valMaxDist, D);
-    }
-
-    // 2e passage : affichage
-    glBegin(GL_LINE_STRIP);
-
-    for (size_t i = 0; i < cacheCourbe.size(); i++)
-    {
-        if (i > 0)
-        {
-            float dx = cacheCourbe[i].x - cacheCourbe[i-1].x;
-            float dy = cacheCourbe[i].y - cacheCourbe[i-1].y;
-            float D = sqrt(dx*dx + dy*dy);
-
-            float intensity = D / valMaxDist;
-            glColor3f(intensity, 0, 1.0 - intensity);
-        }
-
-        glVertex2f(cacheCourbe[i].x, cacheCourbe[i].y);
-    }
-
-    glEnd();
-
-    tracePointsControle(indiceCourbe,courbes);
-}
-
+/*
 void afficheT(float t, int indiceCourbe,vector<courbe> courbes)
 {
     const float h = 0.001f;
@@ -184,13 +102,25 @@ void afficheT(float t, int indiceCourbe,vector<courbe> courbes)
         glEnd();
     }
 }
+*/
 
-void trace_segment(double x0, double y0,double x1, double y1, double red, double green, double blue, double size)
+void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PHComplexe parametreHC)
 {
-        glColor3f(red,green,blue);//initialisation de la couleur
-	glLineWidth(size); // initialisation de la taille
-	glBegin(GL_LINES); // on trace un segment
-	  glVertex2f(x0,y0); // coordonnees du premier point
-    glVertex2f(x1,y1); // coordonnees du dernier point 
-	glEnd(); // fin de glBegin
+    glLineWidth(2.0);
+    glBegin(GL_LINE_STRIP);
+    glColor3f(courbes[indiceCourbe].couleur.x,courbes[indiceCourbe].couleur.y,courbes[indiceCourbe].couleur.w);
+
+    for (float u = 0.0; u <= 1; u += 0.01)
+    {
+        // Appliquer h(t) avant d'évaluer γ
+        Complexe t = changementPHComplexe(u, parametreHC);
+        float tx = t.getX(); // partie réelle de h(t)
+
+        PointMassique p = bezierComplexe(tx, indiceCourbe, courbes);
+        //p.afficher();
+        glVertex2f(p.getCP().getX(), p.getCP().getIY());
+    }
+    glEnd();
+    tracePointsControleComplexe(indiceCourbe,courbes,parametreHC);
+
 }

@@ -44,8 +44,9 @@ float Complexe::Argument(){
     return atan2(iy, x);
 }
 
-bool Complexe::isNull(){
-    return (x <= 0.0 && iy <= 0.0);
+// APRÈS (correct) : nul si le module est ~0
+bool Complexe::isNull() {
+    return (x*x + iy*iy) < 1e-9f;
 }
 
 Complexe Complexe::Soustraction(const Complexe& b){
