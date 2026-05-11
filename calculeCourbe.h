@@ -10,5 +10,6 @@ float h(float u, float a, float b, float c, float d);
 Complexe changementPHComplexe(float u, PHComplexe hc);
 
 PointMassique bezierComplexe(float t, int indiceCourbe, vector<courbeC> courbes);
+PointMassique bezierComplexe(float t,courbeC courbeQ);
 courbeC calculerQ(courbeC P,PHComplexe hc);
 #endif

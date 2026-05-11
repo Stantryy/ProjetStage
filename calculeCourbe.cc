@@ -27,6 +27,32 @@ PointMassique bezierComplexe(float t, int indiceCourbe, vector<courbeC> courbes)
         );
 }
 
+PointMassique bezierComplexe(float t,courbeC courbeQ)
+{
+    vector<PointMassique> P = courbeQ.points;
+
+    Complexe tC(t,0);
+    Complexe mt(1-t,0);
+
+    PointMassique A =
+        P[0].MultiplicationMassique(mt)
+        .SommeMassique(
+            P[1].MultiplicationMassique(tC)
+        );
+
+    PointMassique B =
+        P[1].MultiplicationMassique(mt)
+        .SommeMassique(
+            P[2].MultiplicationMassique(tC)
+        );
+
+    return
+        A.MultiplicationMassique(mt)
+        .SommeMassique(
+            B.MultiplicationMassique(tC)
+        );
+}
+
 Complexe changementPHComplexe(float u, PHComplexe hc){ // calcule du changement de paramètre homographique
     /*
     float num = (a*(1-u) + b*u);
@@ -69,6 +95,12 @@ courbeC calculerQ(courbeC P, PHComplexe hc) {
 
     courbeC result;
     result.couleur = P.couleur;
+    cout<<"Q :"<<endl;
+    Q0.afficher();
+    Q1.afficher();
+    Q2.afficher();
+    cout<<"////////////////////////::: fin Q :"<<endl;
+
     result.points = {Q0, Q1, Q2};
     return result;
 }

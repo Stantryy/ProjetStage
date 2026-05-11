@@ -301,7 +301,9 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 void initCourbe() {
   initParamH(0);
   courbeC cc;
+  PointMassique P0,P1,P2;
 
+/*
   PointMassique p0(Complexe(1.0,  1.0), Complexe(1.0, 0.0));  // coord, poids
   cc.points.push_back(p0);
 
@@ -314,7 +316,76 @@ void initCourbe() {
   cc.couleur.x = 1.0;
   cc.couleur.y = 0.0;
   cc.couleur.w = 0.0;
+  
+  P0=PointMassique(
+    Complexe(std::sqrt(2), 1.0),
+    Complexe(1.0, 0.0)
+  );
+
+  P2=PointMassique(
+    Complexe(2.0 / -std::sqrt(3), 1.0),
+    Complexe(1.0, 0.0)
+  );
+
+  float w1 = std::sqrt(
+    2*std::sqrt(3) + 4*std::sqrt(2) + 2
+  ) / 2.0;
+
+  P1=PointMassique(
+    Complexe(
+        ((std::sqrt(2)/2.0) - (std::sqrt(3)/3.0))*(3+std::sqrt(3)),
+        1 + (1+std::sqrt(3))*(1-std::sqrt(2))
+    ),
+    Complexe(w1,0)
+  );
+
+  P0.afficher();
+  P1.afficher();
+  P2.afficher();
+
+  cc.couleur.x = 1.0;
+  cc.couleur.y = 0.0;
+  cc.couleur.w = 0.0;
+  cc.points.push_back(P0);
+  cc.points.push_back(P1);
+  cc.points.push_back(P2);
   courbesComplexe.push_back(cc);
+  cc.points.clear();
+  */
+
+  P0=PointMassique(
+    Complexe(1.0, 1.0),
+    Complexe(0.0, 0.0)
+  );
+
+
+  P1=PointMassique(
+    Complexe(0.0,0.0),
+    Complexe(1.0,0.0)
+  );
+
+  P2=PointMassique(
+    Complexe(1.0, -1.0),
+    Complexe(0.0, 0.0)
+  );
+
+ 
+
+  P0.afficher();
+  P1.afficher();
+  P2.afficher();
+
+  cc.couleur.x = 0.0;
+  cc.couleur.y = 1.0;
+  cc.couleur.w = 0.0;
+  cc.points.push_back(P0);
+  cc.points.push_back(P1);
+  cc.points.push_back(P2);
+
+
+  courbesComplexe.push_back(cc);
+  cc.points.clear();
+
 }
 
 

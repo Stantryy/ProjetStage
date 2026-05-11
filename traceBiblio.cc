@@ -22,9 +22,10 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PHCom
     }
     courbeC Q = calculerQ(courbes[indiceCourbe], parametreHC);
     
+    
     for (int i = 0; i < Q.points.size(); i++)
     {
-        glColor3f(float(i/Q.points.size()), 0.0, 1.0); // bleu pour les Q
+        glColor3f(float(i) / float(Q.points.size()), 0.0, 1.0);
         glPushMatrix();
         glTranslatef(Q.points[i].getCP().getX(), Q.points[i].getCP().getIY(), 0.0);
         glutSolidSphere(0.05, 16, 16);

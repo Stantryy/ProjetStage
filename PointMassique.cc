@@ -35,7 +35,7 @@ PointMassique PointMassique::SommeMassique(PointMassique b)
         );
     }
     else if (denom.isNull()) {
-        Complexe vectNM = cp.Soustraction(b.getCP());
+        Complexe vectNM = b.getCP().Soustraction(cp);
         return PointMassique(
             w1.Multiplication(vectNM),
             Complexe(0,0)
