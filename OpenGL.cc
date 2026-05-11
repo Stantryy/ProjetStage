@@ -122,6 +122,14 @@ void initParamH(int mode){
     parametreHC.d=Complexe( 0.0,1.0);
     
   }
+  else if(mode==2){
+
+    parametreHC.a=Complexe( -alphaQ,1.0);
+    parametreHC.b=Complexe( alpha1,1.0);
+    parametreHC.c=Complexe( -1.0,1.0);
+    parametreHC.d=Complexe( 0.0,1.0);
+    
+  }
   else{
 
 
@@ -205,11 +213,11 @@ void clavier(unsigned char touche,int x,int y)
     case 't' : T-=0.01;glutPostRedisplay();cout<<"t :"<<T<<endl;break;
     case 'T' : T+=0.01;glutPostRedisplay();cout<<"t :"<<T<<endl;break;
 
-    case 'a' : alpha1-=0.01;initParamH(mode);glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
-    case 'A' : alpha1+=0.01;initParamH(mode);glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
+    case 'a' : alpha1-=0.1;initParamH(mode);glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
+    case 'A' : alpha1+=0.1;initParamH(mode);glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
 
-    case 'z' : alphaQ-=0.01;initParamH(mode);glutPostRedisplay();cout<<"q :"<<alphaQ<<endl;break;
-    case 'Z' : alphaQ+=0.01;initParamH(mode);glutPostRedisplay();cout<<"Q :"<<alphaQ<<endl;break;
+    case 'z' : alphaQ-=0.1;initParamH(mode);glutPostRedisplay();cout<<"q :"<<alphaQ<<endl;break;
+    case 'Z' : alphaQ+=0.1;initParamH(mode);glutPostRedisplay();cout<<"Q :"<<alphaQ<<endl;break;
     
   
     //Pour le point de la courbe séléctionner

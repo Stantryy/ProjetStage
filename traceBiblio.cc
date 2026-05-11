@@ -111,11 +111,12 @@ void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PHComplexe p
     glBegin(GL_LINE_STRIP);
     glColor3f(courbes[indiceCourbe].couleur.x,courbes[indiceCourbe].couleur.y,courbes[indiceCourbe].couleur.w);
 
-    for (float u = 0.0; u <= 1; u += 0.01)
+    for (float u = 0.0; u <= 1; u += 0.001)
     {
         // Appliquer h(t) avant d'évaluer γ
         Complexe t = changementPHComplexe(u, parametreHC);
         float tx = t.getX(); // partie réelle de h(t)
+        //cout<<"IY : "<<t.getIY()<<endl;
 
         PointMassique p = bezierComplexe(tx, indiceCourbe, courbes);
         //p.afficher();
