@@ -53,19 +53,16 @@ PointMassique bezierComplexe(float t,courbeC courbeQ)
         );
 }
 
-Complexe changementPHComplexe(float u, PHComplexe hc){ // calcule du changement de paramètre homographique
-    /*
-    float num = (a*(1-u) + b*u);
-    float denom = c*(1-u) + d*u;
-    return  (num/ denom);*/
-    Complexe num=(hc.a.Multiplication(Complexe(1-u,0.0))).Somme(hc.b.Multiplication(Complexe(u,0.0)));
-    Complexe denom = (hc.c.Multiplication(Complexe(1-u,0.0))).Somme(hc.d.Multiplication(Complexe(u,0.0)));
+float changementPHComplexe(float u, PH hc){ // calcule du changement de paramètre homographique
+    
+    float num = (hc.a*(1-u) + hc.b*u);
+    float denom = hc.c*(1-u) + hc.d*u;
+    return  (num/ denom);
 
-   return num.Division(denom);
 }
 
-courbeC calculerQ(courbeC P, PHComplexe hc) {
-    Complexe a = hc.a, b = hc.b, c = hc.c, d = hc.d;
+courbeC calculerQ(courbeC P, PH hc) {
+    Complexe a = Complexe(hc.a,0.0), b = Complexe(hc.b,0.0),c = Complexe(hc.c,0.0),d = Complexe(hc.d,0.0);
 
     Complexe ca = c.Somme(a.Multiplication(Complexe(-1, 0)));  // c - a
     Complexe db = d.Somme(b.Multiplication(Complexe(-1, 0)));  // d - b

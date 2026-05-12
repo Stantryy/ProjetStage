@@ -28,7 +28,8 @@ using namespace std;
 ////////////////////
 //complexe
 vector<courbeC> courbesComplexe; // contiens les courbes à tracer
-PHComplexe parametreHC;
+PH parametreHC;
+PointMassique P0,P1,P2;
 
 ///////////////////////////
 
@@ -106,37 +107,22 @@ int main(int argc,char **argv)
 
 
 void initParamH(int mode){
+  float w=P1.getCW().getX();
   if(mode==0){
 
 
-    parametreHC.a=Complexe( alpha1,1.0);
-    parametreHC.b=Complexe( -1.0,1.0);
-    parametreHC.c=Complexe( 1.0,1.0);
-    parametreHC.d=Complexe( 0.0,1.0);
-  }
-  else if(mode==1){
+    parametreHC.a= w;
+    parametreHC.b= 1.0-w;
+    parametreHC.c= 1.0;
+    parametreHC.d= 1.0;
 
-    parametreHC.a=Complexe( alpha1,1.0);
-    parametreHC.b=Complexe( 1.0,1.0);
-    parametreHC.c=Complexe( 1.0,1.0);
-    parametreHC.d=Complexe( 0.0,1.0);
-    
-  }
-  else if(mode==2){
-
-    parametreHC.a=Complexe( -alphaQ,1.0);
-    parametreHC.b=Complexe( alpha1,1.0);
-    parametreHC.c=Complexe( -1.0,1.0);
-    parametreHC.d=Complexe( 0.0,1.0);
-    
   }
   else{
 
-
-    parametreHC.a=Complexe( -alphaQ,1.0);
-    parametreHC.b=Complexe( alpha1,1.0);
-    parametreHC.c=Complexe( 1.0,1.0);
-    parametreHC.d=Complexe( 1.0,1.0);
+    parametreHC.a= 1.0;
+    parametreHC.b= 0.0;
+    parametreHC.c= 1.0;
+    parametreHC.d= 1.0;
   }
 
 }
@@ -307,35 +293,16 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 
 
 void initCourbe() {
-  initParamH(0);
+
   courbeC cc;
-  PointMassique P0,P1,P2;
 
-/*
-  PointMassique p0(Complexe(1.0,  1.0), Complexe(1.0, 0.0));  // coord, poids
-  cc.points.push_back(p0);
 
-  PointMassique p1(Complexe(0.0,  0.0), Complexe(1.0, 5.0));
-  cc.points.push_back(p1);
-
-  PointMassique p2(Complexe(1.0, -1.0), Complexe(1.0, 0.0));
-  cc.points.push_back(p2);
-
-  cc.couleur.x = 1.0;
-  cc.couleur.y = 0.0;
-  cc.couleur.w = 0.0;
-  
   P0=PointMassique(
     Complexe(std::sqrt(2), 1.0),
     Complexe(1.0, 0.0)
   );
 
-  P2=PointMassique(
-    Complexe(2.0 / -std::sqrt(3), 1.0),
-    Complexe(1.0, 0.0)
-  );
-
-  float w1 = std::sqrt(
+    float w1 = std::sqrt(
     2*std::sqrt(3) + 4*std::sqrt(2) + 2
   ) / 2.0;
 
@@ -347,6 +314,13 @@ void initCourbe() {
     Complexe(w1,0)
   );
 
+  P2=PointMassique(
+    Complexe(2.0 , -std::sqrt(3)),
+    Complexe(1.0, 0.0)
+  );
+
+
+
   P0.afficher();
   P1.afficher();
   P2.afficher();
@@ -359,41 +333,8 @@ void initCourbe() {
   cc.points.push_back(P2);
   courbesComplexe.push_back(cc);
   cc.points.clear();
-  */
-
-  P0=PointMassique(
-    Complexe(1.0, 1.0),
-    Complexe(0.0, 0.0)
-  );
-
-
-  P1=PointMassique(
-    Complexe(0.0,0.0),
-    Complexe(1.0,0.0)
-  );
-
-  P2=PointMassique(
-    Complexe(1.0, -1.0),
-    Complexe(0.0, 0.0)
-  );
-
- 
-
-  P0.afficher();
-  P1.afficher();
-  P2.afficher();
-
-  cc.couleur.x = 0.0;
-  cc.couleur.y = 1.0;
-  cc.couleur.w = 0.0;
-  cc.points.push_back(P0);
-  cc.points.push_back(P1);
-  cc.points.push_back(P2);
-
-
-  courbesComplexe.push_back(cc);
-  cc.points.clear();
-
+  
+  initParamH(0);
 }
 
 

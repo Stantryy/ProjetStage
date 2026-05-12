@@ -4,7 +4,7 @@
 #include "PointMassique.h"
 
 
-void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PHComplexe parametreHC)
+void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH parametreHC)
 {
     vector<PointMassique> PM = courbes[indiceCourbe].points;
 
@@ -31,6 +31,22 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PHCom
         glutSolidSphere(0.05, 16, 16);
         glPopMatrix();
     }
+
+    glLineWidth(2.0);
+    glBegin(GL_LINE_STRIP);
+    glColor3f(0.0,0.0,1.0 );
+
+    for (float u = 0.0; u <= 1; u += 0.001)
+    {
+        // Appliquer h(t) avant d'évaluer γ
+        float t = changementPHComplexe(u, parametreHC);
+
+        PointMassique p = bezierComplexe(t, Q);
+        //p.afficher();
+        glVertex2f(p.getCP().getX(), p.getCP().getIY());
+    }
+    glEnd();
+
 
 }
 
@@ -105,7 +121,7 @@ void afficheT(float t, int indiceCourbe,vector<courbe> courbes)
 }
 */
 
-void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PHComplexe parametreHC)
+void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametreHC)
 {
     glLineWidth(2.0);
     glBegin(GL_LINE_STRIP);
@@ -114,11 +130,10 @@ void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PHComplexe p
     for (float u = 0.0; u <= 1; u += 0.001)
     {
         // Appliquer h(t) avant d'évaluer γ
-        Complexe t = changementPHComplexe(u, parametreHC);
-        float tx = t.getX(); // partie réelle de h(t)
-        //cout<<"IY : "<<t.getIY()<<endl;
+        float t = changementPHComplexe(u, parametreHC);
 
-        PointMassique p = bezierComplexe(tx, indiceCourbe, courbes);
+
+        PointMassique p = bezierComplexe(t, indiceCourbe, courbes);
         //p.afficher();
         glVertex2f(p.getCP().getX(), p.getCP().getIY());
     }
