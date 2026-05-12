@@ -1,7 +1,7 @@
 #include "calculeCourbe.h"
 #include "structures.h"
 
-PointMassique bezierComplexe(float t, int indiceCourbe, vector<courbeC> courbes)
+PointMassique bezierComplexeReel(float t, int indiceCourbe, vector<courbeC> courbes)
 {
     vector<PointMassique> P = courbes[indiceCourbe].points;
 
@@ -24,6 +24,32 @@ PointMassique bezierComplexe(float t, int indiceCourbe, vector<courbeC> courbes)
         A.MultiplicationMassique(mt)
         .SommeMassique(
             B.MultiplicationMassique(tC)
+        );
+}
+
+PointMassique bezierComplexe(Complexe t, int indiceCourbe, vector<courbeC> courbes)
+{
+    vector<PointMassique> P = courbes[indiceCourbe].points;
+
+
+    Complexe mt = Complexe(1,0).Soustraction(t);
+
+    PointMassique A =
+        P[0].MultiplicationMassique(mt)
+        .SommeMassique(
+            P[1].MultiplicationMassique(t)
+        );
+
+    PointMassique B =
+        P[1].MultiplicationMassique(mt)
+        .SommeMassique(
+            P[2].MultiplicationMassique(t)
+        );
+
+    return
+        A.MultiplicationMassique(mt)
+        .SommeMassique(
+            B.MultiplicationMassique(t)
         );
 }
 

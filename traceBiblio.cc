@@ -105,7 +105,7 @@ void afficheT(float t, int indiceCourbe,vector<courbe> courbes)
 }
 */
 
-void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PHComplexe parametreHC)
+void traceBezierComplexeReel(int indiceCourbe, vector<courbeC> courbes, PHComplexe parametreHC)
 {
     glLineWidth(2.0);
     glBegin(GL_LINE_STRIP);
@@ -119,6 +119,27 @@ void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PHComplexe p
         //cout<<"IY : "<<t.getIY()<<endl;
 
         PointMassique p = bezierComplexe(tx, indiceCourbe, courbes);
+        //p.afficher();
+        glVertex2f(p.getCP().getX(), p.getCP().getIY());
+    }
+    glEnd();
+    tracePointsControleComplexe(indiceCourbe,courbes,parametreHC);
+
+}
+
+void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PHComplexe parametreHC)
+{
+    glLineWidth(2.0);
+    glBegin(GL_LINE_STRIP);
+    glColor3f(courbes[indiceCourbe].couleur.x,courbes[indiceCourbe].couleur.y,courbes[indiceCourbe].couleur.w);
+
+    for (float u = 0.0; u <= 1; u += 0.001)
+    {
+        // Appliquer h(t) avant d'évaluer γ
+        Complexe t = changementPHComplexe(u, parametreHC);
+        //cout<<"IY : "<<t.getIY()<<endl;
+
+        PointMassique p = bezierComplexe(t, indiceCourbe, courbes);
         //p.afficher();
         glVertex2f(p.getCP().getX(), p.getCP().getIY());
     }

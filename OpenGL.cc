@@ -108,7 +108,6 @@ int main(int argc,char **argv)
 void initParamH(int mode){
   if(mode==0){
 
-
     parametreHC.a=Complexe( alpha1,1.0);
     parametreHC.b=Complexe( -1.0,1.0);
     parametreHC.c=Complexe( 1.0,1.0);
@@ -131,7 +130,6 @@ void initParamH(int mode){
     
   }
   else{
-
 
     parametreHC.a=Complexe( -alphaQ,1.0);
     parametreHC.b=Complexe( alpha1,1.0);
