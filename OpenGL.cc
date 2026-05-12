@@ -319,11 +319,13 @@ void initCourbe() {
     Complexe(1.0, 0.0)
   );
 
+  cout<<"//////////////////////////////////////////"<<endl;
 
-
+  cout<<"Point :"<<endl;
   P0.afficher();
   P1.afficher();
   P2.afficher();
+  cout<<"//////////////////////////////////////////"<<endl;
 
   cc.couleur.x = 1.0;
   cc.couleur.y = 0.0;

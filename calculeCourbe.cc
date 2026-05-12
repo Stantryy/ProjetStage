@@ -92,7 +92,7 @@ courbeC calculerQ(courbeC P, PH hc) {
 
     courbeC result;
     result.couleur = P.couleur;
-    cout<<"Q :"<<endl;
+    cout<<"Debut Q :"<<endl;
     Q0.afficher();
     Q1.afficher();
     Q2.afficher();
