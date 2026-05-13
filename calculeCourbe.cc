@@ -53,10 +53,14 @@ PointMassique bezierComplexe(float t,courbeC courbeQ)
         );
 }
 
-float changementPHComplexe(float u, PH hc){ // calcule du changement de paramètre homographique
+float changementPH(float u, PH hc){ // calcule du changement de paramètre homographique
     
     float num = (hc.a*(1-u) + hc.b*u);
     float denom = hc.c*(1-u) + hc.d*u;
+
+    if (fabs(denom) < 1e-6)
+    return 0.0f;
+    
     return  (num/ denom);
 
 }

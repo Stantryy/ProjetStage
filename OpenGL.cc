@@ -78,10 +78,10 @@ int main(int argc,char **argv)
   glColor3f(0.0,0.0,0.0);
   glPointSize(2.0);
   glEnable(GL_DEPTH_TEST);
-
-  printTest();
-  printTestSommePM();
-  printTestMultiplicationPM();
+  //printTest();
+  //printTestSommePM();
+  //printTestMultiplicationPM();
+  //printCalculCourbe();
 
    glColor3f(0.0,0.0,0.0);
    //glEdgeFlag(GL_FALSE);
@@ -107,13 +107,15 @@ int main(int argc,char **argv)
 
 
 void initParamH(int mode){
-  float w=P1.getCW().getX();
+  float w1= P1.getCW().getX();
+  float w2= P2.getCW().getX();
   if(mode==0){
 
 
-    parametreHC.a= w;
-    parametreHC.b= 1.0-w;
-    parametreHC.c= 1.0;
+
+    parametreHC.a=(1-w1-sqrt(w1*w1-w2))/(1-2*w1+w2);
+    parametreHC.b=(1-w1+sqrt(w1*w1-w2))/(1-2*w1+w2);
+    parametreHC.c= 1.0;     
     parametreHC.d= 1.0;
 
   }

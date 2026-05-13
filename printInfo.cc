@@ -169,3 +169,313 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //a
     glutPostRedisplay(); /* on demande un rafraichissement de l'affichage */
   
   }
+
+  void printCalculCourbe()
+  {
+      vector<courbeC> courbesComplexe;
+      PH parametreHC;
+  
+      PointMassique P0, P1, P2;
+      courbeC cc;
+  
+      cout << "\n==================================================" << endl;
+      cout << "        INITIALISATION DES POINTS MASSIQUES       " << endl;
+      cout << "==================================================\n" << endl;
+  
+      P0 = PointMassique(
+          Complexe(std::sqrt(2), 1.0),
+          Complexe(1.0, 0.0)
+      );
+  
+      float poidsP1 = std::sqrt(
+          2 * std::sqrt(3) + 4 * std::sqrt(2) + 2
+      ) / 2.0;
+  
+      P1 = PointMassique(
+          Complexe(
+              ((std::sqrt(2) / 2.0) - (std::sqrt(3) / 3.0)) * (3 + std::sqrt(3)),
+              1 + (1 + std::sqrt(3)) * (1 - std::sqrt(2))
+          ),
+          Complexe(poidsP1, 0)
+      );
+  
+      P2 = PointMassique(
+          Complexe(2.0, -std::sqrt(3)),
+          Complexe(1.0, 0.0)
+      );
+  
+      cout << "P0 :" << endl;
+      P0.afficher();
+  
+      cout << "\nP1 :" << endl;
+      P1.afficher();
+  
+      cout << "\nP2 :" << endl;
+      P2.afficher();
+  
+      cout << "\n==================================================" << endl;
+      cout << "        CREATION DE LA COURBE INITIALE            " << endl;
+      cout << "==================================================\n" << endl;
+  
+      cc.couleur.x = 1.0;
+      cc.couleur.y = 0.0;
+      cc.couleur.w = 0.0;
+  
+      cc.points.push_back(P0);
+      cc.points.push_back(P1);
+      cc.points.push_back(P2);
+  
+      courbesComplexe.push_back(cc);
+  
+      cout << "Courbe créée avec 3 points de contrôle." << endl;
+  
+      cout << "\n==================================================" << endl;
+      cout << "      CALCUL DES PARAMETRES HOMOGRAPHIQUES        " << endl;
+      cout << "==================================================\n" << endl;
+  
+      float w1 = P1.getCW().getX();
+      float w2 = P2.getCW().getX();
+  
+      cout << "w1 = " << w1 << endl;
+      cout << "w2 = " << w2 << endl;
+  
+      float discriminant = w1 * w1 - w2;
+  
+      cout << "\nDiscriminant :" << endl;
+      cout << "w1² - w2 = "
+           << w1 << "^2 - " << w2
+           << " = " << discriminant << endl;
+  
+      float racineDiscriminant = sqrt(discriminant);
+  
+      cout << "sqrt(w1² - w2) = "
+           << racineDiscriminant << endl;
+  
+      float denominateur = (1 - 2 * w1 + w2);
+  
+      cout << "\nDénominateur commun :" << endl;
+      cout << "1 - 2*w1 + w2 = "
+           << denominateur << endl;
+  
+      parametreHC.a =
+          (1 - w1 + racineDiscriminant) / denominateur;
+  
+      parametreHC.b =
+          (1 - w1 - racineDiscriminant) / denominateur;
+  
+      parametreHC.c = 1.0;
+      parametreHC.d = 1.0;
+  
+      cout << "\nParamètres homographiques :" << endl;
+      cout << "a = " << parametreHC.a << endl;
+      cout << "b = " << parametreHC.b << endl;
+      cout << "c = " << parametreHC.c << endl;
+      cout << "d = " << parametreHC.d << endl;
+  
+      cout << "\n==================================================" << endl;
+      cout << "      CONVERSION EN COMPLEXES                     " << endl;
+      cout << "==================================================\n" << endl;
+  
+      Complexe a(parametreHC.a, 0.0);
+      Complexe b(parametreHC.b, 0.0);
+      Complexe c(parametreHC.c, 0.0);
+      Complexe d(parametreHC.d, 0.0);
+  
+      cout << "Complexe a : ";
+      a.afficher();
+  
+      cout << "Complexe b : ";
+      b.afficher();
+  
+      cout << "Complexe c : ";
+      c.afficher();
+  
+      cout << "Complexe d : ";
+      d.afficher();
+  
+      cout << "\n==================================================" << endl;
+      cout << "      CALCUL DES DIFFERENCES                      " << endl;
+      cout << "==================================================\n" << endl;
+  
+      Complexe ca =
+          c.Somme(a.Multiplication(Complexe(-1, 0)));
+  
+      Complexe db =
+          d.Somme(b.Multiplication(Complexe(-1, 0)));
+  
+      cout << "(c - a) =" << endl;
+      ca.afficher();
+  
+      cout << "\n(d - b) =" << endl;
+      db.afficher();
+  
+      Complexe deux(2, 0);
+  
+      cout << "\n==================================================" << endl;
+      cout << "                CALCUL DE Q0                      " << endl;
+      cout << "==================================================\n" << endl;
+  
+      cout << "Formule :" << endl;
+      cout << "Q0 = (c-a)^2⊙P0 "
+           << "⊕ 2a(c-a)⊙P1 "
+           << "⊕ a^2⊙P2" << endl;
+  
+      Complexe coefQ0_P0 =
+          ca.Multiplication(ca);
+  
+      Complexe coefQ0_P1 =
+          deux.Multiplication(a).Multiplication(ca);
+  
+      Complexe coefQ0_P2 =
+          a.Multiplication(a);
+  
+      cout << "\nCoefficient de P0 :" << endl;
+      coefQ0_P0.afficher();
+  
+      cout << "\nCoefficient de P1 :" << endl;
+      coefQ0_P1.afficher();
+  
+      cout << "\nCoefficient de P2 :" << endl;
+      coefQ0_P2.afficher();
+  
+      PointMassique termeQ0_P0 =
+          P0.MultiplicationMassique(coefQ0_P0);
+  
+      PointMassique termeQ0_P1 =
+          P1.MultiplicationMassique(coefQ0_P1);
+  
+      PointMassique termeQ0_P2 =
+          P2.MultiplicationMassique(coefQ0_P2);
+  
+      cout << "\nTerme P0 :" << endl;
+      termeQ0_P0.afficher();
+  
+      cout << "\nTerme P1 :" << endl;
+      termeQ0_P1.afficher();
+  
+      cout << "\nTerme P2 :" << endl;
+      termeQ0_P2.afficher();
+  
+      PointMassique Q0 =
+          termeQ0_P0
+          .SommeMassique(termeQ0_P1)
+          .SommeMassique(termeQ0_P2);
+  
+      cout << "\nRESULTAT FINAL Q0 :" << endl;
+      Q0.afficher();
+  
+      cout << "\n==================================================" << endl;
+      cout << "                CALCUL DE Q1                      " << endl;
+      cout << "==================================================\n" << endl;
+  
+      cout << "Formule :" << endl;
+      cout << "Q1 = (c-a)(d-b)⊙P0 "
+           << "⊕ (bc-2ab+ad)⊙P1 "
+           << "⊕ ab⊙P2" << endl;
+  
+      Complexe coefQ1 =
+          b.Multiplication(c)
+          .Somme(
+              deux.Multiplication(a)
+              .Multiplication(b)
+              .Multiplication(Complexe(-1, 0))
+          )
+          .Somme(
+              a.Multiplication(d)
+          );
+  
+      Complexe coefQ1_P0 =
+          ca.Multiplication(db);
+  
+      Complexe coefQ1_P2 =
+          a.Multiplication(b);
+  
+      cout << "\nCoefficient P0 :" << endl;
+      coefQ1_P0.afficher();
+  
+      cout << "\nCoefficient P1 :" << endl;
+      coefQ1.afficher();
+  
+      cout << "\nCoefficient P2 :" << endl;
+      coefQ1_P2.afficher();
+  
+      PointMassique termeQ1_P0 =
+          P0.MultiplicationMassique(coefQ1_P0);
+  
+      PointMassique termeQ1_P1 =
+          P1.MultiplicationMassique(coefQ1);
+  
+      PointMassique termeQ1_P2 =
+          P2.MultiplicationMassique(coefQ1_P2);
+  
+      PointMassique Q1 =
+          termeQ1_P0
+          .SommeMassique(termeQ1_P1)
+          .SommeMassique(termeQ1_P2);
+  
+      cout << "\nRESULTAT FINAL Q1 :" << endl;
+      Q1.afficher();
+  
+      cout << "\n==================================================" << endl;
+      cout << "                CALCUL DE Q2                      " << endl;
+      cout << "==================================================\n" << endl;
+  
+      cout << "Formule :" << endl;
+      cout << "Q2 = (d-b)^2⊙P0 "
+           << "⊕ 2b(d-b)⊙P1 "
+           << "⊕ b^2⊙P2" << endl;
+  
+      Complexe coefQ2_P0 =
+          db.Multiplication(db);
+  
+      Complexe coefQ2_P1 =
+          deux.Multiplication(b).Multiplication(db);
+  
+      Complexe coefQ2_P2 =
+          b.Multiplication(b);
+  
+      cout << "\nCoefficient P0 :" << endl;
+      coefQ2_P0.afficher();
+  
+      cout << "\nCoefficient P1 :" << endl;
+      coefQ2_P1.afficher();
+  
+      cout << "\nCoefficient P2 :" << endl;
+      coefQ2_P2.afficher();
+  
+      PointMassique termeQ2_P0 =
+          P0.MultiplicationMassique(coefQ2_P0);
+  
+      PointMassique termeQ2_P1 =
+          P1.MultiplicationMassique(coefQ2_P1);
+  
+      PointMassique termeQ2_P2 =
+          P2.MultiplicationMassique(coefQ2_P2);
+  
+      PointMassique Q2 =
+          termeQ2_P0
+          .SommeMassique(termeQ2_P1)
+          .SommeMassique(termeQ2_P2);
+  
+      cout << "\nRESULTAT FINAL Q2 :" << endl;
+      Q2.afficher();
+  
+      cout << "\n==================================================" << endl;
+      cout << "                RESULTAT FINAL                    " << endl;
+      cout << "==================================================\n" << endl;
+  
+      cout << "Q0 :" << endl;
+      Q0.afficher();
+  
+      cout << "\nQ1 :" << endl;
+      Q1.afficher();
+  
+      cout << "\nQ2 :" << endl;
+      Q2.afficher();
+  
+      courbeC result;
+      result.couleur = cc.couleur;
+      result.points = {Q0, Q1, Q2};
+  
+      cout << "\nNouvelle courbe générée avec succès." << endl;
+  }

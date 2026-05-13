@@ -31,7 +31,7 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
         glutSolidSphere(0.05, 16, 16);
         glPopMatrix();
     }
-    /*
+    
     glLineWidth(2.0);
     glBegin(GL_LINE_STRIP);
     glColor3f(0.0,0.0,1.0 );
@@ -39,12 +39,12 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
     for (float u = 0.0; u <= 1; u += 0.001)
     {
         // Appliquer h(t) avant d'évaluer γ
-        float t = changementPHComplexe(u, parametreHC);
 
-        PointMassique p = bezierComplexe(t, Q);
+        PointMassique p = bezierComplexe(u, Q);
         //p.afficher();
-        //glVertex2f(p.getCP().getX(), p.getCP().getIY());
-    }*/
+        if(!p.getCW().isNull())
+            glVertex2f(p.getCP().getX(), p.getCP().getIY());
+    }
     glEnd();
 
 
@@ -122,21 +122,20 @@ void afficheT(float t, int indiceCourbe,vector<courbe> courbes)
 */
 
 void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametreHC)
-{
-    /**/
+{   
     glLineWidth(2.0);
     glBegin(GL_LINE_STRIP);
     glColor3f(courbes[indiceCourbe].couleur.x,courbes[indiceCourbe].couleur.y,courbes[indiceCourbe].couleur.w);
-
     for (float u = 0.0; u <= 1; u += 0.001)
     {
         // Appliquer h(t) avant d'évaluer γ
-        float t = changementPHComplexe(u, parametreHC);
-
+        float t = changementPH  (u, parametreHC);
+        //cout << t << endl;
 
         PointMassique p = bezierComplexe(t, indiceCourbe, courbes);
         //p.afficher();
-        glVertex2f(p.getCP().getX(), p.getCP().getIY());
+        if(!p.getCW().isNull())
+            glVertex2f(p.getCP().getX(), p.getCP().getIY());
     }
     glEnd();
     tracePointsControleComplexe(indiceCourbe,courbes,parametreHC);

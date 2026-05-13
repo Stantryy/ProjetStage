@@ -35,14 +35,14 @@ PointMassique PointMassique::SommeMassique(PointMassique b)
         );
     }
     else if (denom.isNull()) {
-        Complexe vectNM = b.getCP().Soustraction(cp);
+        Complexe vectNM = cp.Soustraction(b.getCP()); //l'erreur était ici avant : Complexe vectNM = b.getCP().Soustraction(cp);
         return PointMassique(
             w1.Multiplication(vectNM),
             Complexe(0,0)
         );
     }//////////////////////////////////////////////////////::
     else if (!cw.isNull() && b.getCW().isNull()) {
-        Complexe translation = b.getCP().Division(cw); // (1/w)*u
+        Complexe translation = b.getCP().Division(cw); // (1/w)*u 
     
         return PointMassique(
             cp.Somme(translation), //point+translation
@@ -50,7 +50,7 @@ PointMassique PointMassique::SommeMassique(PointMassique b)
         );
     }
     else if (cw.isNull() && !b.getCW().isNull()) {
-        Complexe translation = cp.Division(b.getCW());
+        Complexe translation = cp.Division(b.getCW()); 
     
         return PointMassique(
             b.getCP().Somme(translation),
