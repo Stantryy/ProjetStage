@@ -14,8 +14,7 @@
 using namespace std;
 #include <stdio.h>
 #include <stdlib.h>
-//#include <jpeglib.h>
-//#include <jerror.h>
+
 #define Pi 3.141592654
 ///////////////////////////////
 #include <vector>
@@ -24,7 +23,12 @@ using namespace std;
 ////////////////////////////
 #include "printInfo.h"
 #include "traceBiblio.h"
+/////////////////////:
+#include "imgui/imgui.h"
+#include "imgui/backends/imgui_impl_glut.h"
+#include "imgui/backends/imgui_impl_opengl2.h"
 
+bool imguiReady = false;
 ////////////////////
 //complexe
 vector<courbeC> courbesComplexe; // contiens les courbes à tracer
@@ -58,6 +62,7 @@ void idle();
 void mouse(int bouton,int etat,int x,int y);
 void mousemotion(int x,int y);
 void init();
+void drawGUI();
 
 //-************************************************************
 //
@@ -78,29 +83,39 @@ int main(int argc,char **argv)
   glColor3f(0.0,0.0,0.0);
   glPointSize(2.0);
   glEnable(GL_DEPTH_TEST);
-  //printTest();
-  //printTestSommePM();
-  //printTestMultiplicationPM();
-  //printCalculCourbe();
+
 
    glColor3f(0.0,0.0,0.0);
-   //glEdgeFlag(GL_FALSE);
+
    glEdgeFlag(GL_TRUE);
   glLightModeli(GL_LIGHT_MODEL_LOCAL_VIEWER,GL_TRUE);
- // glEnable(GL_LIGHTING);
+
   glDisable(GL_LIGHTING);
 
 
   /* enregistrement des fonctions de rappel */
   init();
+  //printTest();
+  //printTestSommePM();
+  //printTestMultiplicationPM();
+  //printCalculCourbe();
   glutDisplayFunc(affichage);
   glutKeyboardFunc(clavier);
   glutReshapeFunc(reshape);
   glutMouseFunc(mouse);
   glutMotionFunc(mousemotion);
-
-
+  glutIdleFunc(affichage);
+  
+  IMGUI_CHECKVERSION();
+  ImGui::CreateContext();
+  
+  ImGui_ImplGLUT_Init();
+  ImGui_ImplGLUT_InstallFuncs();
+  
+  ImGui_ImplOpenGL2_Init();
+  ////////////:
   /* Entree dans la boucle principale glut */
+  imguiReady = true;
   glutMainLoop();
   return 0;
 }
@@ -121,9 +136,9 @@ void initParamH(int mode){
   }
   else{
 
-    parametreHC.a= 1.0;
-    parametreHC.b= 0.0;
-    parametreHC.c= 1.0;
+    parametreHC.a=(1-w1+sqrt(w1*w1-w2))/(1-2*w1+w2);
+    parametreHC.b=(1-w1-sqrt(w1*w1-w2))/(1-2*w1+w2);
+    parametreHC.c= 1.0;     
     parametreHC.d= 1.0;
   }
 
@@ -338,45 +353,114 @@ void initCourbe() {
   courbesComplexe.push_back(cc);
   cc.points.clear();
   
-  initParamH(0);
+
 }
 
 
 void init()
 { 
   initCourbe(); //initialise les valeurs des points de contrôle des courbes
+  initParamH(0);
   double xO=0.,yO=0.,xI=1.,yI=0.,xJ=0.,yJ=1.;
- 
-      
-  glEndList();
-
-
-cout<<"\n Voila, c'est fini"<<endl;
+       
 
 }   
-// fonction permettant d'afficher les objets en utilisant des listes   
-void affichage() 
+
+
+
+void drawGUI()
 {
-  /* effacement de l'image avec la couleur de fond */
-  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-  glLoadIdentity();
+    ImGui::Begin("Controle Courbe");
+    ImGui::SetNextWindowSize(ImVec2(300, 400), ImGuiCond_Once);
 
-  glTranslatef(0.0,0.0,dist);
-  // Pour la 3D
- // glRotatef(-angley,1.0,0.0,0.0);
- //  glRotatef(-anglex,0.0,1.0,0.0);
- // Pour la 2D    
-  glRotatef(-anglex+angley,0.0,0.0,1.0);
-  glScalef(Scal,Scal,Scal); // diminution de la vue de la scene
-  glRotatef(180,0.0,1.0,0.0);
-  glRotatef(180,1.0,0.0,0.0);
-  glTranslatef(-trX,trY,0.);
+    ImGui::Text("Parametres");
 
-  for (int i = 0; i < courbesComplexe.size(); i++) //trace toute les courbes
-    traceBezierComplexe(i,courbesComplexe,parametreHC);
+    ImGui::SliderFloat("T", &T, -5.0f, 5.0f);
 
- glFlush(); 
-  // On echange les buffers
-  glutSwapBuffers();
+    ImGui::SliderFloat("Scale", (float*)&Scal, 1.0f, 100.0f);
+
+    ImGui::Checkbox("Mode Homographique", &changeMode);
+
+    ImGui::InputInt("Courbe", &courbeSelect);
+
+    ImGui::InputInt("Point", &pointSelect);
+
+    ImGui::Text("Parametre HC");
+
+    ImGui::SliderFloat("a", &parametreHC.a, -10.0f, 10.0f);
+    ImGui::SliderFloat("b", &parametreHC.b, -10.0f, 10.0f);
+    ImGui::SliderFloat("c", &parametreHC.c, -10.0f, 10.0f);
+    ImGui::SliderFloat("d", &parametreHC.d, -10.0f, 10.0f);
+
+    if(ImGui::Button("Reset Vue"))
+    {
+        Scal = 36;
+        trX = 0;
+        trY = 0;
+        anglex = 0;
+        angley = 0;
+    }
+
+    ImGui::End();
+}
+
+
+
+
+
+// fonction permettant d'afficher les objets en utilisant des listes   
+void affichage()
+{
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    // RESET PROJECTION
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+
+    double Ortho = 150;
+
+    glOrtho(-Ortho, Ortho,
+             -Ortho, Ortho,
+             -Ortho, Ortho);
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    // CAMERA
+    glTranslatef(0.0,0.0,dist);
+
+    glRotatef(-anglex+angley,0.0,0.0,1.0);
+
+    glScalef(Scal,Scal,Scal);
+
+    glRotatef(180,0.0,1.0,0.0);
+    glRotatef(180,1.0,0.0,0.0);
+
+    glTranslatef(-trX,trY,0.);
+
+    // COURBES
+    for (int i = 0; i < courbesComplexe.size(); i++)
+    {
+        traceBezierComplexe(i,courbesComplexe,parametreHC);
+    }
+
+    // ---------- IMGUI ----------
+
+    ImGui_ImplOpenGL2_NewFrame();
+
+    ImGui_ImplGLUT_NewFrame();
+
+    ImGui::NewFrame();
+
+    drawGUI();
+
+    ImGui::Render();
+
+    ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
+
+    // ---------------------------
+
+    glutSwapBuffers();
+    glutPostRedisplay();
 }
 
