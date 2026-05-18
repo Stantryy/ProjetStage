@@ -11,16 +11,16 @@ using namespace std;
 #include <iostream>
 #include <math.h>
 
-
+extern bool okTxt;
 struct PC {
-    float x;
-    float y;
-    float w;
+    double x;
+    double y;
+    double w;
 };
 
 struct PH {
-    float a;
-    float b,c,d;
+    double a;
+    double b,c,d;
 
 };
 

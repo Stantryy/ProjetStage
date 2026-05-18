@@ -3,19 +3,19 @@
 
 class Complexe {
 private:
-    float x;
-    float iy;
+    double x;
+    double iy;
 
 public:
-    Complexe(float x = 0, float iy = 0);
+    Complexe(double x = 0, double iy = 0);
 
     void afficher() const;
 
-    void setX(float v);
-    float getX();
+    void setX(double v);
+    double getX();
 
-    void setIY(float v);
-    float getIY();
+    void setIY(double v);
+    double getIY();
 
     Complexe Somme(Complexe b);
     Complexe Multiplication(const Complexe& b);
@@ -23,8 +23,8 @@ public:
     Complexe Division(const Complexe& b);
     Complexe Conjugee();
 
-    float Module();
-    float Argument();
+    double Module();
+    double Argument();
 
     bool isNull();
 };

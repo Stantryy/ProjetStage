@@ -1,7 +1,7 @@
 #include "calculeCourbe.h"
 #include "structures.h"
 
-PointMassique bezierComplexe(float t, int indiceCourbe, vector<courbeC> courbes)
+PointMassique bezierComplexe(double t, int indiceCourbe, vector<courbeC> courbes)
 {
     vector<PointMassique> P = courbes[indiceCourbe].points;
 
@@ -27,7 +27,7 @@ PointMassique bezierComplexe(float t, int indiceCourbe, vector<courbeC> courbes)
         );
 }
 
-PointMassique bezierComplexe(float t,courbeC courbeQ)
+PointMassique bezierComplexe(double t,courbeC courbeQ)
 {
     vector<PointMassique> P = courbeQ.points;
 
@@ -53,10 +53,10 @@ PointMassique bezierComplexe(float t,courbeC courbeQ)
         );
 }
 
-float changementPH(float u, PH hc){ // calcule du changement de paramètre homographique
+double changementPH(double u, PH hc){ // calcule du changement de paramètre homographique
     
-    float num = (hc.a*(1-u) + hc.b*u);
-    float denom = hc.c*(1-u) + hc.d*u;
+    double num = (hc.a*(1-u) + hc.b*u);
+    double denom = hc.c*(1-u) + hc.d*u;
 
     if (fabs(denom) < 1e-6)
     return 0.0f;
@@ -96,11 +96,12 @@ courbeC calculerQ(courbeC P, PH hc) {
 
     courbeC result;
     result.couleur = P.couleur;
+    /*
     cout<<"Debut Q :"<<endl;
     Q0.afficher();
     Q1.afficher();
     Q2.afficher();
-    cout<<"////////////////////////::: fin Q :"<<endl;
+    cout<<"////////////////////////::: fin Q :"<<endl;*/
 
     result.points = {Q0, Q1, Q2};
     return result;

@@ -32,9 +32,9 @@ bool imguiReady = false;
 ////////////////////
 //complexe
 vector<courbeC> courbesComplexe; // contiens les courbes à tracer
-PH parametreHC;
+PH parametreHC,parametreHC2;
 PointMassique P0,P1,P2;
-
+bool okTxt = false;
 ///////////////////////////
 
 bool changeMode=false; //activation ou non de changement de paramètre homographique
@@ -45,11 +45,11 @@ int courbeSelect=0; //numéro de la courbe séléctionner
 int pointSelect=0; //point de la courbe Sélectionner
 bool courbeChange= false; // activation ou non du changement de selection d'une courbe
 //////////////////////////////////
-float alpha1=1.0;
-float alphaQ=-alpha1+0.5;
+double alpha1=1.0;
+double alphaQ=-alpha1+0.5;
 
 double Scal=36;
-float T=0.0;
+double T=0.0;
 double trX=0.0,trY=0.0,dist=0.;//,trZ=0.0 // pour ce déplacer sur le rendu
 char presse; // pour la souris
 int anglex,angley,x,y,xold,yold;
@@ -122,24 +122,57 @@ int main(int argc,char **argv)
 
 
 void initParamH(int mode){
-  float w1= P1.getCW().getX();
-  float w2= P2.getCW().getX();
+  double w1= P1.getCW().getX();
+  double w2= P2.getCW().getX();
   if(mode==0){
-
-
 
     parametreHC.a=(1-w1-sqrt(w1*w1-w2))/(1-2*w1+w2);
     parametreHC.b=(1-w1+sqrt(w1*w1-w2))/(1-2*w1+w2);
-    parametreHC.c= 1.0;     
+    parametreHC.c= 1.0;
     parametreHC.d= 1.0;
 
+    parametreHC2.b=0.0;
+    parametreHC2.c=0.0;
+    parametreHC2.d=0.0;
+    parametreHC2.a=0.0;
+
+  }
+  else if(mode==1){
+
+    parametreHC.a=0.0;
+    parametreHC.c= 2.0;
+    parametreHC.d= 1.0;
+    parametreHC.b=1.0/2.0;
+
+    parametreHC2.b=0.0;
+    parametreHC2.c=0.0;
+    parametreHC2.d=0.0;
+    parametreHC2.a=0.0;
+  }
+  else if(mode==2){
+
+    parametreHC.b=1.0;
+    parametreHC.c=2.0;
+    parametreHC.d=1.0;
+    parametreHC.a=1.0;
+
+    parametreHC2.b=0.0;
+    parametreHC2.c=0.0;
+    parametreHC2.d=0.0;
+    parametreHC2.a=0.0;
   }
   else{
 
-    parametreHC.a=(1-w1+sqrt(w1*w1-w2))/(1-2*w1+w2);
-    parametreHC.b=(1-w1-sqrt(w1*w1-w2))/(1-2*w1+w2);
-    parametreHC.c= 1.0;     
+    parametreHC.a=0.0;
+    parametreHC.b=0.5;
+    parametreHC.c= 2.0;
     parametreHC.d= 1.0;
+
+    parametreHC2.a=1.0;
+    parametreHC2.b=1.0;
+    parametreHC2.c=2.0;
+    parametreHC2.d=1.0;
+
   }
 
 }
@@ -319,7 +352,7 @@ void initCourbe() {
     Complexe(1.0, 0.0)
   );
 
-    float w1 = std::sqrt(
+  double w1 = std::sqrt(
     2*std::sqrt(3) + 4*std::sqrt(2) + 2
   ) / 2.0;
 
@@ -373,28 +406,18 @@ void drawGUI()
     ImGui::Begin("Controle Courbe");
     ImGui::SetNextWindowSize(ImVec2(300, 400), ImGuiCond_Once);
 
-    ImGui::Text("Parametres");
-
-    ImGui::SliderFloat("T", &T, -5.0f, 5.0f);
-
-    ImGui::SliderFloat("Scale", (float*)&Scal, 1.0f, 100.0f);
-
-    ImGui::Checkbox("Mode Homographique", &changeMode);
-
-    ImGui::InputInt("Courbe", &courbeSelect);
-
-    ImGui::InputInt("Point", &pointSelect);
-
     ImGui::Text("Parametre HC");
 
-    ImGui::SliderFloat("a", &parametreHC.a, -10.0f, 10.0f);
-    ImGui::SliderFloat("b", &parametreHC.b, -10.0f, 10.0f);
-    ImGui::SliderFloat("c", &parametreHC.c, -10.0f, 10.0f);
-    ImGui::SliderFloat("d", &parametreHC.d, -10.0f, 10.0f);
 
+    ImGui::SliderInt("mode", &mode, 0, 3);
+
+    if(ImGui::Button("Affiche debug"))
+    {
+      okTxt = !okTxt;
+    }
     if(ImGui::Button("Reset Vue"))
     {
-        Scal = 36;
+        Scal = 12;
         trX = 0;
         trY = 0;
         anglex = 0;
@@ -411,6 +434,7 @@ void drawGUI()
 // fonction permettant d'afficher les objets en utilisant des listes   
 void affichage()
 {
+  initParamH(mode);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     // RESET PROJECTION
@@ -441,7 +465,11 @@ void affichage()
     // COURBES
     for (int i = 0; i < courbesComplexe.size(); i++)
     {
+      if(okTxt)
+      cout<<"//////////////////////////////"<<endl;
         traceBezierComplexe(i,courbesComplexe,parametreHC);
+
+        traceBezierComplexe(i,courbesComplexe,parametreHC2);
     }
 
     // ---------- IMGUI ----------

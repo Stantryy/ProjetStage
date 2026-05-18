@@ -25,7 +25,7 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
     
     for (int i = 0; i < Q.points.size(); i++)
     {
-        glColor3f(float(i) / float(Q.points.size()), 0.0, 1.0);
+        glColor3f(double(i) / double(Q.points.size()), 0.0, 1.0);
         glPushMatrix();
         glTranslatef(Q.points[i].getCP().getX(), Q.points[i].getCP().getIY(), 0.0);
         glutSolidSphere(0.05, 16, 16);
@@ -36,7 +36,7 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
     glBegin(GL_LINE_STRIP);
     glColor3f(0.0,0.0,1.0 );
 
-    for (float u = 0.0; u <= 1; u += 0.001)
+    for (double u = 0.0; u <= 1; u += 0.001)
     {
         // Appliquer h(t) avant d'évaluer γ
 
@@ -51,7 +51,7 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
 }
 
 /*
-void afficheT(float t, int indiceCourbe,vector<courbe> courbes)
+void afficheT(double t, int indiceCourbe,vector<courbe> courbes)
 {
     const float h = 0.001f;
 
@@ -126,16 +126,34 @@ void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametre
     glLineWidth(2.0);
     glBegin(GL_LINE_STRIP);
     glColor3f(courbes[indiceCourbe].couleur.x,courbes[indiceCourbe].couleur.y,courbes[indiceCourbe].couleur.w);
-    for (float u = 0.0; u <= 1; u += 0.001)
+    for(int i = 0; i <= 1000; i++)
     {
-        // Appliquer h(t) avant d'évaluer γ
-        float t = changementPH  (u, parametreHC);
-        //cout << t << endl;
-
-        PointMassique p = bezierComplexe(t, indiceCourbe, courbes);
-        //p.afficher();
+        double u = i / 1000.0;
+    
+        double t = changementPH(u, parametreHC);
+    
+        PointMassique p =
+            bezierComplexe(t, indiceCourbe, courbes);
+    
+        if(okTxt &&
+          (i == 0 || i == 500 || i == 1000))
+        {
+            cout << "u = "
+                 << u
+                 << " | t = "
+                 << t
+                 << endl;
+    
+            p.afficher();
+        }
+    
         if(!p.getCW().isNull())
-            glVertex2f(p.getCP().getX(), p.getCP().getIY());
+        {
+            glVertex2f(
+                p.getCP().getX(),
+                p.getCP().getIY()
+            );
+        }
     }
     glEnd();
     tracePointsControleComplexe(indiceCourbe,courbes,parametreHC);

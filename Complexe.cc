@@ -2,7 +2,7 @@
 #include <iostream>
 #include <cmath>
 
-Complexe::Complexe(float x, float iy) : x(x), iy(iy) {}
+Complexe::Complexe(double x, double iy) : x(x), iy(iy) {}
 
 void Complexe::afficher() const {
     std::cout << x;
@@ -15,11 +15,11 @@ void Complexe::afficher() const {
     std::cout << std::endl;
 }
 
-void Complexe::setIY(float v) { iy = v; }
-float Complexe::getIY() { return iy; }
+void Complexe::setIY(double v) { iy = v; }
+double Complexe::getIY() { return iy; }
 
-void Complexe::setX(float v) { x = v; }
-float Complexe::getX() { return x; }
+void Complexe::setX(double v) { x = v; }
+double Complexe::getX() { return x; }
 
 Complexe Complexe::Somme(Complexe b){
     return Complexe(x + b.x, iy + b.iy);
@@ -36,11 +36,11 @@ Complexe Complexe::Conjugee(){
     return Complexe(x, -iy);
 }
 
-float Complexe::Module(){
+double Complexe::Module(){
     return sqrt(x*x + iy*iy);
 }
 
-float Complexe::Argument(){
+double Complexe::Argument(){
     return atan2(iy, x);
 }
 
@@ -54,7 +54,7 @@ Complexe Complexe::Soustraction(const Complexe& b){
 }
 
 Complexe Complexe::Division(const Complexe& b){
-    float denom = b.x*b.x + b.iy*b.iy;
+    double denom = b.x*b.x + b.iy*b.iy;
 
     return Complexe(
         (x*b.x + iy*b.iy)/denom,

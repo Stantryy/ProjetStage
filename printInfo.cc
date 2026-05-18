@@ -187,7 +187,7 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //a
           Complexe(1.0, 0.0)
       );
   
-      float poidsP1 = std::sqrt(
+      double poidsP1 = std::sqrt(
           2 * std::sqrt(3) + 4 * std::sqrt(2) + 2
       ) / 2.0;
   
@@ -233,25 +233,25 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //a
       cout << "      CALCUL DES PARAMETRES HOMOGRAPHIQUES        " << endl;
       cout << "==================================================\n" << endl;
   
-      float w1 = P1.getCW().getX();
-      float w2 = P2.getCW().getX();
+      double w1 = P1.getCW().getX();
+      double w2 = P2.getCW().getX();
   
       cout << "w1 = " << w1 << endl;
       cout << "w2 = " << w2 << endl;
   
-      float discriminant = w1 * w1 - w2;
+      double discriminant = w1 * w1 - w2;
   
       cout << "\nDiscriminant :" << endl;
       cout << "w1² - w2 = "
            << w1 << "^2 - " << w2
            << " = " << discriminant << endl;
   
-      float racineDiscriminant = sqrt(discriminant);
+           double racineDiscriminant = sqrt(discriminant);
   
       cout << "sqrt(w1² - w2) = "
            << racineDiscriminant << endl;
   
-      float denominateur = (1 - 2 * w1 + w2);
+           double denominateur = (1 - 2 * w1 + w2);
   
       cout << "\nDénominateur commun :" << endl;
       cout << "1 - 2*w1 + w2 = "
