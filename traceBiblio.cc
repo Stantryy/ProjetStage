@@ -8,7 +8,7 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
 {
     vector<PointMassique> PM = courbes[indiceCourbe].points;
 
-    glColor3f(courbes[indiceCourbe].couleur.x,courbes[indiceCourbe].couleur.y,courbes[indiceCourbe].couleur.w);
+    glColor3f(courbes[indiceCourbe].couleur.r,courbes[indiceCourbe].couleur.g,courbes[indiceCourbe].couleur.b);
     
     for (int i = 0; i < PM.size(); i++)
     {
@@ -125,7 +125,7 @@ void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametre
 {   
     glLineWidth(2.0);
     glBegin(GL_LINE_STRIP);
-    glColor3f(courbes[indiceCourbe].couleur.x,courbes[indiceCourbe].couleur.y,courbes[indiceCourbe].couleur.w);
+    glColor3f(courbes[indiceCourbe].couleur.r,courbes[indiceCourbe].couleur.g,courbes[indiceCourbe].couleur.b);
     for(int i = 0; i <= 1000; i++)
     {
         double u = i / 1000.0;

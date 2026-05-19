@@ -56,7 +56,6 @@ int anglex,angley,x,y,xold,yold;
 
 /* Prototype des fonctions */
 void affichage();//  procedure a modifier en fonction de la scene
-void clavier(unsigned char touche,int x,int y); 
 void reshape(int x,int y);
 void idle();
 void mouse(int bouton,int etat,int x,int y);
@@ -76,8 +75,8 @@ int main(int argc,char **argv)
   glutInit(&argc,argv);
   glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
   glutInitWindowPosition(0,0);
-  glutInitWindowSize(1000,1000);
-  glutCreateWindow("bézier massique");
+  glutInitWindowSize(2200,2200);
+  glutCreateWindow("bézier 2PH");
   /* Initialisation d'OpenGL */
   glClearColor(1.0,1.0,1.0,0.0);
   glColor3f(0.0,0.0,0.0);
@@ -100,7 +99,6 @@ int main(int argc,char **argv)
   //printTestMultiplicationPM();
   //printCalculCourbe();
   glutDisplayFunc(affichage);
-  glutKeyboardFunc(clavier);
   glutReshapeFunc(reshape);
   glutMouseFunc(mouse);
   glutMotionFunc(mousemotion);
@@ -126,8 +124,8 @@ void initParamH(int mode){
   double w2= P2.getCW().getX();
   if(mode==0){
 
-    parametreHC.a=(1-w1-sqrt(w1*w1-w2))/(1-2*w1+w2);
-    parametreHC.b=(1-w1+sqrt(w1*w1-w2))/(1-2*w1+w2);
+    parametreHC.a=(1-w1+sqrt(w1*w1-w2))/(1-2*w1+w2);
+    parametreHC.b=(1-w1-sqrt(w1*w1-w2))/(1-2*w1+w2);
     parametreHC.c= 1.0;
     parametreHC.d= 1.0;
 
@@ -140,9 +138,9 @@ void initParamH(int mode){
   else if(mode==1){
 
     parametreHC.a=0.0;
+    parametreHC.b=1.0/2.0;
     parametreHC.c= 2.0;
     parametreHC.d= 1.0;
-    parametreHC.b=1.0/2.0;
 
     parametreHC2.b=0.0;
     parametreHC2.c=0.0;
@@ -150,11 +148,23 @@ void initParamH(int mode){
     parametreHC2.a=0.0;
   }
   else if(mode==2){
-
+    
+    parametreHC.a=1.0;
     parametreHC.b=1.0;
     parametreHC.c=2.0;
     parametreHC.d=1.0;
-    parametreHC.a=1.0;
+
+    parametreHC2.b=0.0;
+    parametreHC2.c=0.0;
+    parametreHC2.d=0.0;
+    parametreHC2.a=0.0;
+  }
+  else if(mode==3){
+    
+    parametreHC.a=-1.0;
+    parametreHC.b=1.0;
+    parametreHC.c= 1.0;
+    parametreHC.d= 0.0;
 
     parametreHC2.b=0.0;
     parametreHC2.c=0.0;
@@ -177,109 +187,6 @@ void initParamH(int mode){
 
 }
 
-void changementCoubeGlobal(int indiceEnter){
-  cout<<"numéro entrée"<<indiceEnter<<endl;
-
-  if(courbeChange==true){
-    courbeSelect=indiceEnter;
-
-  }
-  else if(changeMode==true){
-    initParamH(indiceEnter);
-    mode=indiceEnter;
-
-
-  }
-  else{
-    pointSelect=indiceEnter;
-
-  }
-  printselectionEtat(courbeChange,courbeSelect,pointSelect);
-  printMode(changeMode,indiceEnter);
-
-
-
-}
-
-
-
-void clavier(unsigned char touche,int x,int y)
-{
-  switch (touche)
-    {
-    case 'c' : //pour activer/Désactiver le mode changement de courbe a modifier
-      if(courbeChange==false){
-        courbeChange=true;
-        changeMode=false;
-      }
-      else{
-        courbeChange=false;
-      }
-      printselectionEtat(courbeChange,courbeSelect,pointSelect); //affichage de l'état des selections
-      break;
-    case 'm' :
-      if(changeMode==false){
-        changeMode=true;
-        courbeChange=false;
-      }
-      else{
-        changeMode=false;
-      }
-      printMode(changeMode,mode);
-
-
-      break;
-    case 'q' : /*la touche 'q' permet de quitter le programme */
-        exit(0);
-    case '+' : //zoom
-      dist+=0.5;
-      Scal=Scal+0.5;
-      glutPostRedisplay();
-      break;
-    case '-' : // dézoom
-      dist-=0.5;
-      Scal=Scal-0.5;
-      glutPostRedisplay();
-      break;
-    case 'e' : trX+=0.25;  glutPostRedisplay();  break; //pour se déplacer 
-    case 's' : trX-=0.25;  glutPostRedisplay();  break;
-    case 'd' : trY-=0.25;  glutPostRedisplay();  break;
-    case 'f' : trY+=0.25;  glutPostRedisplay();  break;
-
-    case 't' : T-=0.01;glutPostRedisplay();cout<<"t :"<<T<<endl;break;
-    case 'T' : T+=0.01;glutPostRedisplay();cout<<"t :"<<T<<endl;break;
-
-    case 'a' : alpha1-=0.1;initParamH(mode);glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
-    case 'A' : alpha1+=0.1;initParamH(mode);glutPostRedisplay();cout<<"a :"<<alpha1<<endl;break;
-
-    case 'z' : alphaQ-=0.1;initParamH(mode);glutPostRedisplay();cout<<"q :"<<alphaQ<<endl;break;
-    case 'Z' : alphaQ+=0.1;initParamH(mode);glutPostRedisplay();cout<<"Q :"<<alphaQ<<endl;break;
-    
-  
-    //Pour le point de la courbe séléctionner
-    /*
-    case 'x' : courbes[courbeSelect].points[pointSelect].x -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; //modifier coordonnées X
-    case 'X' : courbes[courbeSelect].points[pointSelect].x += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; 
-
-    case 'y' : courbes[courbeSelect].points[pointSelect].y -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; //modifier coordonnées Y
-    case 'Y' : courbes[courbeSelect].points[pointSelect].y += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break;
-
-
-    case 'w' : courbes[courbeSelect].points[pointSelect].w -= 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; //modifier poid w
-    case 'W' : courbes[courbeSelect].points[pointSelect].w += 0.01;afficheValPoint(courbeSelect, pointSelect,courbes);break; */
-
-    case '0' : changementCoubeGlobal(0);break; // attribue la valeur appuyer selon les fonctions activer
-    case '1' : changementCoubeGlobal(1);break;
-    case '2' : changementCoubeGlobal(2);break;
-    case '3' : changementCoubeGlobal(3);break;
-    case '4' : changementCoubeGlobal(4);break;
-    case '5' : changementCoubeGlobal(5);break;
-    case '6' : changementCoubeGlobal(6);break;
-    case '7' : changementCoubeGlobal(7);break;
-    case '8' : changementCoubeGlobal(8);break;
-    case '9' : changementCoubeGlobal(9);break;
-    }
-}
 
 
 
@@ -377,9 +284,9 @@ void initCourbe() {
   P2.afficher();
   cout<<"//////////////////////////////////////////"<<endl;
 
-  cc.couleur.x = 1.0;
-  cc.couleur.y = 0.0;
-  cc.couleur.w = 0.0;
+  cc.couleur.r = 1.0;
+  cc.couleur.g = 0.0;
+  cc.couleur.b = 0.0;
   cc.points.push_back(P0);
   cc.points.push_back(P1);
   cc.points.push_back(P2);
@@ -398,32 +305,105 @@ void init()
        
 
 }   
+GLuint courbeList = 1;
+void compileCourbe()
+{
+    glNewList(courbeList, GL_COMPILE);
+
+    for (int i = 0; i < courbesComplexe.size(); i++)
+    {
+        traceBezierComplexe(i, courbesComplexe, parametreHC);
+
+        if(parametreHC2.a != 0.0 ||
+           parametreHC2.b != 0.0 ||
+           parametreHC2.c != 0.0 ||
+           parametreHC2.d != 0.0)
+        {
+            traceBezierComplexe(i, courbesComplexe, parametreHC2);
+        }
+    }
+
+    glEndList();
+}
 
 
 
 void drawGUI()
 {
-    ImGui::Begin("Controle Courbe");
-    ImGui::SetNextWindowSize(ImVec2(300, 400), ImGuiCond_Once);
+  ImGui::SetNextWindowSize(ImVec2(300, 400), ImGuiCond_Once);
 
-    ImGui::Text("Parametre HC");
+  ImGui::Begin("Controle Courbe");
+
+  ImGui::Text("Parametre HC");
 
 
-    ImGui::SliderInt("mode", &mode, 0, 3);
+  if (ImGui::SliderInt("mode", &mode, 0, 4))
+  {
+      initParamH(mode);
+  
+      compileCourbe();
+  
+      std::cout << "Mode changé : "
+                << mode
+                << std::endl;
+  }
 
-    if(ImGui::Button("Affiche debug"))
-    {
-      okTxt = !okTxt;
+  if(ImGui::Button("Affiche debug")){
+    okTxt = !okTxt;
+  }
+  if(ImGui::CollapsingHeader("Vue")){
+
+    if(ImGui::Button("+")){
+      dist=dist+0.5;
+      Scal=Scal+0.5;
+      glutPostRedisplay();
     }
-    if(ImGui::Button("Reset Vue"))
-    {
-        Scal = 12;
-        trX = 0;
-        trY = 0;
-        anglex = 0;
-        angley = 0;
+
+    ImGui::SameLine();
+    if(ImGui::Button("^")){
+      trY+=0.25;  glutPostRedisplay(); 
+      glutPostRedisplay();
+    }
+    ImGui::SameLine();
+    if(ImGui::Button("-")){
+      dist=dist-0.5;
+      Scal=Scal-0.5;
+      glutPostRedisplay();
     }
 
+    if(ImGui::Button("<")){
+      trX+=0.25;  glutPostRedisplay();  
+
+      glutPostRedisplay();
+    }
+
+    ImGui::SameLine();
+    if(ImGui::Button("V")){
+      trY-=0.25;  glutPostRedisplay(); 
+      glutPostRedisplay();
+    }
+    ImGui::SameLine();
+    if(ImGui::Button(">")){
+      trX-=0.25;  glutPostRedisplay(); 
+
+
+      glutPostRedisplay();
+    }
+
+    if(ImGui::Button("Reset Vue")){
+      Scal = 12;
+      trX = 0;
+      trY = 0;
+      anglex = 0;
+      angley = 0;
+    }
+
+
+}
+  if(ImGui::Button("Quit")){
+    exit(0);
+
+  }
     ImGui::End();
 }
 
@@ -434,7 +414,6 @@ void drawGUI()
 // fonction permettant d'afficher les objets en utilisant des listes   
 void affichage()
 {
-  initParamH(mode);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     // RESET PROJECTION
@@ -462,16 +441,7 @@ void affichage()
 
     glTranslatef(-trX,trY,0.);
 
-    // COURBES
-    for (int i = 0; i < courbesComplexe.size(); i++)
-    {
-      if(okTxt)
-      cout<<"//////////////////////////////"<<endl;
-        traceBezierComplexe(i,courbesComplexe,parametreHC);
-
-        traceBezierComplexe(i,courbesComplexe,parametreHC2);
-    }
-
+    glCallList(courbeList);
     // ---------- IMGUI ----------
 
     ImGui_ImplOpenGL2_NewFrame();

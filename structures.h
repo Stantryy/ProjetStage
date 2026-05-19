@@ -24,10 +24,8 @@ struct PH {
 
 };
 
-struct PHComplexe {
-    Complexe a;
-    Complexe b,c,d;
-
+struct Couleur {
+    double r,g,b;
 };
 
 struct courbe {
@@ -37,7 +35,7 @@ struct courbe {
 
 struct courbeC {
     std::vector<PointMassique> points;
-    PC couleur;
+    Couleur couleur;
 };
 
 #endif

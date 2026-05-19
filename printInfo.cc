@@ -217,9 +217,9 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //a
       cout << "        CREATION DE LA COURBE INITIALE            " << endl;
       cout << "==================================================\n" << endl;
   
-      cc.couleur.x = 1.0;
-      cc.couleur.y = 0.0;
-      cc.couleur.w = 0.0;
+      cc.couleur.r = 1.0;
+      cc.couleur.g = 0.0;
+      cc.couleur.b = 0.0;
   
       cc.points.push_back(P0);
       cc.points.push_back(P1);
