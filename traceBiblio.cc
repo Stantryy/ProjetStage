@@ -7,46 +7,53 @@
 void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH parametreHC)
 {
     vector<PointMassique> PM = courbes[indiceCourbe].points;
+    if(tracePCI==true){
+        glColor3f(1.0,0.0,0.0); //Rouge
+        
+        for (int i = 0; i < PM.size(); i++){ //dessine les points de contrôle de initiaux
+            glPushMatrix();
 
-    glColor3f(courbes[indiceCourbe].couleur.r,courbes[indiceCourbe].couleur.g,courbes[indiceCourbe].couleur.b);
-    
-    for (int i = 0; i < PM.size(); i++)
-    {
-        glPushMatrix();
+            glTranslatef(PM[i].getCP().getX(), PM[i].getCP().getIY(), 0.0);
 
-        glTranslatef(PM[i].getCP().getX(), PM[i].getCP().getIY(), 0.0);
+            glutSolidSphere(0.05, 16, 16);
 
-        glutSolidSphere(0.05, 16, 16);
-
-        glPopMatrix();
+            glPopMatrix();
+        }
     }
     courbeC Q = calculerQ(courbes[indiceCourbe], parametreHC);
+    cout<<"Point Q :"<<endl;
+    Q.points[0].afficher();
+    Q.points[1].afficher();
+    Q.points[2].afficher();
+    cout<<"/////////////////////////////////:"<<endl;
+
+    if(tracePCQ==true){
     
     
-    for (int i = 0; i < Q.points.size(); i++)
-    {
-        glColor3f(double(i) / double(Q.points.size()), 0.0, 1.0);
-        glPushMatrix();
-        glTranslatef(Q.points[i].getCP().getX(), Q.points[i].getCP().getIY(), 0.0);
-        glutSolidSphere(0.05, 16, 16);
-        glPopMatrix();
+    
+        for (int i = 0; i < Q.points.size(); i++){ //trace les points Q de la couleur associé à la courbe
+            glColor3f(courbes[indiceCourbe].couleur.r,courbes[indiceCourbe].couleur.g,courbes[indiceCourbe].couleur.b);
+            glPushMatrix();
+            glTranslatef(Q.points[i].getCP().getX(), Q.points[i].getCP().getIY(), 0.0);
+            glutSolidSphere(0.05, 16, 16);
+            glPopMatrix();
+        }
     }
-    
+    /*
     glLineWidth(2.0);
     glBegin(GL_LINE_STRIP);
     glColor3f(0.0,0.0,1.0 );
 
-    for (double u = 0.0; u <= 1; u += 0.001)
-    {
+    for (double u = 0.0; u <= 1; u += 0.001){ //trace la courbe avec les points Q 
         // Appliquer h(t) avant d'évaluer γ
 
         PointMassique p = bezierComplexe(u, Q);
-        //p.afficher();
+        //p.afficher(); // point de la courbe de bézier calculer avec les points Q
         if(!p.getCW().isNull())
             glVertex2f(p.getCP().getX(), p.getCP().getIY());
     }
     glEnd();
-
+*/
 
 }
 
@@ -125,15 +132,13 @@ void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametre
 {   
     glLineWidth(2.0);
     glBegin(GL_LINE_STRIP);
-    glColor3f(courbes[indiceCourbe].couleur.r,courbes[indiceCourbe].couleur.g,courbes[indiceCourbe].couleur.b);
-    for(int i = 0; i <= 1000; i++)
-    {
+    glColor3f(1.0,0.0,0.0); //couleur courbe avec les points P initiaux ROUGE
+    for(int i = 0; i <= 1000; i++){
+
         double u = i / 1000.0;
-    
         double t = changementPH(u, parametreHC);
     
-        PointMassique p =
-            bezierComplexe(t, indiceCourbe, courbes);
+        PointMassique p =bezierComplexe(t, indiceCourbe, courbes); // calcule point de la courbe de bézier avec les points de controle initiaux
     
         if(okTxt &&
           (i == 0 || i == 500 || i == 1000))

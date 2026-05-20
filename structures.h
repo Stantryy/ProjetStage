@@ -12,6 +12,8 @@ using namespace std;
 #include <math.h>
 
 extern bool okTxt;
+extern bool tracePCQ;
+extern bool tracePCI;
 struct PC {
     double x;
     double y;

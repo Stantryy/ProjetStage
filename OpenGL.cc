@@ -35,6 +35,10 @@ vector<courbeC> courbesComplexe; // contiens les courbes à tracer
 PH parametreHC,parametreHC2;
 PointMassique P0,P1,P2;
 bool okTxt = false;
+bool tracePCI = true;
+bool tracePCQ = false;
+
+int numCourbe=0;
 ///////////////////////////
 
 bool changeMode=false; //activation ou non de changement de paramètre homographique
@@ -163,8 +167,8 @@ void initParamH(int mode){
     
     parametreHC.a=-1.0;
     parametreHC.b=1.0;
-    parametreHC.c= 1.0;
-    parametreHC.d= 0.0;
+    parametreHC.c= 0.1;
+    parametreHC.d= 0.1;
 
     parametreHC2.b=0.0;
     parametreHC2.c=0.0;
@@ -184,6 +188,10 @@ void initParamH(int mode){
     parametreHC2.d=1.0;
 
   }
+  cout<<"Paramètre Homographique "<<mode<<" :"<<endl;
+  cout<<"PH1 : "<<parametreHC.a<<"/"<<parametreHC.b<<"/"<<parametreHC.c<<"/"<<parametreHC.d<<"/"<<endl;
+  cout<<"PH2 : "<<parametreHC2.a<<"/"<<parametreHC2.b<<"/"<<parametreHC2.c<<"/"<<parametreHC2.d<<"/"<<endl;
+
 
 }
 
@@ -249,44 +257,76 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 }
 
 
-void initCourbe() {
+void initCourbe(int numCourbe) {
 
   courbeC cc;
-
-
-  P0=PointMassique(
-    Complexe(std::sqrt(2), 1.0),
-    Complexe(1.0, 0.0)
-  );
-
+  courbesComplexe.clear();
   double w1 = std::sqrt(
     2*std::sqrt(3) + 4*std::sqrt(2) + 2
   ) / 2.0;
 
-  P1=PointMassique(
-    Complexe(
-        ((std::sqrt(2)/2.0) - (std::sqrt(3)/3.0))*(3+std::sqrt(3)),
-        1 + (1+std::sqrt(3))*(1-std::sqrt(2))
-    ),
-    Complexe(w1,0)
-  );
 
-  P2=PointMassique(
-    Complexe(2.0 , -std::sqrt(3)),
-    Complexe(1.0, 0.0)
-  );
+  switch(numCourbe){
+      case 0:
+          cout << "Courbe 0" << endl;
+          P0=PointMassique(
+            Complexe(std::sqrt(2), 1.0),
+            Complexe(1.0, 0.0)
+          );
+        
 
-  cout<<"//////////////////////////////////////////"<<endl;
+          P1=PointMassique(
+            Complexe(
+                ((std::sqrt(2)/2.0) - (std::sqrt(3)/3.0))*(3+std::sqrt(3)),
+                1 + (1+std::sqrt(3))*(1-std::sqrt(2))
+            ),
+            Complexe(w1,0)
+          );
+        
+          P2=PointMassique(
+            Complexe(2.0 , -std::sqrt(3)),
+            Complexe(1.0, 0.0)
+          );
+          cc.couleur.r = 0.0;
+          cc.couleur.g = 0.0;
+          cc.couleur.b = 1.0;
+          break;
+      case 1:
+          cout << "Courbe 1" << endl;
+          cout << "Courbe 0" << endl;
+          P0=PointMassique(
+            Complexe(2.0, 0.0),
+            Complexe(1.0, 0.0)
+          );
+        
+          P1=PointMassique(
+            Complexe(2.0, 2.0),
+            Complexe(-sqrt(2)/2, 0.0)
+          );
+        
+          P2=PointMassique(
+            Complexe(0.0, 2.0),
+            Complexe(1.0, 0.0)
+          );
+          cc.couleur.r = 0.0;
+          cc.couleur.g = 0.0;
+          cc.couleur.b = 1.0;
+          break;
 
-  cout<<"Point :"<<endl;
-  P0.afficher();
-  P1.afficher();
-  P2.afficher();
-  cout<<"//////////////////////////////////////////"<<endl;
 
-  cc.couleur.r = 1.0;
-  cc.couleur.g = 0.0;
-  cc.couleur.b = 0.0;
+      case 2:
+          cout << "Courbe 2" << endl;
+          break;
+
+      case 3:
+          cout << "Courbe 3" << endl;
+          break;
+
+      default:
+          cout << "Courbe inconnu" << endl;
+          break;
+  }
+
   cc.points.push_back(P0);
   cc.points.push_back(P1);
   cc.points.push_back(P2);
@@ -299,7 +339,7 @@ void initCourbe() {
 
 void init()
 { 
-  initCourbe(); //initialise les valeurs des points de contrôle des courbes
+  initCourbe(0); //initialise les valeurs des points de contrôle des courbes
   initParamH(0);
   double xO=0.,yO=0.,xI=1.,yI=0.,xJ=0.,yJ=1.;
        
@@ -308,6 +348,24 @@ void init()
 GLuint courbeList = 1;
 void compileCourbe()
 {
+
+  cout<<"////////////////////////////////////"<<endl;
+  std::cout << "Mode : "
+  << mode
+  << std::endl;
+
+  std::cout << "courbe : "
+  << numCourbe
+  << std::endl;
+
+  cout<<"//////////////////////////////////////////"<<endl;
+
+  cout<<"Point :"<<endl;
+  P0.afficher();
+  P1.afficher();
+  P2.afficher();
+  cout<<"//////////////////////////////////////////"<<endl;
+
     glNewList(courbeList, GL_COMPILE);
 
     for (int i = 0; i < courbesComplexe.size(); i++)
@@ -340,22 +398,36 @@ void drawGUI()
   if (ImGui::SliderInt("mode", &mode, 0, 4))
   {
       initParamH(mode);
-  
       compileCourbe();
-  
-      std::cout << "Mode changé : "
-                << mode
-                << std::endl;
+  }
+
+  if (ImGui::SliderInt("SelectionCourbe", &numCourbe, 0, 4))
+  {
+      initCourbe(numCourbe); 
+      compileCourbe();
   }
 
   if(ImGui::Button("Affiche debug")){
     okTxt = !okTxt;
   }
+  ImGui::SameLine();
+  if(ImGui::Button("Affiche PCI")){
+    tracePCI = !tracePCI;
+    compileCourbe();
+
+  }
+  ImGui::SameLine();
+  if(ImGui::Button("Affiche PCQ")){
+    tracePCQ = !tracePCQ;
+    compileCourbe();
+
+  }
+
   if(ImGui::CollapsingHeader("Vue")){
 
     if(ImGui::Button("+")){
-      dist=dist+0.5;
-      Scal=Scal+0.5;
+      dist=dist+1.5;
+      Scal=Scal+1.5;
       glutPostRedisplay();
     }
 
@@ -366,8 +438,8 @@ void drawGUI()
     }
     ImGui::SameLine();
     if(ImGui::Button("-")){
-      dist=dist-0.5;
-      Scal=Scal-0.5;
+      dist=dist-1.5;
+      Scal=Scal-1.5;
       glutPostRedisplay();
     }
 
@@ -396,6 +468,7 @@ void drawGUI()
       trY = 0;
       anglex = 0;
       angley = 0;
+      glutPostRedisplay();
     }
 
 
