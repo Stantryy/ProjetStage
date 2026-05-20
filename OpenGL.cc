@@ -293,7 +293,6 @@ void initCourbe(int numCourbe) {
           break;
       case 1:
           cout << "Courbe 1" << endl;
-          cout << "Courbe 0" << endl;
           P0=PointMassique(
             Complexe(2.0, 0.0),
             Complexe(1.0, 0.0)
@@ -315,7 +314,24 @@ void initCourbe(int numCourbe) {
 
 
       case 2:
-          cout << "Courbe 2" << endl;
+          cout << "Courbe 2 Table 3" << endl;
+          P0=PointMassique(
+            Complexe(2.0, 0.0),
+            Complexe(4.0, 0.0)
+          );
+        
+          P1=PointMassique(
+            Complexe(2.0, -4.828),
+            Complexe(0.0292893, 0.0)
+          );
+        
+          P2=PointMassique(
+            Complexe(-1.41421,-1.41421),
+            Complexe(0.146447, 0.0)
+          );
+          cc.couleur.r = 0.0;
+          cc.couleur.g = 0.0;
+          cc.couleur.b = 1.0;
           break;
 
       case 3:
@@ -345,7 +361,7 @@ void init()
        
 
 }   
-GLuint courbeList = 1;
+GLuint courbeList=1 ;
 void compileCourbe()
 {
 
@@ -368,13 +384,32 @@ void compileCourbe()
 
     glNewList(courbeList, GL_COMPILE);
 
+      // ── Repère ──────────────────────────────────────────────────────────────────
+  glLineWidth(2.0f);
+
+  // Axe X (rouge)
+  glBegin(GL_LINES);
+      glColor3f(1.0f, 0.0f, 0.0f);
+      glVertex2f(0.0f, 0.0f);
+      glVertex2f( 1.0f, 0.0f);
+  glEnd();
+
+  // Axe Y (vert)
+  glBegin(GL_LINES);
+      glColor3f(0.0f, 1.0f, 0.0f);
+      glVertex2f(0.0f, 0.0f);
+      glVertex2f(0.0f,  1.0f);
+  glEnd();
+
+
+
     for (int i = 0; i < courbesComplexe.size(); i++)
     {
         traceBezierComplexe(i, courbesComplexe, parametreHC);
 
-        if(parametreHC2.a != 0.0 ||
-           parametreHC2.b != 0.0 ||
-           parametreHC2.c != 0.0 ||
+        if(parametreHC2.a != 0.0 &&
+           parametreHC2.b != 0.0 &&
+           parametreHC2.c != 0.0 &&
            parametreHC2.d != 0.0)
         {
             traceBezierComplexe(i, courbesComplexe, parametreHC2);
@@ -433,7 +468,7 @@ void drawGUI()
 
     ImGui::SameLine();
     if(ImGui::Button("^")){
-      trY+=0.25;  glutPostRedisplay(); 
+      trY-=0.25; 
       glutPostRedisplay();
     }
     ImGui::SameLine();
@@ -444,21 +479,19 @@ void drawGUI()
     }
 
     if(ImGui::Button("<")){
-      trX+=0.25;  glutPostRedisplay();  
+      trX-=0.25;  
 
       glutPostRedisplay();
     }
 
     ImGui::SameLine();
     if(ImGui::Button("V")){
-      trY-=0.25;  glutPostRedisplay(); 
+      trY+=0.25;  
       glutPostRedisplay();
     }
     ImGui::SameLine();
     if(ImGui::Button(">")){
-      trX-=0.25;  glutPostRedisplay(); 
-
-
+      trX+=0.25;  
       glutPostRedisplay();
     }
 
@@ -509,8 +542,8 @@ void affichage()
 
     glScalef(Scal,Scal,Scal);
 
-    glRotatef(180,0.0,1.0,0.0);
-    glRotatef(180,1.0,0.0,0.0);
+    //glRotatef(180,0.0,1.0,0.0);
+    //glRotatef(180,1.0,0.0,0.0);
 
     glTranslatef(-trX,trY,0.);
 

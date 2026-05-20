@@ -4,8 +4,7 @@
 #include "PointMassique.h"
 
 
-void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH parametreHC)
-{
+void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH parametreHC){
     vector<PointMassique> PM = courbes[indiceCourbe].points;
     if(tracePCI==true){
         glColor3f(1.0,0.0,0.0); //Rouge
@@ -21,7 +20,7 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
         }
     }
     courbeC Q = calculerQ(courbes[indiceCourbe], parametreHC);
-    cout<<"Point Q :"<<endl;
+    cout<<"Point Q -:"<<endl;
     Q.points[0].afficher();
     Q.points[1].afficher();
     Q.points[2].afficher();
@@ -42,7 +41,7 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
     /*
     glLineWidth(2.0);
     glBegin(GL_LINE_STRIP);
-    glColor3f(0.0,0.0,1.0 );
+    glColor3f(0.0,1.0,0.0 );
 
     for (double u = 0.0; u <= 1; u += 0.001){ //trace la courbe avec les points Q 
         // Appliquer h(t) avant d'évaluer γ
@@ -52,8 +51,8 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
         if(!p.getCW().isNull())
             glVertex2f(p.getCP().getX(), p.getCP().getIY());
     }
-    glEnd();
-*/
+    glEnd();*/
+
 
 }
 
@@ -128,21 +127,25 @@ void afficheT(double t, int indiceCourbe,vector<courbe> courbes)
 }
 */
 
-void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametreHC)
-{   
+void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametreHC){   
     glLineWidth(2.0);
-    glBegin(GL_LINE_STRIP);
-    glColor3f(1.0,0.0,0.0); //couleur courbe avec les points P initiaux ROUGE
-    for(int i = 0; i <= 1000; i++){
+    //glBegin(GL_LINE_STRIP);
+    glPointSize(4);
+glBegin(GL_POINTS);
+    glColor3f(1.0,0.0,1.0); //couleur courbe avec les points P initiaux ROUGE
+    for(int i = 250; i <= 300; i++){
 
         double u = i / 1000.0;
         double t = changementPH(u, parametreHC);
     
         PointMassique p =bezierComplexe(t, indiceCourbe, courbes); // calcule point de la courbe de bézier avec les points de controle initiaux
-    
-        if(okTxt &&
-          (i == 0 || i == 500 || i == 1000))
-        {
+        cout << "u = "
+                 << u
+                 << " | t = "
+                 << t
+                 << endl;
+        p.getCP().afficher();
+        if(okTxt && (i == 0 || i == 500 || i == 1000)){
             cout << "u = "
                  << u
                  << " | t = "
@@ -151,9 +154,8 @@ void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametre
     
             p.afficher();
         }
-    
-        if(!p.getCW().isNull())
-        {
+        
+        if(!p.getCW().isNull()){
             glVertex2f(
                 p.getCP().getX(),
                 p.getCP().getIY()
