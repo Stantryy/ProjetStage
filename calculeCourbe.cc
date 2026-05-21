@@ -106,3 +106,92 @@ courbeC calculerQ(courbeC P, PH hc) {
     result.points = {Q0, Q1, Q2};
     return result;
 }
+
+
+ /////////////////// pour subdivision régulière
+
+// Calcule les deux sous-courbes Q (h1) et R (h2) depuis une courbe
+// en utilisant les Tables 3 et 4 de l'article (cas quadratique)
+
+courbeC calculerQh1(courbeC P, double b) {
+    // Table 3 : h1 map [0,1] -> [0, 1/2]
+    // Q0 = P0
+    // Q1 = b ⊙ (P0 ⊕ P1)
+    // Q2 = b² ⊙ (P0 ⊕ 2⊙P1 ⊕ P2)
+    Complexe bC(b, 0.0);
+    Complexe b2 = bC.Multiplication(bC);
+    Complexe deux(2.0, 0.0);
+
+    PointMassique Q0 = P.points[0];
+
+    PointMassique Q1 = P.points[0]
+        .SommeMassique(P.points[1])
+        .MultiplicationMassique(bC);
+
+    PointMassique Q2 = P.points[0]
+        .SommeMassique(P.points[1].MultiplicationMassique(deux))
+        .SommeMassique(P.points[2])
+        .MultiplicationMassique(b2);
+
+    courbeC result;
+    result.couleur = P.couleur;
+    result.points = {Q0, Q1, Q2};
+    return result;
+}
+
+courbeC calculerRh2(courbeC P, double a) {
+    // Table 4 : h2 map [0,1] -> [1/2, 1]
+    // Q0 = a² ⊙ (P0 ⊕ 2⊙P1 ⊕ P2)
+    // Q1 = a ⊙ (P1 ⊕ P2)
+    // Q2 = P2
+    Complexe aC(a, 0.0);
+    Complexe a2 = aC.Multiplication(aC);
+    Complexe deux(2.0, 0.0);
+
+    PointMassique Q0 = P.points[0]
+        .SommeMassique(P.points[1].MultiplicationMassique(deux))
+        .SommeMassique(P.points[2])
+        .MultiplicationMassique(a2);
+
+    PointMassique Q1 = P.points[1]
+        .SommeMassique(P.points[2])
+        .MultiplicationMassique(aC);
+
+    PointMassique Q2 = P.points[2];
+
+    courbeC result;
+    result.couleur = P.couleur;
+    result.points = {Q0, Q1, Q2};
+    return result;
+}
+
+// Calcule b optimal pour que le poids final vaille 1
+double calculerB(courbeC P) {
+    double w0 = P.points[0].getCW().getX();
+    double w1 = P.points[1].getCW().getX();
+    double w2 = P.points[2].getCW().getX();
+    double somme = w0 + 2.0*w1 + w2;
+    if (fabs(somme) < 1e-12) return 1.0;
+    return 1.0 / sqrt(fabs(somme));
+}
+
+// Subdivision itérative : retourne toutes les sous-courbes après n itérations
+vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
+    vector<courbeC> courbes = {courbeInit};
+
+    for (int iter = 0; iter < nbIterations; iter++) {
+        vector<courbeC> nouvelles;
+        for (auto& c : courbes) {
+            double b = calculerB(c);
+            double a = b; // toujours a = b dans le cas standard
+
+            courbeC Q = calculerQh1(c, b);
+            courbeC R = calculerRh2(c, a);
+
+            nouvelles.push_back(Q);
+            nouvelles.push_back(R);
+        }
+        courbes = nouvelles;
+    }
+    return courbes;
+}

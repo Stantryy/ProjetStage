@@ -32,12 +32,13 @@ bool imguiReady = false;
 ////////////////////
 //complexe
 vector<courbeC> courbesComplexe; // contiens les courbes à tracer
-PH parametreHC,parametreHC2;
+vector<PH> parametresHC; // contiens les courbes à tracer
+bool tracePCQ=false;
+bool tracePCI=true;
+
+PH parametreHC;
 PointMassique P0,P1,P2;
 bool okTxt = false;
-bool tracePCI = true;
-bool tracePCQ = false;
-
 int numCourbe=0;
 ///////////////////////////
 
@@ -126,6 +127,8 @@ int main(int argc,char **argv)
 void initParamH(int mode){
   double w1= P1.getCW().getX();
   double w2= P2.getCW().getX();
+
+  parametresHC.clear();
   if(mode==0){
 
     parametreHC.a=(1-w1+sqrt(w1*w1-w2))/(1-2*w1+w2);
@@ -133,10 +136,14 @@ void initParamH(int mode){
     parametreHC.c= 1.0;
     parametreHC.d= 1.0;
 
-    parametreHC2.b=0.0;
-    parametreHC2.c=0.0;
-    parametreHC2.d=0.0;
-    parametreHC2.a=0.0;
+    parametresHC.push_back(parametreHC);
+
+    parametreHC.b=0.0;
+    parametreHC.c=0.0;
+    parametreHC.d=0.0;
+    parametreHC.a=0.0;
+    parametresHC.push_back(parametreHC);
+
 
   }
   else if(mode==1){
@@ -145,11 +152,14 @@ void initParamH(int mode){
     parametreHC.b=1.0/2.0;
     parametreHC.c= 2.0;
     parametreHC.d= 1.0;
+    parametresHC.push_back(parametreHC);
 
-    parametreHC2.b=0.0;
-    parametreHC2.c=0.0;
-    parametreHC2.d=0.0;
-    parametreHC2.a=0.0;
+    parametreHC.b=0.0;
+    parametreHC.c=0.0;
+    parametreHC.d=0.0;
+    parametreHC.a=0.0;
+    parametresHC.push_back(parametreHC);
+
   }
   else if(mode==2){
     
@@ -157,11 +167,15 @@ void initParamH(int mode){
     parametreHC.b=1.0;
     parametreHC.c=2.0;
     parametreHC.d=1.0;
+    parametresHC.push_back(parametreHC);
 
-    parametreHC2.b=0.0;
-    parametreHC2.c=0.0;
-    parametreHC2.d=0.0;
-    parametreHC2.a=0.0;
+
+    parametreHC.b=0.0;
+    parametreHC.c=0.0;
+    parametreHC.d=0.0;
+    parametreHC.a=0.0;
+    parametresHC.push_back(parametreHC);
+
   }
   else if(mode==3){
     
@@ -169,11 +183,15 @@ void initParamH(int mode){
     parametreHC.b=1.0;
     parametreHC.c= 0.1;
     parametreHC.d= 0.1;
+    parametresHC.push_back(parametreHC);
 
-    parametreHC2.b=0.0;
-    parametreHC2.c=0.0;
-    parametreHC2.d=0.0;
-    parametreHC2.a=0.0;
+
+    parametreHC.b=0.0;
+    parametreHC.c=0.0;
+    parametreHC.d=0.0;
+    parametreHC.a=0.0;
+        parametresHC.push_back(parametreHC);
+
   }
   else{
 
@@ -181,17 +199,17 @@ void initParamH(int mode){
     parametreHC.b=0.5;
     parametreHC.c= 2.0;
     parametreHC.d= 1.0;
+    parametresHC.push_back(parametreHC);
 
-    parametreHC2.a=1.0;
-    parametreHC2.b=1.0;
-    parametreHC2.c=2.0;
-    parametreHC2.d=1.0;
+
+    parametreHC.a=1.0;
+    parametreHC.b=1.0;
+    parametreHC.c=2.0;
+    parametreHC.d=1.0;
+    parametresHC.push_back(parametreHC);
+
 
   }
-  cout<<"Paramètre Homographique "<<mode<<" :"<<endl;
-  cout<<"PH1 : "<<parametreHC.a<<"/"<<parametreHC.b<<"/"<<parametreHC.c<<"/"<<parametreHC.d<<"/"<<endl;
-  cout<<"PH2 : "<<parametreHC2.a<<"/"<<parametreHC2.b<<"/"<<parametreHC2.c<<"/"<<parametreHC2.d<<"/"<<endl;
-
 
 }
 
@@ -287,12 +305,13 @@ void initCourbe(int numCourbe) {
             Complexe(2.0 , -std::sqrt(3)),
             Complexe(1.0, 0.0)
           );
-          cc.couleur.r = 0.0;
+          cc.couleur.r = 1.0;
           cc.couleur.g = 0.0;
-          cc.couleur.b = 1.0;
+          cc.couleur.b = 0.0;
           break;
       case 1:
           cout << "Courbe 1" << endl;
+          cout << "Courbe 0" << endl;
           P0=PointMassique(
             Complexe(2.0, 0.0),
             Complexe(1.0, 0.0)
@@ -307,52 +326,43 @@ void initCourbe(int numCourbe) {
             Complexe(0.0, 2.0),
             Complexe(1.0, 0.0)
           );
-          cc.couleur.r = 0.0;
+          cc.couleur.r = 1.0;
           cc.couleur.g = 0.0;
-          cc.couleur.b = 1.0;
+          cc.couleur.b = 0.0;
           break;
 
 
       case 2:
-          cout << "Courbe 2 Table 3" << endl;
-          P0=PointMassique(
-            Complexe(2.0, 0.0),
-            Complexe(4.0, 0.0)
-          );
-        
-          P1=PointMassique(
-            Complexe(2.0, -4.828),
-            Complexe(0.0292893, 0.0)
-          );
-        
-          P2=PointMassique(
-            Complexe(-1.41421,-1.41421),
-            Complexe(0.146447, 0.0)
-          );
-          cc.couleur.r = 0.0;
-          cc.couleur.g = 0.0;
-          cc.couleur.b = 1.0;
+          cout << "Courbe 2" << endl;
           break;
 
       case 3:
           cout << "Courbe 3" << endl;
-          break;
+          break;   break;
 
       default:
           cout << "Courbe inconnu" << endl;
           break;
   }
 
-  cc.points.push_back(P0);
-  cc.points.push_back(P1);
-  cc.points.push_back(P2);
-  courbesComplexe.push_back(cc);
-  cc.points.clear();
+
   
 
+  cout<<"//////////////////////////////////////////"<<endl;
+
+  cout<<"Point :"<<endl;
+  P0.afficher();
+  P1.afficher();
+  P2.afficher();
+  cc.points.push_back(P0);
+  cc.points.push_back(P1);
+
+  cc.points.push_back(P2);
+
+  courbesComplexe.push_back(cc);
+
+
 }
-
-
 void init()
 { 
   initCourbe(0); //initialise les valeurs des points de contrôle des courbes
@@ -361,60 +371,12 @@ void init()
        
 
 }   
-GLuint courbeList=1 ;
+GLuint courbeList = 1;
 void compileCourbe()
 {
-
-  cout<<"////////////////////////////////////"<<endl;
-  std::cout << "Mode : "
-  << mode
-  << std::endl;
-
-  std::cout << "courbe : "
-  << numCourbe
-  << std::endl;
-
-  cout<<"//////////////////////////////////////////"<<endl;
-
-  cout<<"Point :"<<endl;
-  P0.afficher();
-  P1.afficher();
-  P2.afficher();
-  cout<<"//////////////////////////////////////////"<<endl;
-
     glNewList(courbeList, GL_COMPILE);
 
-      // ── Repère ──────────────────────────────────────────────────────────────────
-  glLineWidth(2.0f);
-
-  // Axe X (rouge)
-  glBegin(GL_LINES);
-      glColor3f(1.0f, 0.0f, 0.0f);
-      glVertex2f(0.0f, 0.0f);
-      glVertex2f( 1.0f, 0.0f);
-  glEnd();
-
-  // Axe Y (vert)
-  glBegin(GL_LINES);
-      glColor3f(0.0f, 1.0f, 0.0f);
-      glVertex2f(0.0f, 0.0f);
-      glVertex2f(0.0f,  1.0f);
-  glEnd();
-
-
-
-    for (int i = 0; i < courbesComplexe.size(); i++)
-    {
-        traceBezierComplexe(i, courbesComplexe, parametreHC);
-
-        if(parametreHC2.a != 0.0 &&
-           parametreHC2.b != 0.0 &&
-           parametreHC2.c != 0.0 &&
-           parametreHC2.d != 0.0)
-        {
-            traceBezierComplexe(i, courbesComplexe, parametreHC2);
-        }
-    }
+    traceBezierHomogaphiqueLineaire(courbesComplexe,parametresHC);
 
     glEndList();
 }
@@ -433,30 +395,40 @@ void drawGUI()
   if (ImGui::SliderInt("mode", &mode, 0, 4))
   {
       initParamH(mode);
+  
       compileCourbe();
+  
+      std::cout << "Mode changé : "
+                << mode
+                << std::endl;
   }
 
   if (ImGui::SliderInt("SelectionCourbe", &numCourbe, 0, 4))
   {
-      initCourbe(numCourbe); 
+      initCourbe(numCourbe);
+  
       compileCourbe();
+  
+
   }
 
   if(ImGui::Button("Affiche debug")){
     okTxt = !okTxt;
   }
   ImGui::SameLine();
-  if(ImGui::Button("Affiche PCI")){
+
+  if(ImGui::Button("PCI")){
     tracePCI = !tracePCI;
     compileCourbe();
-
   }
   ImGui::SameLine();
-  if(ImGui::Button("Affiche PCQ")){
+
+  if(ImGui::Button("PCQ")){
     tracePCQ = !tracePCQ;
     compileCourbe();
 
   }
+
 
   if(ImGui::CollapsingHeader("Vue")){
 
@@ -468,7 +440,7 @@ void drawGUI()
 
     ImGui::SameLine();
     if(ImGui::Button("^")){
-      trY-=0.25; 
+      trY-=0.25;  glutPostRedisplay(); 
       glutPostRedisplay();
     }
     ImGui::SameLine();
@@ -479,19 +451,21 @@ void drawGUI()
     }
 
     if(ImGui::Button("<")){
-      trX-=0.25;  
+      trX+=0.25;  glutPostRedisplay();  
 
       glutPostRedisplay();
     }
 
     ImGui::SameLine();
     if(ImGui::Button("V")){
-      trY+=0.25;  
+      trY+=0.25;  glutPostRedisplay(); 
       glutPostRedisplay();
     }
     ImGui::SameLine();
     if(ImGui::Button(">")){
-      trX+=0.25;  
+      trX-=0.25;  glutPostRedisplay(); 
+
+
       glutPostRedisplay();
     }
 
@@ -541,9 +515,9 @@ void affichage()
     glRotatef(-anglex+angley,0.0,0.0,1.0);
 
     glScalef(Scal,Scal,Scal);
-
-    //glRotatef(180,0.0,1.0,0.0);
-    //glRotatef(180,1.0,0.0,0.0);
+/*
+    glRotatef(180,0.0,1.0,0.0);
+    glRotatef(180,1.0,0.0,0.0);*/
 
     glTranslatef(-trX,trY,0.);
 
