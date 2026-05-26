@@ -38,7 +38,6 @@ bool tracePCI=true;
 int nbIter=0;
 PH parametreHC;
 vector<PointMassique> LstPoint;
-PointMassique P0,P1,P2,P3;
 bool okTxt = false;
 int numCourbe=0;
 int degre=2;
@@ -128,8 +127,8 @@ int main(int argc,char **argv)
 
 
 void initParamH(int mode){
-  double w1= P1.getCW().getX();
-  double w2= P2.getCW().getX();
+  double w1= LstPoint[1].getCW().getX();
+  double w2= LstPoint[2].getCW().getX();
 
   parametresHC.clear();
   if(mode==0){
@@ -257,22 +256,22 @@ void actualiseCourbe(){
   cc.couleur.g = 0.0;
   cc.couleur.b = 0.0;
   cout<<"Point :"<<endl;
-  P0.afficher();
-  P1.afficher();
-  P2.afficher();
-  P3.afficher();
-  cc.points.push_back(P0);
-  cc.points.push_back(P1);
 
-  cc.points.push_back(P2);
-  cc.points.push_back(P3);
+  for(int i=0;i<=degre;i++){
+    LstPoint[i].afficher();
+    cc.points.push_back(LstPoint[i]);
+
+  }
+
+
+
 
   courbesComplexe.push_back(cc);
 
 }
 
 void initCourbe(int numCourbe) {
-
+LstPoint.clear();
   double w1 = std::sqrt(
     2*std::sqrt(3) + 4*std::sqrt(2) + 2
   ) / 2.0;
@@ -284,38 +283,44 @@ void initCourbe(int numCourbe) {
           /*
 
           */
-          P0=PointMassique(
-            Complexe(1.0, 1.0),
-            Complexe(0.0, 0.0)
-          );
-      
-          P1=PointMassique(
+         LstPoint.push_back(PointMassique(
+          Complexe(1.0, 1.0),
+          Complexe(0.0, 0.0)
+        ));
+
+
+        LstPoint.push_back(PointMassique(
             Complexe(0.0, 0.0),
             Complexe(1.0, 0.0)
-          );
-        
-          P2=PointMassique(
+          ));
+
+
+          LstPoint.push_back(PointMassique(
             Complexe(1.0, -1.0),
             Complexe(0.0, 0.0)
-          );
+          ));
+
+
 
           break;
       case 1:
           cout << "Courbe 1" << endl;
-          P0=PointMassique(
+
+
+          LstPoint.push_back(PointMassique(
             Complexe(2.0, 0.0),
             Complexe(1.0, 0.0)
-          );
-        
-          P1=PointMassique(
+          ));
+          LstPoint.push_back(PointMassique(
             Complexe(2.0, 2.0),
             Complexe(-sqrt(2)/2, 0.0)
-          );
+          ));
         
-          P2=PointMassique(
+          LstPoint.push_back(PointMassique(
             Complexe(0.0, 2.0),
             Complexe(1.0, 0.0)
-          );
+          ));
+          
 
           break;
 
@@ -326,46 +331,47 @@ void initCourbe(int numCourbe) {
       case 2:
           cout << "Courbe 2" << endl;
 
-          P0=PointMassique(
+          LstPoint.push_back(PointMassique(
             Complexe(std::sqrt(2), 1.0),
             Complexe(1.0, 0.0)
-          );
-        
-
-          P1=PointMassique(
+          ));
+          LstPoint.push_back(PointMassique(
             Complexe(
                 ((std::sqrt(2)/2.0) - (std::sqrt(3)/3.0))*(3+std::sqrt(3)),
                 1 + (1+std::sqrt(3))*(1-std::sqrt(2))
             ),
             Complexe(w1,0)
-          );
-        
-          P2=PointMassique(
+          ));
+          LstPoint.push_back(PointMassique(
             Complexe(2.0 , -std::sqrt(3)),
             Complexe(1.0, 0.0)
-          );
-
+          ));
+          
           
           break;
 
-      case 3: //demi cercle
+      case 3: //demi cercle //Problème de suitage avec la liste à fix demain
           cout << "Courbe 3" << endl;
-          P0=PointMassique(
+
+          double p0X,p0Y,p2X,p2Y,midX,midY,dx,dy,nx,ny,rayoncercleP2P0,p1X,p1Y,norme;
+          
+          LstPoint.push_back(PointMassique(
             Complexe(-1.0, 0.0),
             Complexe(1.0, 0.0)
-          );
-        
-        
-          P2=PointMassique(
+          ));
+
+          LstPoint.push_back(PointMassique(
             Complexe(1.0 , 0.0),
             Complexe(1.0, 0.0)
-          );
-          double p0X,p0Y,p2X,p2Y,midX,midY,dx,dy,nx,ny,rayoncercleP2P0,p1X,p1Y,norme;
-          p0X = P0.getCP().getX();
-          p0Y = P0.getCP().getIY();
+          ));
+
+          p0X = LstPoint[0].getCP().getX();
+          p0Y = LstPoint[0].getCP().getIY();
           
-          p2X = P2.getCP().getX();
-          p2Y = P2.getCP().getIY();
+
+
+          p2X = LstPoint[2].getCP().getX();
+          p2Y = LstPoint[2].getCP().getIY();
           
           // milieu
           midX = (p0X + p2X) / 2.0; //X Y milieu de P0 P2
@@ -382,12 +388,14 @@ void initCourbe(int numCourbe) {
           // point de contrôle
           p1X = midX + nx;
           p1Y = midY + ny;
-          
-          P1 = PointMassique(
-              Complexe(p1X, p1Y),
-              Complexe(0.0, 0.0)
-          );
 
+
+
+          LstPoint.push_back( PointMassique(
+            Complexe(p1X, p1Y),
+            Complexe(0.0, 0.0)
+          ));
+          
           break;  
 
       default:
@@ -546,29 +554,31 @@ void drawGUI()
 }
 if (ImGui::CollapsingHeader("Point")) { // a opti plus tard
 
-  double p0X = P0.getCP().getX();
-  double p0Y = P0.getCP().getIY();
 
-  double p1X = P1.getCP().getX();
-  double p1Y = P1.getCP().getIY();
 
-  double p2X = P2.getCP().getX();
-  double p2Y = P2.getCP().getIY();
+  double p0X = LstPoint[0].getCP().getX();
+  double p0Y = LstPoint[0].getCP().getIY();
 
-  double p3X = P3.getCP().getX();
-  double p3Y = P3.getCP().getIY();
+  double p1X = LstPoint[1].getCP().getX();
+  double p1Y = LstPoint[1].getCP().getIY();
 
-  double p0WX = P0.getCW().getX();
-  double p0WY = P0.getCW().getIY();
+  double p2X = LstPoint[2].getCP().getX();
+  double p2Y = LstPoint[2].getCP().getIY();
 
-  double p1WX = P1.getCW().getX();
-  double p1WY = P1.getCW().getIY();
+  double p3X = LstPoint[3].getCP().getX();
+  double p3Y = LstPoint[3].getCP().getIY();
 
-  double p2WX = P2.getCW().getX();
-  double p2WY = P2.getCW().getIY();
+  double p0WX = LstPoint[0].getCW().getX();
+  double p0WY = LstPoint[0].getCW().getIY();
 
-  double p3WX = P3.getCW().getX();
-  double p3WY = P3.getCW().getIY();
+  double p1WX = LstPoint[1].getCW().getX();
+  double p1WY = LstPoint[1].getCW().getIY();
+
+  double p2WX = LstPoint[2].getCW().getX();
+  double p2WY = LstPoint[2].getCW().getIY();
+
+  double p3WX = LstPoint[3].getCW().getX();
+  double p3WY = LstPoint[3].getCW().getIY();
 
   ImGui::Text("P0");
   ImGui::InputDouble("P0 X", &p0X, 0.01, 1.0, "%.4f");
@@ -602,18 +612,18 @@ if (ImGui::CollapsingHeader("Point")) { // a opti plus tard
   ImGui::InputDouble("P3 WX", &p3WX, 0.01, 1.0, "%.4f");
   ImGui::InputDouble("P3 WY", &p3WY, 0.01, 1.0, "%.4f");
 
-  // Réécriture des points
-  P0.setCP(Complexe(p0X, p0Y));
-  P0.setCW(Complexe(p0WX, p0WY));
-
-  P1.setCP(Complexe(p1X, p1Y));
-  P1.setCW(Complexe(p1WX, p1WY));
-
-  P2.setCP(Complexe(p2X, p2Y));
-  P2.setCW(Complexe(p2WX, p2WY));
-
-  P3.setCP(Complexe(p3X, p3Y));
-  P3.setCW(Complexe(p3WX, p3WY));
+    // Réécriture des points
+    LstPoint[0].setCP(Complexe(p0X, p0Y));
+    LstPoint[0].setCW(Complexe(p0WX, p0WY));
+  
+    LstPoint[1].setCP(Complexe(p1X, p1Y));
+    LstPoint[1].setCW(Complexe(p1WX, p1WY));
+  
+    LstPoint[2].setCP(Complexe(p2X, p2Y));
+    LstPoint[2].setCW(Complexe(p2WX, p2WY));
+  
+    LstPoint[3].setCP(Complexe(p3X, p3Y));
+    LstPoint[3].setCW(Complexe(p3WX, p3WY));
 
   glutPostRedisplay();
 }
