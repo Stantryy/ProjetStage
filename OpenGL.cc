@@ -264,6 +264,7 @@ void initCourbe(int numCourbe) {
   switch(numCourbe){
       case 0:
           cout << "Courbe 0" << endl;
+          /*
           P0=PointMassique(
             Complexe(std::sqrt(2), 1.0),
             Complexe(1.0, 0.0)
@@ -286,9 +287,27 @@ void initCourbe(int numCourbe) {
           cc.couleur.g = 0.0;
           cc.couleur.b = 0.0;
           break;
+          */
+          P0=PointMassique(
+            Complexe(1.0, 1.0),
+            Complexe(0.0, 0.0)
+          );
+      
+          P1=PointMassique(
+            Complexe(0.0, 0.0),
+            Complexe(1.0, 0.0)
+          );
+        
+          P2=PointMassique(
+            Complexe(1.0, -1.0),
+            Complexe(0.0, 0.0)
+          );
+          cc.couleur.r = 1.0;
+          cc.couleur.g = 0.0;
+          cc.couleur.b = 0.0;
+          break;
       case 1:
           cout << "Courbe 1" << endl;
-          cout << "Courbe 0" << endl;
           P0=PointMassique(
             Complexe(2.0, 0.0),
             Complexe(1.0, 0.0)
@@ -309,8 +328,29 @@ void initCourbe(int numCourbe) {
           break;
 
 
+
+
+
       case 2:
           cout << "Courbe 2" << endl;
+
+          P0=PointMassique(
+            Complexe(1.0, 1.0),
+            Complexe(0.0, 0.0)
+          );
+      
+          P1=PointMassique(
+            Complexe(0.0, 0.0),
+            Complexe(1.0, 0.0)
+          );
+        
+          P2=PointMassique(
+            Complexe(1.0, -1.0),
+            Complexe(0.0, 0.0)
+          );
+          cc.couleur.r = 1.0;
+          cc.couleur.g = 0.0;
+          cc.couleur.b = 0.0;
           break;
 
       case 3:

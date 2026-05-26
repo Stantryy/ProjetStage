@@ -125,53 +125,17 @@ double calculerB_h1(courbeC P) {
 
     // Calcul de la somme massique S = P0 ⊕ 2⊙P1 ⊕ P2
     // poids
-    Complexe deux(2.0, 0.0);
-    PointMassique S = P.points[0]
-        .SommeMassique(P.points[1].MultiplicationMassique(deux))
-        .SommeMassique(P.points[2]);
 
-    double ws  = S.getCW().getX();   // poids de S
-    double normS = S.getCP().Module(); //norm de S
+    double ws  = w0+2*w1+w2;
 
     // ── Cas 1 : w0 ≠ 0 et w2 ≠ 0 → deux points pondérés ──────────
     // On veut b² × ws = 1  (W0=W2=1 après normalisation)
-    if (fabs(w0) > 1e-10 && fabs(w2) > 1e-10) {
-        if (fabs(ws) < 1e-12) return 1.0;
-        return sqrt(1.0 / fabs(ws));
+    if (!(fabs(ws) < 1e-12)){
+        return sqrt(1.0 / ws);
     }
-
-    // ── Cas 2 : w0 = 0 et w2 = 0 → deux vecteurs ─────────────────
-    if (fabs(w0) < 1e-10 && fabs(w2) < 1e-10) {
-        double norm0 = P.points[0].getCP().Module();
-        if (normS < 1e-12) return 1.0;
-        return sqrt(norm0 / normS);
+    else{
+        return 1.0;
     }
-
-    // ── Cas 3 : w0 ≠ 0 et w2 = 0 → point → vecteur ───────────────
-    if (fabs(w0) > 1e-10 && fabs(w2) < 1e-10) {
-        if (fabs(ws) > 1e-10) {
-            // S est un point : b² × ws = w0
-            return sqrt(fabs(w0 / ws));
-        } else {
-            // S est un vecteur : égaliser les normes avec w0
-            if (normS < 1e-12) return 1.0;
-            return sqrt(fabs(w0) / normS);
-        }
-    }
-
-    // ── Cas 4 : w0 = 0 et w2 ≠ 0 → vecteur → point ───────────────
-    if (fabs(w0) < 1e-10 && fabs(w2) > 1e-10) {
-        if (fabs(ws) > 1e-10) {
-            // S est un point : b² × ws = w2
-            return sqrt(fabs(w2 / ws));
-        } else {
-            // S est un vecteur : égaliser les normes avec w2
-            if (normS < 1e-12) return 1.0;
-            return sqrt(fabs(w2) / normS);
-        }
-    }
-
-    return 1.0;
 }
 
 // ─────────────────────────────────────────────────────────────────
