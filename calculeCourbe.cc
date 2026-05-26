@@ -285,11 +285,20 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
                 cool.r=1.0,
                 cool.g=0.0;
                 cool.b=1.0;
+                cout<<"Q controle :"<<endl;
+
                 tracePointsC(Q,cool);
+                for (int i = 0; i < Q.points.size(); i++) {
+                    Q.points[i].afficher();
+                }
                 cool.r=0.0,
                 cool.g=1.0;
                 cool.b=0.0;
                 tracePointsC(R,cool);
+                cout<<"R controle :"<<endl;
+                for (int i = 0; i < R.points.size(); i++) {
+                    R.points[i].afficher();
+                }
             }
     
             nouvelles.push_back(Q);
