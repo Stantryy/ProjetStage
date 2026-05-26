@@ -1,5 +1,6 @@
 #include "calculeCourbe.h"
 #include "structures.h"
+#include "traceBiblio.h"
 
 PointMassique bezierComplexe(double t, int indiceCourbe, vector<courbeC> courbes)
 {
@@ -211,7 +212,7 @@ courbeC sousCourbeH1(courbeC P) {
     ph.b = b;
     ph.c = 1.0;
     ph.d = 2.0 * b;
-
+    cout<< endl;
     cout << "h1 → b=" << b
          << " | PH: a=" << ph.a
          << " b=" << ph.b
@@ -278,6 +279,19 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
         for (auto& c : courbes) { //itére sur la liste original ou sur les nouvelle si pas la première itération
             courbeC Q = sousCourbeH1(c);  // [0 ; 1/2] //sous courbe 1
             courbeC R = sousCourbeH2(c);  // [1/2 ; 1] //sous courbe 2
+
+            if(iter==nbIterations-1){
+                Couleur cool;
+                cool.r=1.0,
+                cool.g=0.0;
+                cool.b=1.0;
+                tracePointsC(Q,cool);
+                cool.r=0.0,
+                cool.g=1.0;
+                cool.b=0.0;
+                tracePointsC(R,cool);
+            }
+    
             nouvelles.push_back(Q);
             nouvelles.push_back(R);
         }

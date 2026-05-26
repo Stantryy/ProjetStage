@@ -3,7 +3,20 @@
 #include "calculeCourbe.h"
 #include "PointMassique.h"
 
+void tracePointsC(courbeC courbe,Couleur cool){
 
+    if(tracePCQ==true){
+    
+        for (int i = 0; i < courbe.points.size(); i++){ //trace les points Q de la couleur associé à la courbe
+            glColor3f(cool.r,cool.g,cool.b); 
+            glPushMatrix();
+            glTranslatef(courbe.points[i].getCP().getX(), courbe.points[i].getCP().getIY(), 0.0);
+            glutSolidSphere(0.02, 16, 16);
+            glPopMatrix();
+        }
+    }
+
+}
 void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH parametreHC){
     vector<PointMassique> PM = courbes[indiceCourbe].points;
     if(tracePCI==true){
@@ -14,7 +27,7 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
 
             glTranslatef(PM[i].getCP().getX(), PM[i].getCP().getIY(), 0.0);
 
-            glutSolidSphere(0.05, 16, 16);
+            glutSolidSphere(0.05, 8, 8);
 
             glPopMatrix();
         }
