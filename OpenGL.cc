@@ -265,28 +265,7 @@ void initCourbe(int numCourbe) {
       case 0:
           cout << "Courbe 0" << endl;
           /*
-          P0=PointMassique(
-            Complexe(std::sqrt(2), 1.0),
-            Complexe(1.0, 0.0)
-          );
-        
 
-          P1=PointMassique(
-            Complexe(
-                ((std::sqrt(2)/2.0) - (std::sqrt(3)/3.0))*(3+std::sqrt(3)),
-                1 + (1+std::sqrt(3))*(1-std::sqrt(2))
-            ),
-            Complexe(w1,0)
-          );
-        
-          P2=PointMassique(
-            Complexe(2.0 , -std::sqrt(3)),
-            Complexe(1.0, 0.0)
-          );
-          cc.couleur.r = 1.0;
-          cc.couleur.g = 0.0;
-          cc.couleur.b = 0.0;
-          break;
           */
           P0=PointMassique(
             Complexe(1.0, 1.0),
@@ -335,27 +314,72 @@ void initCourbe(int numCourbe) {
           cout << "Courbe 2" << endl;
 
           P0=PointMassique(
-            Complexe(1.0, 1.0),
-            Complexe(0.0, 0.0)
-          );
-      
-          P1=PointMassique(
-            Complexe(0.0, 0.0),
+            Complexe(std::sqrt(2), 1.0),
             Complexe(1.0, 0.0)
           );
         
+
+          P1=PointMassique(
+            Complexe(
+                ((std::sqrt(2)/2.0) - (std::sqrt(3)/3.0))*(3+std::sqrt(3)),
+                1 + (1+std::sqrt(3))*(1-std::sqrt(2))
+            ),
+            Complexe(w1,0)
+          );
+        
           P2=PointMassique(
-            Complexe(1.0, -1.0),
-            Complexe(0.0, 0.0)
+            Complexe(2.0 , -std::sqrt(3)),
+            Complexe(1.0, 0.0)
           );
           cc.couleur.r = 1.0;
           cc.couleur.g = 0.0;
           cc.couleur.b = 0.0;
+          
           break;
 
-      case 3:
+      case 3: //demi cercle
           cout << "Courbe 3" << endl;
-          break;   break;
+          P0=PointMassique(
+            Complexe(-1.0, 0.0),
+            Complexe(1.0, 0.0)
+          );
+        
+        
+          P2=PointMassique(
+            Complexe(1.0 , 0.0),
+            Complexe(1.0, 0.0)
+          );
+          double p0X,p0Y,p2X,p2Y,midX,midY,dx,dy,nx,ny,rayoncercleP2P0,p1X,p1Y,norme;
+          p0X = P0.getCP().getX();
+          p0Y = P0.getCP().getIY();
+          
+          p2X = P2.getCP().getX();
+          p2Y = P2.getCP().getIY();
+          
+          // milieu
+          midX = (p0X + p2X) / 2.0; //X Y milieu de P0 P2
+          midY = (p0Y + p2Y) / 2.0;
+          
+          // vecteur P0 -> P2
+          dx = p2X - p0X;
+          dy = p2Y - p0Y;
+          
+          // rotation +90 si inverse -90
+          nx = -dy/2;
+          ny = dx/2;
+
+          // point de contrôle
+          p1X = midX + nx;
+          p1Y = midY + ny;
+          
+          P1 = PointMassique(
+              Complexe(p1X, p1Y),
+              Complexe(0.0, 0.0)
+          );
+          cc.couleur.r = 1.0;
+          cc.couleur.g = 0.0;
+          cc.couleur.b = 0.0;
+          break;  
 
       default:
           cout << "Courbe inconnu" << endl;
