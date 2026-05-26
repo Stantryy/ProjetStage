@@ -118,6 +118,7 @@ courbeC calculerQ(courbeC P, PH hc) {
 // Corollaire 1 : h1(0)=0, h1(1)=1/2
 // ─────────────────────────────────────────────────────────────────
 double calculerB_h1(courbeC P) {
+    //Reel
     double w0 = P.points[0].getCW().getX();
     double w1 = P.points[1].getCW().getX();
     double w2 = P.points[2].getCW().getX();
@@ -232,7 +233,7 @@ courbeC sousCourbeH1(courbeC P) {
 // Q2 = P2
 // ─────────────────────────────────────────────────────────────────
 courbeC sousCourbeH2(courbeC P) {
-    double a = calculerA_h2(P);
+    double a = calculerA_h2(P); //a = bh1
     Complexe aC(a, 0.0);
     Complexe a2 = aC.Multiplication(aC);
     Complexe deux(2.0, 0.0);
@@ -250,7 +251,7 @@ courbeC sousCourbeH2(courbeC P) {
 
     PH ph;
     ph.a = a;
-    ph.b = 1.0;
+    ph.b = 1.0; //pour aller au bout
     ph.c = 2.0 * a;
     ph.d = 1.0;
 
@@ -271,7 +272,7 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
     vector<courbeC> courbes = {courbeInit}; //charge la courbe mère
 
     for (int iter = 0; iter < nbIterations; iter++) {
-        vector<courbeC> nouvelles;
+        vector<courbeC> nouvelles; //clear buffer courbe
         cout << "── Itération " << iter+1
              << " : " << courbes.size()
              << " courbe(s) → ";
