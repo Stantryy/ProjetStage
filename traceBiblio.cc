@@ -150,11 +150,11 @@ void traceBezierHomogaphiqueLineaire(vector<courbeC> courbesComplexe,vector<PH> 
     }
 }
 
-void traceBezierHomogaphiqueNnLineaire(vector<courbeC> courbesComplexe,vector<PH> parametresHC,int nbIter){
+void traceBezierHomogaphiqueNnLineaire(vector<courbeC> courbesComplexe,int nbIter){
     
     for (int i = 0; i < courbesComplexe.size(); i++){
 
-            traceBezierComplexe2(i, courbesComplexe, parametresHC[i],nbIter);
+            traceBezierComplexe2(i, courbesComplexe, nbIter);
 
         
     }
@@ -185,7 +185,7 @@ glBegin(GL_POINTS);*/
 
 }
 
-void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe, PH parametreHC,int nbIter){   
+void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe,int nbIter){   
     // Pour chaque courbe initiale, subdiviser et tracer
 
     vector<courbeC> sousCorbes = subdiviserCourbe(

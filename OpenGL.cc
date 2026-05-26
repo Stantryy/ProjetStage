@@ -37,9 +37,11 @@ bool tracePCQ=false;
 bool tracePCI=true;
 int nbIter=0;
 PH parametreHC;
-PointMassique P0,P1,P2;
+vector<PointMassique> LstPoint;
+PointMassique P0,P1,P2,P3;
 bool okTxt = false;
 int numCourbe=0;
+int degre=2;
 bool casteljauLineaire=false;
 ///////////////////////////
 
@@ -138,9 +140,6 @@ void initParamH(int mode){
     parametreHC.d= 1.0;
 
     parametresHC.push_back(parametreHC);
-
-
-
 
   }
   else if(mode==1){
@@ -251,11 +250,29 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 	glEnd();	// fin de glBegin
 }
 
+void actualiseCourbe(){
+  courbeC cc;
+  courbesComplexe.clear();
+  cc.couleur.r = 1.0;
+  cc.couleur.g = 0.0;
+  cc.couleur.b = 0.0;
+  cout<<"Point :"<<endl;
+  P0.afficher();
+  P1.afficher();
+  P2.afficher();
+  P3.afficher();
+  cc.points.push_back(P0);
+  cc.points.push_back(P1);
+
+  cc.points.push_back(P2);
+  cc.points.push_back(P3);
+
+  courbesComplexe.push_back(cc);
+
+}
 
 void initCourbe(int numCourbe) {
 
-  courbeC cc;
-  courbesComplexe.clear();
   double w1 = std::sqrt(
     2*std::sqrt(3) + 4*std::sqrt(2) + 2
   ) / 2.0;
@@ -281,9 +298,7 @@ void initCourbe(int numCourbe) {
             Complexe(1.0, -1.0),
             Complexe(0.0, 0.0)
           );
-          cc.couleur.r = 1.0;
-          cc.couleur.g = 0.0;
-          cc.couleur.b = 0.0;
+
           break;
       case 1:
           cout << "Courbe 1" << endl;
@@ -301,9 +316,7 @@ void initCourbe(int numCourbe) {
             Complexe(0.0, 2.0),
             Complexe(1.0, 0.0)
           );
-          cc.couleur.r = 1.0;
-          cc.couleur.g = 0.0;
-          cc.couleur.b = 0.0;
+
           break;
 
 
@@ -331,9 +344,7 @@ void initCourbe(int numCourbe) {
             Complexe(2.0 , -std::sqrt(3)),
             Complexe(1.0, 0.0)
           );
-          cc.couleur.r = 1.0;
-          cc.couleur.g = 0.0;
-          cc.couleur.b = 0.0;
+
           
           break;
 
@@ -376,9 +387,7 @@ void initCourbe(int numCourbe) {
               Complexe(p1X, p1Y),
               Complexe(0.0, 0.0)
           );
-          cc.couleur.r = 1.0;
-          cc.couleur.g = 0.0;
-          cc.couleur.b = 0.0;
+
           break;  
 
       default:
@@ -389,18 +398,7 @@ void initCourbe(int numCourbe) {
 
   
 
-  cout<<"//////////////////////////////////////////"<<endl;
-
-  cout<<"Point :"<<endl;
-  P0.afficher();
-  P1.afficher();
-  P2.afficher();
-  cc.points.push_back(P0);
-  cc.points.push_back(P1);
-
-  cc.points.push_back(P2);
-
-  courbesComplexe.push_back(cc);
+  actualiseCourbe();
 
 
 }
@@ -423,7 +421,7 @@ void compileCourbe()
 
     }
     else{
-      traceBezierHomogaphiqueNnLineaire(courbesComplexe,parametresHC,nbIter);
+      traceBezierHomogaphiqueNnLineaire(courbesComplexe,nbIter);
 
     }
 
@@ -433,7 +431,6 @@ void compileCourbe()
 }
 
 
-
 void drawGUI()
 {
   ImGui::SetNextWindowSize(ImVec2(300, 400), ImGuiCond_Once);
@@ -441,7 +438,7 @@ void drawGUI()
   ImGui::Begin("Controle Courbe");
 
   ImGui::Text("Parametre HC");
-
+  ImGui::SetWindowFontScale(1.5f); // 1.0 = normal
 
   if (ImGui::SliderInt("mode", &mode, 0, 4))
   {
@@ -460,6 +457,11 @@ void drawGUI()
       compileCourbe();  
   }
   if (ImGui::SliderInt("Nombre D'iteration", &nbIter, 0, 4))
+  {
+      compileCourbe();
+
+  }
+  if (ImGui::SliderInt("Degrée", &degre, 2, 4))
   {
       compileCourbe();
 
@@ -542,9 +544,84 @@ void drawGUI()
 
 
 }
+if (ImGui::CollapsingHeader("Point")) { // a opti plus tard
+
+  double p0X = P0.getCP().getX();
+  double p0Y = P0.getCP().getIY();
+
+  double p1X = P1.getCP().getX();
+  double p1Y = P1.getCP().getIY();
+
+  double p2X = P2.getCP().getX();
+  double p2Y = P2.getCP().getIY();
+
+  double p3X = P3.getCP().getX();
+  double p3Y = P3.getCP().getIY();
+
+  double p0WX = P0.getCW().getX();
+  double p0WY = P0.getCW().getIY();
+
+  double p1WX = P1.getCW().getX();
+  double p1WY = P1.getCW().getIY();
+
+  double p2WX = P2.getCW().getX();
+  double p2WY = P2.getCW().getIY();
+
+  double p3WX = P3.getCW().getX();
+  double p3WY = P3.getCW().getIY();
+
+  ImGui::Text("P0");
+  ImGui::InputDouble("P0 X", &p0X, 0.01, 1.0, "%.4f");
+  ImGui::InputDouble("P0 Y", &p0Y, 0.01, 1.0, "%.4f");
+
+  ImGui::InputDouble("P0 WX", &p0WX, 0.01, 1.0, "%.4f");
+  ImGui::InputDouble("P0 WY", &p0WY, 0.01, 1.0, "%.4f");
+
+  ImGui::Separator();
+
+  ImGui::Text("P1");
+  ImGui::InputDouble("P1 X", &p1X, 0.01, 1.0, "%.4f");
+  ImGui::InputDouble("P1 Y", &p1Y, 0.01, 1.0, "%.4f");
+
+  ImGui::InputDouble("P1 WX", &p1WX, 0.01, 1.0, "%.4f");
+  ImGui::InputDouble("P1 WY", &p1WY, 0.01, 1.0, "%.4f");
+
+  ImGui::Separator();
+
+  ImGui::Text("P2");
+  ImGui::InputDouble("P2 X", &p2X, 0.01, 1.0, "%.4f");
+  ImGui::InputDouble("P2 Y", &p2Y, 0.01, 1.0, "%.4f");
+
+  ImGui::InputDouble("P2 WX", &p2WX, 0.01, 1.0, "%.4f");
+  ImGui::InputDouble("P2 WY", &p2WY, 0.01, 1.0, "%.4f");
+
+  ImGui::Text("P3");
+  ImGui::InputDouble("P3 X", &p3X, 0.01, 1.0, "%.4f");
+  ImGui::InputDouble("P3 Y", &p3Y, 0.01, 1.0, "%.4f");
+
+  ImGui::InputDouble("P3 WX", &p3WX, 0.01, 1.0, "%.4f");
+  ImGui::InputDouble("P3 WY", &p3WY, 0.01, 1.0, "%.4f");
+
+  // Réécriture des points
+  P0.setCP(Complexe(p0X, p0Y));
+  P0.setCW(Complexe(p0WX, p0WY));
+
+  P1.setCP(Complexe(p1X, p1Y));
+  P1.setCW(Complexe(p1WX, p1WY));
+
+  P2.setCP(Complexe(p2X, p2Y));
+  P2.setCW(Complexe(p2WX, p2WY));
+
+  P3.setCP(Complexe(p3X, p3Y));
+  P3.setCW(Complexe(p3WX, p3WY));
+
+  glutPostRedisplay();
+}
+
 if(ImGui::Button("actualiser")){
   initParamH(mode);
-  initCourbe(numCourbe);
+
+  actualiseCourbe();
   compileCourbe();  
   glutPostRedisplay();
 
