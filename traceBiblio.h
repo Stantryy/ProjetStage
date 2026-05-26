@@ -7,8 +7,10 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
 void afficheT(double t, int indiceCourbe,vector<courbe> courbes);
 void trace_segment(double x0, double y0,double x1, double y1, double red, double green, double blue, double size);
 void traceBezierComplexe(int indiceCourbe,vector<courbeC> courbes,PH parametreHC);
+void traceBezierComplexe2(int indiceCourbe,vector<courbeC> courbes,PH parametreHC,int nbIter);
+
 
 void traceBezierHomogaphiqueLineaire(vector<courbeC> courbesComplexe,vector<PH> parametresHC);
-
+void traceBezierHomogaphiqueNnLineaire(vector<courbeC> courbesComplexe,vector<PH> parametresHC, int nbIter);
 
 #endif

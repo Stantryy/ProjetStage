@@ -110,14 +110,85 @@ courbeC calculerQ(courbeC P, PH hc) {
 
  /////////////////// pour subdivision régulière
 
-// Calcule les deux sous-courbes Q (h1) et R (h2) depuis une courbe
-// en utilisant les Tables 3 et 4 de l'article (cas quadratique)
+// ─────────────────────────────────────────────────────────────────
+// Calcule b pour h1 tel que W0 = W2 (ou ||Q0|| = ||Q2|| si vecteurs)
+// h1(u) = bu / (c(1-u) + 2bu)
+// avec a=0, d=2b
+// Corollaire 1 : h1(0)=0, h1(1)=1/2
+// ─────────────────────────────────────────────────────────────────
+double calculerB_h1(courbeC P) {
+    double w0 = P.points[0].getCW().getX();
+    double w1 = P.points[1].getCW().getX();
+    double w2 = P.points[2].getCW().getX();
 
-courbeC calculerQh1(courbeC P, double b) {
-    // Table 3 : h1 map [0,1] -> [0, 1/2]
-    // Q0 = P0
-    // Q1 = b ⊙ (P0 ⊕ P1)
-    // Q2 = b² ⊙ (P0 ⊕ 2⊙P1 ⊕ P2)
+    // Calcul de la somme massique S = P0 ⊕ 2⊙P1 ⊕ P2
+    // poids
+    Complexe deux(2.0, 0.0);
+    PointMassique S = P.points[0]
+        .SommeMassique(P.points[1].MultiplicationMassique(deux))
+        .SommeMassique(P.points[2]);
+
+    double ws  = S.getCW().getX();   // poids de S
+    double normS = S.getCP().Module(); //norm de S
+
+    // ── Cas 1 : w0 ≠ 0 et w2 ≠ 0 → deux points pondérés ──────────
+    // On veut b² × ws = 1  (W0=W2=1 après normalisation)
+    if (fabs(w0) > 1e-10 && fabs(w2) > 1e-10) {
+        if (fabs(ws) < 1e-12) return 1.0;
+        return sqrt(1.0 / fabs(ws));
+    }
+
+    // ── Cas 2 : w0 = 0 et w2 = 0 → deux vecteurs ─────────────────
+    if (fabs(w0) < 1e-10 && fabs(w2) < 1e-10) {
+        double norm0 = P.points[0].getCP().Module();
+        if (normS < 1e-12) return 1.0;
+        return sqrt(norm0 / normS);
+    }
+
+    // ── Cas 3 : w0 ≠ 0 et w2 = 0 → point → vecteur ───────────────
+    if (fabs(w0) > 1e-10 && fabs(w2) < 1e-10) {
+        if (fabs(ws) > 1e-10) {
+            // S est un point : b² × ws = w0
+            return sqrt(fabs(w0 / ws));
+        } else {
+            // S est un vecteur : égaliser les normes avec w0
+            if (normS < 1e-12) return 1.0;
+            return sqrt(fabs(w0) / normS);
+        }
+    }
+
+    // ── Cas 4 : w0 = 0 et w2 ≠ 0 → vecteur → point ───────────────
+    if (fabs(w0) < 1e-10 && fabs(w2) > 1e-10) {
+        if (fabs(ws) > 1e-10) {
+            // S est un point : b² × ws = w2
+            return sqrt(fabs(w2 / ws));
+        } else {
+            // S est un vecteur : égaliser les normes avec w2
+            if (normS < 1e-12) return 1.0;
+            return sqrt(fabs(w2) / normS);
+        }
+    }
+
+    return 1.0;
+}
+
+// ─────────────────────────────────────────────────────────────────
+// Calcule a pour h2 — par symétrie a = b (démontré dans l'article)
+// h2(u) = a(1-u)+u / (2a(1-u)+u)
+// avec b=d=1, c=2a
+// Corollaire 2 : h2(0)=1/2, h2(1)=1
+// ─────────────────────────────────────────────────────────────────
+double calculerA_h2(courbeC P) {
+    // Symétrique de h1 → même calcul
+    return calculerB_h1(P);
+}
+
+// ─────────────────────────────────────────────────────────────────
+// Table 3 : sous-courbe Q via h1
+// première sous courbe
+// ─────────────────────────────────────────────────────────────────
+courbeC sousCourbeH1(courbeC P) {
+    double b = calculerB_h1(P);
     Complexe bC(b, 0.0);
     Complexe b2 = bC.Multiplication(bC);
     Complexe deux(2.0, 0.0);
@@ -133,17 +204,34 @@ courbeC calculerQh1(courbeC P, double b) {
         .SommeMassique(P.points[2])
         .MultiplicationMassique(b2);
 
+    // Construction des PH résultants pour affichage/debug
+    // h1 : a=0, b=b, c=1, d=2b
+    PH ph;
+    ph.a = 0.0;
+    ph.b = b;
+    ph.c = 1.0;
+    ph.d = 2.0 * b;
+
+    cout << "h1 → b=" << b
+         << " | PH: a=" << ph.a
+         << " b=" << ph.b
+         << " c=" << ph.c
+         << " d=" << ph.d << endl;
+
     courbeC result;
     result.couleur = P.couleur;
-    result.points = {Q0, Q1, Q2};
+    result.points  = {Q0, Q1, Q2};
     return result;
 }
 
-courbeC calculerRh2(courbeC P, double a) {
-    // Table 4 : h2 map [0,1] -> [1/2, 1]
-    // Q0 = a² ⊙ (P0 ⊕ 2⊙P1 ⊕ P2)
-    // Q1 = a ⊙ (P1 ⊕ P2)
-    // Q2 = P2
+// ─────────────────────────────────────────────────────────────────
+// Table 4 : sous-courbe R via h2
+// Q0 = a² ⊙ (P0 ⊕ 2⊙P1 ⊕ P2)
+// Q1 = a  ⊙ (P1 ⊕ P2)
+// Q2 = P2
+// ─────────────────────────────────────────────────────────────────
+courbeC sousCourbeH2(courbeC P) {
+    double a = calculerA_h2(P);
     Complexe aC(a, 0.0);
     Complexe a2 = aC.Multiplication(aC);
     Complexe deux(2.0, 0.0);
@@ -159,39 +247,43 @@ courbeC calculerRh2(courbeC P, double a) {
 
     PointMassique Q2 = P.points[2];
 
+    PH ph;
+    ph.a = a;
+    ph.b = 1.0;
+    ph.c = 2.0 * a;
+    ph.d = 1.0;
+
+    cout << "h2 → a=" << a
+         << " | PH: a=" << ph.a
+         << " b=" << ph.b
+         << " c=" << ph.c
+         << " d=" << ph.d << endl;
+
     courbeC result;
     result.couleur = P.couleur;
-    result.points = {Q0, Q1, Q2};
+    result.points  = {Q0, Q1, Q2};
     return result;
-}
-
-// Calcule b optimal pour que le poids final vaille 1
-double calculerB(courbeC P) {
-    double w0 = P.points[0].getCW().getX();
-    double w1 = P.points[1].getCW().getX();
-    double w2 = P.points[2].getCW().getX();
-    double somme = w0 + 2.0*w1 + w2;
-    if (fabs(somme) < 1e-12) return 1.0;
-    return 1.0 / sqrt(fabs(somme));
 }
 
 // Subdivision itérative : retourne toutes les sous-courbes après n itérations
 vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
-    vector<courbeC> courbes = {courbeInit};
+    vector<courbeC> courbes = {courbeInit}; //charge la courbe mère
 
     for (int iter = 0; iter < nbIterations; iter++) {
         vector<courbeC> nouvelles;
-        for (auto& c : courbes) {
-            double b = calculerB(c);
-            double a = b; // toujours a = b dans le cas standard
+        cout << "── Itération " << iter+1
+             << " : " << courbes.size()
+             << " courbe(s) → ";
 
-            courbeC Q = calculerQh1(c, b);
-            courbeC R = calculerRh2(c, a);
-
+        for (auto& c : courbes) { //itére sur la liste original ou sur les nouvelle si pas la première itération
+            courbeC Q = sousCourbeH1(c);  // [0 ; 1/2] //sous courbe 1
+            courbeC R = sousCourbeH2(c);  // [1/2 ; 1] //sous courbe 2
             nouvelles.push_back(Q);
             nouvelles.push_back(R);
         }
-        courbes = nouvelles;
+
+        courbes = nouvelles; //charge les nouvelle courbe créer dans la  liste
+        cout << courbes.size() << " courbes" << endl;
     }
     return courbes;
 }

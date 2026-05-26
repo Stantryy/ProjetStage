@@ -35,11 +35,12 @@ vector<courbeC> courbesComplexe; // contiens les courbes à tracer
 vector<PH> parametresHC; // contiens les courbes à tracer
 bool tracePCQ=false;
 bool tracePCI=true;
-
+int nbIter=0;
 PH parametreHC;
 PointMassique P0,P1,P2;
 bool okTxt = false;
 int numCourbe=0;
+bool casteljauLineaire=false;
 ///////////////////////////
 
 bool changeMode=false; //activation ou non de changement de paramètre homographique
@@ -138,11 +139,7 @@ void initParamH(int mode){
 
     parametresHC.push_back(parametreHC);
 
-    parametreHC.b=0.0;
-    parametreHC.c=0.0;
-    parametreHC.d=0.0;
-    parametreHC.a=0.0;
-    parametresHC.push_back(parametreHC);
+
 
 
   }
@@ -154,11 +151,7 @@ void initParamH(int mode){
     parametreHC.d= 1.0;
     parametresHC.push_back(parametreHC);
 
-    parametreHC.b=0.0;
-    parametreHC.c=0.0;
-    parametreHC.d=0.0;
-    parametreHC.a=0.0;
-    parametresHC.push_back(parametreHC);
+
 
   }
   else if(mode==2){
@@ -169,13 +162,6 @@ void initParamH(int mode){
     parametreHC.d=1.0;
     parametresHC.push_back(parametreHC);
 
-
-    parametreHC.b=0.0;
-    parametreHC.c=0.0;
-    parametreHC.d=0.0;
-    parametreHC.a=0.0;
-    parametresHC.push_back(parametreHC);
-
   }
   else if(mode==3){
     
@@ -184,13 +170,6 @@ void initParamH(int mode){
     parametreHC.c= 0.1;
     parametreHC.d= 0.1;
     parametresHC.push_back(parametreHC);
-
-
-    parametreHC.b=0.0;
-    parametreHC.c=0.0;
-    parametreHC.d=0.0;
-    parametreHC.a=0.0;
-        parametresHC.push_back(parametreHC);
 
   }
   else{
@@ -243,17 +222,15 @@ void mouse(int button, int state,int x,int y)
 
 void mousemotion(int x,int y)
   {
-    if (presse) /* si le bouton gauche est presse */
+    if (presse) // si le bouton gauche est presse 
     {
-      /* on modifie les angles de rotation de l'objet
-	 en fonction de la position actuelle de la souris et de la derniere
-	 position sauvegardee */
+
       anglex=anglex+(x-xold); 
       angley=angley+(y-yold);
-      glutPostRedisplay(); /* on demande un rafraichissement de l'affichage */
+      glutPostRedisplay(); 
     }
     
-    xold=x; /* sauvegarde des valeurs courante de le position de la souris */
+    xold=x; // sauvegarde des valeurs courante de le position de la souris 
     yold=y;
   }
 
@@ -372,11 +349,21 @@ void init()
 
 }   
 GLuint courbeList = 1;
+
+
 void compileCourbe()
 {
     glNewList(courbeList, GL_COMPILE);
+    if(casteljauLineaire){
+      traceBezierHomogaphiqueLineaire(courbesComplexe,parametresHC);
 
-    traceBezierHomogaphiqueLineaire(courbesComplexe,parametresHC);
+    }
+    else{
+      traceBezierHomogaphiqueNnLineaire(courbesComplexe,parametresHC,nbIter);
+
+    }
+
+    
 
     glEndList();
 }
@@ -406,9 +393,11 @@ void drawGUI()
   if (ImGui::SliderInt("SelectionCourbe", &numCourbe, 0, 4))
   {
       initCourbe(numCourbe);
-  
+      compileCourbe();  
+  }
+  if (ImGui::SliderInt("Nombre D'iteration", &nbIter, 0, 4))
+  {
       compileCourbe();
-  
 
   }
 
@@ -429,6 +418,15 @@ void drawGUI()
 
   }
 
+  if(ImGui::Button("Linéaire")){
+    casteljauLineaire = !casteljauLineaire;
+    compileCourbe();
+
+  }
+
+
+
+  
 
   if(ImGui::CollapsingHeader("Vue")){
 
@@ -480,6 +478,14 @@ void drawGUI()
 
 
 }
+if(ImGui::Button("actualiser")){
+  initParamH(mode);
+  initCourbe(numCourbe);
+  compileCourbe();  
+  glutPostRedisplay();
+
+
+}
   if(ImGui::Button("Quit")){
     exit(0);
 
@@ -491,7 +497,6 @@ void drawGUI()
 
 
 
-// fonction permettant d'afficher les objets en utilisant des listes   
 void affichage()
 {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

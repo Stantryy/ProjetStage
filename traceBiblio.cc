@@ -133,16 +133,25 @@ void traceBezierHomogaphiqueLineaire(vector<courbeC> courbesComplexe,vector<PH> 
         for (int j = 0; j < parametresHC.size(); j++){
             traceBezierComplexe(i, courbesComplexe, parametresHC[j]);
 
-
         }
+    }
+}
+
+void traceBezierHomogaphiqueNnLineaire(vector<courbeC> courbesComplexe,vector<PH> parametresHC,int nbIter){
+    
+    for (int i = 0; i < courbesComplexe.size(); i++){
+
+            traceBezierComplexe2(i, courbesComplexe, parametresHC[i],nbIter);
+
+        
     }
 }
 
 void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametreHC){   
     glLineWidth(2.0);
-    //glBegin(GL_LINE_STRIP);
-    glPointSize(4);
-glBegin(GL_POINTS);
+    glBegin(GL_LINE_STRIP);
+/*   glPointSize(4);
+glBegin(GL_POINTS);*/
     glColor3f(1.0,0.0,1.0); //couleur courbe avec les points P initiaux ROUGE
     for(int i = 0; i <= 100; i++){
 
@@ -150,22 +159,6 @@ glBegin(GL_POINTS);
         double t = changementPH(u, parametreHC);
     
         PointMassique p =bezierComplexe(t, indiceCourbe, courbes); // calcule point de la courbe de bézier avec les points de controle initiaux
-        /*
-        cout << "u = "
-                 << u
-                 << " | t = "
-                 << t
-                 << endl;
-        p.getCP().afficher();
-        if(okTxt && (i == 0 || i == 500 || i == 1000)){
-            cout << "u = "
-                 << u
-                 << " | t = "
-                 << t
-                 << endl;
-    
-            p.afficher();
-        }*/
         
         if(!p.getCW().isNull()){
             glVertex2f(
@@ -176,5 +169,61 @@ glBegin(GL_POINTS);
     }
     glEnd();
     tracePointsControleComplexe(indiceCourbe,courbes,parametreHC);
+
+}
+
+void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe, PH parametreHC,int nbIter){   
+    // Pour chaque courbe initiale, subdiviser et tracer
+
+    vector<courbeC> sousCorbes = subdiviserCourbe(
+        courbesComplexe[indiceCourbe], 
+        nbIter
+    );
+
+    // Couleurs alternées pour visualiser les segments
+    float couleurs[6][3] = {
+        {1.0f, 0.0f, 0.0f},  // rouge
+        {0.0f, 0.5f, 1.0f},  // bleu
+        {0.0f, 0.7f, 0.0f},  // vert
+        {1.0f, 0.5f, 0.0f},  // orange
+        {0.8f, 0.0f, 0.8f},  // violet
+        {0.0f, 0.8f, 0.8f},  // cyan
+    };
+
+    for (int j = 0; j < sousCorbes.size(); j++)
+    {
+        float* col = couleurs[j % 6]; //tourne sur 6 couleur sur une courbe
+
+        glLineWidth(2.0f);
+        glBegin(GL_LINE_STRIP);
+        glColor3f(col[0], col[1], col[2]);
+
+        for (int k = 0; k <= 200; k++) {
+            double u = k / 200.0;
+            PointMassique p = bezierComplexe(u, sousCorbes[j]);
+            if (!p.getCW().isNull()) {
+                glVertex2f(
+                    p.getCP().getX(),
+                    p.getCP().getIY()
+                );
+            }
+        }
+        glEnd();
+
+        // Points de jonction entre segments (points blancs)
+        PointMassique debut = bezierComplexe(0.0, sousCorbes[j]);
+        PointMassique fin   = bezierComplexe(1.0, sousCorbes[j]);
+
+        glColor3f(0.0f, 0.0f, 0.0f);
+        glPointSize(6.0f);
+        glBegin(GL_POINTS);
+        if (!debut.getCW().isNull())
+            glVertex2f(debut.getCP().getX(), debut.getCP().getIY());
+        if (!fin.getCW().isNull())
+            glVertex2f(fin.getCP().getX(),   fin.getCP().getIY());
+        glEnd();
+    }
+
+
 
 }
