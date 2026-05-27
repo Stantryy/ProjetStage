@@ -154,21 +154,27 @@ double calculerA_h2(courbeC P) {
 // première sous courbe
 // ─────────────────────────────────────────────────────────────────
 courbeC sousCourbeH1(courbeC P) {
-    double b = calculerB_h1(P);
-    Complexe bC(b, 0.0);
-    Complexe b2 = bC.Multiplication(bC);
-    Complexe deux(2.0, 0.0);
+    vector<PointMassique> LstPM;
+    double b;
+    if(P.points.size()-1==2){
+        b = calculerB_h1(P);
+        Complexe bC(b, 0.0);
+        Complexe b2 = bC.Multiplication(bC);
+        Complexe deux(2.0, 0.0);
+    
+        LstPM.push_back ( P.points[0]);
+    
+        LstPM.push_back ( P.points[0]
+            .SommeMassique(P.points[1])
+            .MultiplicationMassique(bC));
+    
+            LstPM.push_back ( P.points[0]
+            .SommeMassique(P.points[1].MultiplicationMassique(deux))
+            .SommeMassique(P.points[2])
+            .MultiplicationMassique(b2));
 
-    PointMassique Q0 = P.points[0];
+    }
 
-    PointMassique Q1 = P.points[0]
-        .SommeMassique(P.points[1])
-        .MultiplicationMassique(bC);
-
-    PointMassique Q2 = P.points[0]
-        .SommeMassique(P.points[1].MultiplicationMassique(deux))
-        .SommeMassique(P.points[2])
-        .MultiplicationMassique(b2);
 
     // Construction des PH résultants pour affichage/debug
     // h1 : a=0, b=b, c=1, d=2b
@@ -186,7 +192,9 @@ courbeC sousCourbeH1(courbeC P) {
 
     courbeC result;
     result.couleur = P.couleur;
-    result.points  = {Q0, Q1, Q2};
+    for(int i=0;i<=P.points.size()-1;i++){
+        result.points.push_back(LstPM[i]);
+    }
     return result;
 }
 
@@ -275,3 +283,5 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
     }
     return courbes;
 }
+
+

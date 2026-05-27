@@ -38,6 +38,7 @@ bool tracePCI=true;
 int nbIter=0;
 PH parametreHC;
 vector<PointMassique> LstPoint;
+vector<PointMassique> pReglage;
 bool okTxt = false;
 int numCourbe=0;
 int degre=2;
@@ -263,9 +264,6 @@ void actualiseCourbe(){
 
   }
 
-
-
-
   courbesComplexe.push_back(cc);
 
 }
@@ -280,9 +278,7 @@ LstPoint.clear();
   switch(numCourbe){
       case 0:
           cout << "Courbe 0" << endl;
-          /*
-
-          */
+         degre=2;
          LstPoint.push_back(PointMassique(
           Complexe(1.0, 1.0),
           Complexe(0.0, 0.0)
@@ -300,13 +296,11 @@ LstPoint.clear();
             Complexe(0.0, 0.0)
           ));
 
-
-
           break;
       case 1:
           cout << "Courbe 1" << endl;
 
-
+          degre=2;
           LstPoint.push_back(PointMassique(
             Complexe(2.0, 0.0),
             Complexe(1.0, 0.0)
@@ -321,16 +315,11 @@ LstPoint.clear();
             Complexe(1.0, 0.0)
           ));
           
-
           break;
-
-
-
-
 
       case 2:
           cout << "Courbe 2" << endl;
-
+          degre=2;
           LstPoint.push_back(PointMassique(
             Complexe(std::sqrt(2), 1.0),
             Complexe(1.0, 0.0)
@@ -347,17 +336,21 @@ LstPoint.clear();
             Complexe(1.0, 0.0)
           ));
           
-          
           break;
 
       case 3: //demi cercle //Problème de suitage avec la liste à fix demain
           cout << "Courbe 3" << endl;
-
+          degre=2;
           double p0X,p0Y,p2X,p2Y,midX,midY,dx,dy,nx,ny,rayoncercleP2P0,p1X,p1Y,norme;
           
           LstPoint.push_back(PointMassique(
             Complexe(-1.0, 0.0),
             Complexe(1.0, 0.0)
+          ));
+
+          LstPoint.push_back( PointMassique(
+            Complexe(0.0, 0.0),
+            Complexe(0.0, 0.0)
           ));
 
           LstPoint.push_back(PointMassique(
@@ -368,8 +361,6 @@ LstPoint.clear();
           p0X = LstPoint[0].getCP().getX();
           p0Y = LstPoint[0].getCP().getIY();
           
-
-
           p2X = LstPoint[2].getCP().getX();
           p2Y = LstPoint[2].getCP().getIY();
           
@@ -389,33 +380,50 @@ LstPoint.clear();
           p1X = midX + nx;
           p1Y = midY + ny;
 
-
-
-          LstPoint.push_back( PointMassique(
-            Complexe(p1X, p1Y),
-            Complexe(0.0, 0.0)
-          ));
+          LstPoint[1].setCP( Complexe(p1X, p1Y));
           
           break;  
+
+          case 4: //demi cercle //Problème de suitage avec la liste à fix demain
+          cout << "Courbe 4" << endl;
+          degre=3;
+
+          
+          LstPoint.push_back(PointMassique(
+            Complexe(-1.0, 0.0),
+            Complexe(1.0, 0.0)
+          ));
+
+          LstPoint.push_back( PointMassique(
+            Complexe(0.0, 0.0),
+            Complexe(0.0, 0.0)
+          ));
+
+          LstPoint.push_back(PointMassique(
+            Complexe(1.0 , 0.0),
+            Complexe(1.0, 0.0)
+          ));
+
+          LstPoint.push_back(PointMassique(
+            Complexe(1.0 , 0.0),
+            Complexe(1.0, 0.0)
+          ));
+
+          
+          break; 
 
       default:
           cout << "Courbe inconnu" << endl;
           break;
   }
 
-
-  
-
   actualiseCourbe();
-
 
 }
 void init()
 { 
   initCourbe(0); //initialise les valeurs des points de contrôle des courbes
-  initParamH(0);
-  double xO=0.,yO=0.,xI=1.,yI=0.,xJ=0.,yJ=1.;
-       
+  initParamH(0);       
 
 }   
 GLuint courbeList = 1;
@@ -424,16 +432,17 @@ GLuint courbeList = 1;
 void compileCourbe()
 {
     glNewList(courbeList, GL_COMPILE);
-    if(casteljauLineaire){
-      traceBezierHomogaphiqueLineaire(courbesComplexe,parametresHC);
-
+    if(degre==2){
+      if(casteljauLineaire){
+        traceBezierHomogaphiqueLineaire(courbesComplexe,parametresHC);
+      }
+      else{
+        traceBezierHomogaphiqueNnLineaire(courbesComplexe,nbIter);
+      }
     }
-    else{
-      traceBezierHomogaphiqueNnLineaire(courbesComplexe,nbIter);
-
+    else if(degre==3){
+      traceBezierHomogaphiqueNnLineaireDeg3(courbesComplexe,nbIter);
     }
-
-    
 
     glEndList();
 }
@@ -444,9 +453,9 @@ void drawGUI()
   ImGui::SetNextWindowSize(ImVec2(300, 400), ImGuiCond_Once);
 
   ImGui::Begin("Controle Courbe");
+  ImGui::SetWindowFontScale(1.3f); // 1.0 = normal
 
   ImGui::Text("Parametre HC");
-  ImGui::SetWindowFontScale(1.5f); // 1.0 = normal
 
   if (ImGui::SliderInt("mode", &mode, 0, 4))
   {
@@ -459,7 +468,7 @@ void drawGUI()
                 << std::endl;
   }
 
-  if (ImGui::SliderInt("SelectionCourbe", &numCourbe, 0, 4))
+  if (ImGui::SliderInt("SelectionCourbe", &numCourbe, 0, 7))
   {
       initCourbe(numCourbe);
       compileCourbe();  
@@ -498,10 +507,6 @@ void drawGUI()
 
   }
 
-
-
-  
-
   if(ImGui::CollapsingHeader("Vue")){
 
     if(ImGui::Button("+")){
@@ -523,7 +528,7 @@ void drawGUI()
     }
 
     if(ImGui::Button("<")){
-      trX+=0.25;  glutPostRedisplay();  
+      trX-=0.25;  glutPostRedisplay();  
 
       glutPostRedisplay();
     }
@@ -535,7 +540,7 @@ void drawGUI()
     }
     ImGui::SameLine();
     if(ImGui::Button(">")){
-      trX-=0.25;  glutPostRedisplay(); 
+      trX+=0.25;  glutPostRedisplay(); 
 
 
       glutPostRedisplay();
@@ -552,80 +557,37 @@ void drawGUI()
 
 
 }
-if (ImGui::CollapsingHeader("Point")) { // a opti plus tard
+if (ImGui::CollapsingHeader("Point")) {
 
+  for (int i = 0; i <= degre; i++) {
 
+      double pX  = LstPoint[i].getCP().getX();
+      double pY  = LstPoint[i].getCP().getIY();
+      double pWX = LstPoint[i].getCW().getX();
+      double pWY = LstPoint[i].getCW().getIY();
 
-  double p0X = LstPoint[0].getCP().getX();
-  double p0Y = LstPoint[0].getCP().getIY();
+      ImGui::Separator();
+      ImGui::Text("P%d", i);
 
-  double p1X = LstPoint[1].getCP().getX();
-  double p1Y = LstPoint[1].getCP().getIY();
+      ImGui::PushID(i); // ID unique
 
-  double p2X = LstPoint[2].getCP().getX();
-  double p2Y = LstPoint[2].getCP().getIY();
+      bool changed = false;
 
-  double p3X = LstPoint[3].getCP().getX();
-  double p3Y = LstPoint[3].getCP().getIY();
+      changed |= ImGui::InputDouble("X", &pX, 0.01, 1.0, "%.4f");
+      changed |= ImGui::InputDouble("Y", &pY, 0.01, 1.0, "%.4f");
 
-  double p0WX = LstPoint[0].getCW().getX();
-  double p0WY = LstPoint[0].getCW().getIY();
+      changed |= ImGui::InputDouble("WX", &pWX, 0.01, 1.0, "%.4f");
+      changed |= ImGui::InputDouble("WY", &pWY, 0.01, 1.0, "%.4f");
 
-  double p1WX = LstPoint[1].getCW().getX();
-  double p1WY = LstPoint[1].getCW().getIY();
+      ImGui::PopID(); //fin ID unique
+      if (changed) {
+          LstPoint[i].setCP(Complexe(pX, pY));
+          LstPoint[i].setCW(Complexe(pWX, pWY));
 
-  double p2WX = LstPoint[2].getCW().getX();
-  double p2WY = LstPoint[2].getCW().getIY();
-
-  double p3WX = LstPoint[3].getCW().getX();
-  double p3WY = LstPoint[3].getCW().getIY();
-
-  ImGui::Text("P0");
-  ImGui::InputDouble("P0 X", &p0X, 0.01, 1.0, "%.4f");
-  ImGui::InputDouble("P0 Y", &p0Y, 0.01, 1.0, "%.4f");
-
-  ImGui::InputDouble("P0 WX", &p0WX, 0.01, 1.0, "%.4f");
-  ImGui::InputDouble("P0 WY", &p0WY, 0.01, 1.0, "%.4f");
-
-  ImGui::Separator();
-
-  ImGui::Text("P1");
-  ImGui::InputDouble("P1 X", &p1X, 0.01, 1.0, "%.4f");
-  ImGui::InputDouble("P1 Y", &p1Y, 0.01, 1.0, "%.4f");
-
-  ImGui::InputDouble("P1 WX", &p1WX, 0.01, 1.0, "%.4f");
-  ImGui::InputDouble("P1 WY", &p1WY, 0.01, 1.0, "%.4f");
-
-  ImGui::Separator();
-
-  ImGui::Text("P2");
-  ImGui::InputDouble("P2 X", &p2X, 0.01, 1.0, "%.4f");
-  ImGui::InputDouble("P2 Y", &p2Y, 0.01, 1.0, "%.4f");
-
-  ImGui::InputDouble("P2 WX", &p2WX, 0.01, 1.0, "%.4f");
-  ImGui::InputDouble("P2 WY", &p2WY, 0.01, 1.0, "%.4f");
-
-  ImGui::Text("P3");
-  ImGui::InputDouble("P3 X", &p3X, 0.01, 1.0, "%.4f");
-  ImGui::InputDouble("P3 Y", &p3Y, 0.01, 1.0, "%.4f");
-
-  ImGui::InputDouble("P3 WX", &p3WX, 0.01, 1.0, "%.4f");
-  ImGui::InputDouble("P3 WY", &p3WY, 0.01, 1.0, "%.4f");
-
-    // Réécriture des points
-    LstPoint[0].setCP(Complexe(p0X, p0Y));
-    LstPoint[0].setCW(Complexe(p0WX, p0WY));
-  
-    LstPoint[1].setCP(Complexe(p1X, p1Y));
-    LstPoint[1].setCW(Complexe(p1WX, p1WY));
-  
-    LstPoint[2].setCP(Complexe(p2X, p2Y));
-    LstPoint[2].setCW(Complexe(p2WX, p2WY));
-  
-    LstPoint[3].setCP(Complexe(p3X, p3Y));
-    LstPoint[3].setCW(Complexe(p3WX, p3WY));
-
-  glutPostRedisplay();
+          compileCourbe();
+          glutPostRedisplay();
+      }
+  }
 }
 
 if(ImGui::Button("actualiser")){
