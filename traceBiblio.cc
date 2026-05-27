@@ -239,5 +239,6 @@ void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe,int 
 }
 
 void traceBezierHomogaphiqueNnLineaireDeg3(vector<courbeC> courbesComplexe, int nbIter){
+    traceBezierHomogaphiqueNnLineaire(courbesComplexe,nbIter);
     
 }

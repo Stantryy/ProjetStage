@@ -384,28 +384,56 @@ LstPoint.clear();
           
           break;  
 
-          case 4: //demi cercle //Problème de suitage avec la liste à fix demain
+          case 4: 
           cout << "Courbe 4" << endl;
           degre=3;
 
           
           LstPoint.push_back(PointMassique(
-            Complexe(-1.0, 0.0),
+            Complexe(0.0, 0.0),
             Complexe(1.0, 0.0)
           ));
 
           LstPoint.push_back( PointMassique(
-            Complexe(0.0, 0.0),
+            Complexe(1.0/3.0, 0.0),
             Complexe(0.0, 0.0)
           ));
 
           LstPoint.push_back(PointMassique(
-            Complexe(1.0 , 0.0),
-            Complexe(1.0, 0.0)
+            Complexe(0.0 , 0.0),
+            Complexe(0.0, 0.0)
           ));
 
           LstPoint.push_back(PointMassique(
-            Complexe(1.0 , 0.0),
+            Complexe(0.0 , 1.0),
+            Complexe(0.0, 0.0)
+          ));
+
+          
+          break; 
+
+          case 5: //fig12
+          cout << "Courbe 5" << endl;
+          degre=3;
+
+          
+          LstPoint.push_back(PointMassique(
+            Complexe(0.0, 0.0),
+            Complexe(1.0, 0.0)
+          ));
+
+          LstPoint.push_back( PointMassique(
+            Complexe(2.0, 0.0),
+            Complexe(0.0, 0.0)
+          ));
+
+          LstPoint.push_back(PointMassique(
+            Complexe(0.0 , 2.0),
+            Complexe(0.0, 0.0)
+          ));
+
+          LstPoint.push_back(PointMassique(
+            Complexe(0.0 , 0.0),
             Complexe(1.0, 0.0)
           ));
 
@@ -441,7 +469,7 @@ void compileCourbe()
       }
     }
     else if(degre==3){
-      traceBezierHomogaphiqueNnLineaireDeg3(courbesComplexe,nbIter);
+      traceBezierHomogaphiqueNnLineaire(courbesComplexe,nbIter);
     }
 
     glEndList();

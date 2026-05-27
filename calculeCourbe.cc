@@ -32,26 +32,53 @@ PointMassique bezierComplexe(double t,courbeC courbeQ)
 {
     vector<PointMassique> P = courbeQ.points;
 
+    vector<PointMassique> PABC;
     Complexe tC(t,0);
     Complexe mt(1-t,0);
 
-    PointMassique A =
+    PABC.push_back(
         P[0].MultiplicationMassique(mt)
         .SommeMassique(
             P[1].MultiplicationMassique(tC)
-        );
+        ));
 
-    PointMassique B =
+    PABC.push_back(
         P[1].MultiplicationMassique(mt)
         .SommeMassique(
             P[2].MultiplicationMassique(tC)
-        );
-
-    return
-        A.MultiplicationMassique(mt)
+        ));
+    
+    if(P.size()==3){
+        return PABC[0].MultiplicationMassique(mt)
         .SommeMassique(
-            B.MultiplicationMassique(tC)
-        );
+            PABC[1].MultiplicationMassique(tC));
+    }
+    else if(P.size()==4){
+        PABC.push_back(
+            P[2].MultiplicationMassique(mt)
+            .SommeMassique(
+                P[3].MultiplicationMassique(tC)
+            ));
+        PABC.push_back(PABC[0].MultiplicationMassique(mt)
+        .SommeMassique(
+            PABC[1].MultiplicationMassique(tC)
+        ));
+
+        PABC.push_back(PABC[1].MultiplicationMassique(mt)
+        .SommeMassique(
+            PABC[2].MultiplicationMassique(tC)
+        ));
+
+        return PABC[3].MultiplicationMassique(mt)
+        .SommeMassique(
+            PABC[4].MultiplicationMassique(tC));
+    }
+    else{ //temporaire
+        return PABC[0].MultiplicationMassique(mt)
+        .SommeMassique(
+            PABC[1].MultiplicationMassique(tC));
+    }
+
 }
 
 double changementPH(double u, PH hc){ // calcule du changement de paramètre homographique
@@ -119,22 +146,27 @@ courbeC calculerQ(courbeC P, PH hc) {
 // ─────────────────────────────────────────────────────────────────
 double calculerB_h1(courbeC P) {
     //Reel
-    double w0 = P.points[0].getCW().getX();
-    double w1 = P.points[1].getCW().getX();
-    double w2 = P.points[2].getCW().getX();
+    int degre = P.points.size()-1;
+    vector<double> binom;
+    if (degre == 2) binom = {1, 2, 1};
+    if (degre == 3) binom = {1, 3, 3, 1};
+    //if (degre == 4) binom = {1, 4, 6, 4, 1};
 
-    // Calcul de la somme massique S = P0 ⊕ 2⊙P1 ⊕ P2
-    // poids
+    //Somme massique
+    double ws = 0.0;
+    for (int k = 0; k <= degre; k++) {
+        ws += binom[k] * P.points[k].getCW().getX();
+    }
+    cout << "ws = " << ws << endl;
 
-    double ws  = w0+2*w1+w2;
 
     // ── Cas 1 : w0 ≠ 0 et w2 ≠ 0 → deux points pondérés ──────────
     // On veut b² × ws = 1  (W0=W2=1 après normalisation)
-    if (!(fabs(ws) < 1e-12)){
+    if (!(ws < 1e-12)){
         return sqrt(1.0 / ws);
     }
     else{
-        return 1.0;
+        return 0.70710678;
     }
 }
 
@@ -156,7 +188,7 @@ double calculerA_h2(courbeC P) {
 courbeC sousCourbeH1(courbeC P) {
     vector<PointMassique> LstPM;
     double b;
-    if(P.points.size()-1==2){
+    if(P.points.size()-1==2){ //degree 2
         b = calculerB_h1(P);
         Complexe bC(b, 0.0);
         Complexe b2 = bC.Multiplication(bC);
@@ -174,7 +206,47 @@ courbeC sousCourbeH1(courbeC P) {
             .MultiplicationMassique(b2));
 
     }
+    else if (P.points.size()-1== 3) {
+        b = calculerB_h1(P);
 
+    
+        Complexe bC(b, 0.0);
+        Complexe mb(-b, 0.0);       // -b
+        Complexe b2 = bC.Multiplication(bC);
+        Complexe mb3 = mb.Multiplication(b2); // -b³
+        Complexe deux(2.0, 0.0);
+        Complexe trois(3.0, 0.0);
+    
+        // Q0 = P0
+        LstPM.push_back(P.points[0]);
+    
+        // Q1 = -b ⊙ (P0 ⊕ P1)
+        LstPM.push_back(
+            P.points[0]
+            .SommeMassique(P.points[1])
+            .MultiplicationMassique(mb)
+        );
+    
+        // Q2 = b² ⊙ (P0 ⊕ 2⊙P1 ⊕ P2)
+        LstPM.push_back(
+            P.points[0]
+            .SommeMassique(P.points[1].MultiplicationMassique(deux))
+            .SommeMassique(P.points[2])
+            .MultiplicationMassique(b2)
+        );
+    
+        // Q3 = -b³ ⊙ (P0 ⊕ 3⊙P1) ⊕ -b³ ⊙ (3⊙P2 ⊕ P3)
+        LstPM.push_back(
+            P.points[0]
+            .SommeMassique(P.points[1].MultiplicationMassique(trois))
+            .MultiplicationMassique(mb3)
+            .SommeMassique(
+                P.points[2].MultiplicationMassique(trois)
+                .SommeMassique(P.points[3])
+                .MultiplicationMassique(mb3)
+            )
+        );
+    }
 
     // Construction des PH résultants pour affichage/debug
     // h1 : a=0, b=b, c=1, d=2b
@@ -207,19 +279,53 @@ courbeC sousCourbeH1(courbeC P) {
 courbeC sousCourbeH2(courbeC P) {
     double a = calculerA_h2(P); //a = bh1
     Complexe aC(a, 0.0);
+    Complexe ma(-a,0.0);
     Complexe a2 = aC.Multiplication(aC);
+    Complexe ma3 = ma.Multiplication(a2); // -a³
+    vector<PointMassique> LstPM2;
     Complexe deux(2.0, 0.0);
+    int degre=P.points.size()-1;
+    Complexe trois(3.0, 0.0);
 
-    PointMassique Q0 = P.points[0]
+    if(degre==2){
+        LstPM2.push_back( P.points[0]
         .SommeMassique(P.points[1].MultiplicationMassique(deux))
         .SommeMassique(P.points[2])
-        .MultiplicationMassique(a2);
+        .MultiplicationMassique(a2));
 
-    PointMassique Q1 = P.points[1]
+        LstPM2.push_back( P.points[1]
         .SommeMassique(P.points[2])
-        .MultiplicationMassique(aC);
+        .MultiplicationMassique(aC));
 
-    PointMassique Q2 = P.points[2];
+        LstPM2.push_back( P.points[2]);
+
+    }
+    else if(degre==3){
+                // R0 = -b³ ⊙ (P0 ⊕ 3⊙P1) ⊕ -b³ ⊙ (3⊙P2 ⊕ P3)
+        LstPM2.push_back(
+            P.points[0].SommeMassique(P.points[1].MultiplicationMassique(trois))
+            .MultiplicationMassique(ma3).SommeMassique(P.points[2].MultiplicationMassique(trois)
+            .SommeMassique(P.points[3]).MultiplicationMassique(ma3))
+        );
+        // Q2 = a² ⊙ (P0 ⊕ 2⊙P1 ⊕ P2)
+
+        LstPM2.push_back(
+            P.points[1]
+            .SommeMassique(P.points[2].MultiplicationMassique(deux))
+            .SommeMassique(P.points[3])
+            .MultiplicationMassique(a2)
+        );
+        // Q1 = -a ⊙ (P0 ⊕ P1)
+        LstPM2.push_back(
+            P.points[2]
+            .SommeMassique(P.points[3])
+            .MultiplicationMassique(ma)
+        );
+        LstPM2.push_back(P.points[3]);
+    
+    }
+
+
 
     PH ph;
     ph.a = a;
@@ -235,7 +341,9 @@ courbeC sousCourbeH2(courbeC P) {
 
     courbeC result;
     result.couleur = P.couleur;
-    result.points  = {Q0, Q1, Q2};
+    for(int i=0;i<=P.points.size()-1;i++){
+        result.points.push_back(LstPM2[i]);
+    }
     return result;
 }
 
@@ -261,7 +369,7 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
                 cout<<"Q controle :"<<endl;
 
                 tracePointsC(Q,cool);
-                for (int i = 0; i < Q.points.size(); i++) {
+                for (int i = 0; i <Q.points.size(); i++) {
                     Q.points[i].afficher();
                 }
                 cool.r=0.0,
@@ -269,7 +377,7 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
                 cool.b=0.0;
                 tracePointsC(R,cool);
                 cout<<"R controle :"<<endl;
-                for (int i = 0; i < R.points.size(); i++) {
+                for (int i = 0; i <R.points.size(); i++) {
                     R.points[i].afficher();
                 }
             }
