@@ -144,30 +144,43 @@ courbeC calculerQ(courbeC P, PH hc) {
 // avec a=0, d=2b
 // Corollaire 1 : h1(0)=0, h1(1)=1/2
 // ─────────────────────────────────────────────────────────────────
-double calculerB_h1(courbeC P) {
-    //Reel
-    int degre = P.points.size()-1;
-    vector<double> binom;
-    if (degre == 2) binom = {1, 2, 1};
-    if (degre == 3) binom = {1, 3, 3, 1};
-    //if (degre == 4) binom = {1, 4, 6, 4, 1};
+double calculerB_h1(courbeC P)
+{
+    int degre = P.points.size() - 1;
 
-    //Somme massique
+    vector<double> binom;
+    if      (degre == 2) binom = {1, 2, 1};
+    else if (degre == 3) binom = {1, 3, 3, 1};
+
     double ws = 0.0;
-    for (int k = 0; k <= degre; k++) {
+    for (int k = 0; k <= degre; k++)
         ws += binom[k] * P.points[k].getCW().getX();
-    }
+
     cout << "ws = " << ws << endl;
 
+    if (fabs(ws) < 1e-12) return 1.0;
 
-    // ── Cas 1 : w0 ≠ 0 et w2 ≠ 0 → deux points pondérés ──────────
-    // On veut b² × ws = 1  (W0=W2=1 après normalisation)
-    if (!(ws < 1e-12)){
+    if (degre == 2) {
+        // b² × ws = 1  →  b = √(1/|ws|)
         return sqrt(1.0 / ws);
     }
-    else{
-        return 0.70710678;
+    else if (degre == 3) {
+        // si ws > 0 : b est négatif
+        // si ws < 0 : b est positif
+        double val = 1.0 / ws;          // = -b³
+        double absVal = fabs(val);
+        double b = cbrt(absVal);        // racine cubique réelle
+        if (val > 0)
+        {
+            return -b;
+        }
+        else
+        {
+            return b;
+        }    
     }
+
+    return 1.0;
 }
 
 // ─────────────────────────────────────────────────────────────────
@@ -182,7 +195,6 @@ double calculerA_h2(courbeC P) {
 }
 
 // ─────────────────────────────────────────────────────────────────
-// Table 3 : sous-courbe Q via h1
 // première sous courbe
 // ─────────────────────────────────────────────────────────────────
 courbeC sousCourbeH1(courbeC P) {
@@ -205,15 +217,15 @@ courbeC sousCourbeH1(courbeC P) {
             .SommeMassique(P.points[2])
             .MultiplicationMassique(b2));
 
-    }
-    else if (P.points.size()-1== 3) {
+    } 
+    else if (P.points.size()-1== 3) { //degree3
         b = calculerB_h1(P);
 
     
         Complexe bC(b, 0.0);
-        Complexe mb(-b, 0.0);       // -b
+        Complexe mb(-b, 0.0);       
         Complexe b2 = bC.Multiplication(bC);
-        Complexe mb3 = mb.Multiplication(b2); // -b³
+        Complexe mb3 = mb.Multiplication(b2);
         Complexe deux(2.0, 0.0);
         Complexe trois(3.0, 0.0);
     
@@ -248,7 +260,6 @@ courbeC sousCourbeH1(courbeC P) {
         );
     }
 
-    // Construction des PH résultants pour affichage/debug
     // h1 : a=0, b=b, c=1, d=2b
     PH ph;
     ph.a = 0.0;
@@ -271,7 +282,7 @@ courbeC sousCourbeH1(courbeC P) {
 }
 
 // ─────────────────────────────────────────────────────────────────
-// Table 4 : sous-courbe R via h2
+// sous-courbe R via h2
 // Q0 = a² ⊙ (P0 ⊕ 2⊙P1 ⊕ P2)
 // Q1 = a  ⊙ (P1 ⊕ P2)
 // Q2 = P2
@@ -300,29 +311,41 @@ courbeC sousCourbeH2(courbeC P) {
         LstPM2.push_back( P.points[2]);
 
     }
-    else if(degre==3){
-                // R0 = -b³ ⊙ (P0 ⊕ 3⊙P1) ⊕ -b³ ⊙ (3⊙P2 ⊕ P3)
-        LstPM2.push_back(
-            P.points[0].SommeMassique(P.points[1].MultiplicationMassique(trois))
-            .MultiplicationMassique(ma3).SommeMassique(P.points[2].MultiplicationMassique(trois)
-            .SommeMassique(P.points[3]).MultiplicationMassique(ma3))
-        );
-        // Q2 = a² ⊙ (P0 ⊕ 2⊙P1 ⊕ P2)
+    else if(degre == 3){
 
+        // R0 = -a³ ⊙ ((P0 ⊕ 3⊙P1) ⊕ (3⊙P2 ⊕ P3))
+        LstPM2.push_back(
+            P.points[0]
+            .SommeMassique(
+                P.points[1].MultiplicationMassique(trois)
+            )
+            .MultiplicationMassique(ma3)
+            .SommeMassique(
+                P.points[2].MultiplicationMassique(trois)
+                .SommeMassique(P.points[3])
+                .MultiplicationMassique(ma3)
+            )
+        );
+    
+        // R1 = a² ⊙ (P1 ⊕ 2⊙P2 ⊕ P3)
         LstPM2.push_back(
             P.points[1]
-            .SommeMassique(P.points[2].MultiplicationMassique(deux))
+            .SommeMassique(
+                P.points[2].MultiplicationMassique(deux)
+            )
             .SommeMassique(P.points[3])
             .MultiplicationMassique(a2)
         );
-        // Q1 = -a ⊙ (P0 ⊕ P1)
+    
+        // R2 = -a ⊙ (P2 ⊕ P3)
         LstPM2.push_back(
             P.points[2]
             .SommeMassique(P.points[3])
             .MultiplicationMassique(ma)
         );
-        LstPM2.push_back(P.points[3]);
     
+        // R3 = P3
+        LstPM2.push_back(P.points[3]);
     }
 
 
@@ -347,7 +370,7 @@ courbeC sousCourbeH2(courbeC P) {
     return result;
 }
 
-// Subdivision itérative : retourne toutes les sous-courbes après n itérations
+// Subdivision itérative 
 vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
     vector<courbeC> courbes = {courbeInit}; //charge la courbe mère
 

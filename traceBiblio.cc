@@ -51,21 +51,6 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
             glPopMatrix();
         }
     }
-    /*
-    glLineWidth(2.0);
-    glBegin(GL_LINE_STRIP);
-    glColor3f(0.0,1.0,0.0 );
-
-    for (double u = 0.0; u <= 1; u += 0.001){ //trace la courbe avec les points Q 
-        // Appliquer h(t) avant d'évaluer γ
-
-        PointMassique p = bezierComplexe(u, Q);
-        //p.afficher(); // point de la courbe de bézier calculer avec les points Q
-        if(!p.getCW().isNull())
-            glVertex2f(p.getCP().getX(), p.getCP().getIY());
-    }
-    glEnd();*/
-
 
 }
 
@@ -220,7 +205,7 @@ void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe,int 
         }
         glEnd();
 
-        // Points de jonction entre segments (points blancs)
+        // Points de jonction entre segments
         PointMassique debut = bezierComplexe(0.0, sousCorbes[j]);
         PointMassique fin   = bezierComplexe(1.0, sousCorbes[j]);
 
@@ -238,7 +223,3 @@ void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe,int 
 
 }
 
-void traceBezierHomogaphiqueNnLineaireDeg3(vector<courbeC> courbesComplexe, int nbIter){
-    traceBezierHomogaphiqueNnLineaire(courbesComplexe,nbIter);
-    
-}
