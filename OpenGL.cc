@@ -45,11 +45,11 @@ bool tracePCI=true;
 int nbIter=0;
 PH parametreHC;
 vector<PointMassique> LstPoint;
-vector<PointMassique> pReglage;
 bool okTxt = false;
 int numCourbe=0;
 int degre=2;
 bool casteljauLineaire=false;
+bool tracerAvecPoint=false;
 ///////////////////////////
 
 bool changeMode=false; //activation ou non de changement de paramètre homographique
@@ -473,7 +473,7 @@ LstPoint.clear();
             Complexe(1.0, 0.0)
           ));
           LstPoint.push_back(PointMassique( //P1
-            Complexe(double(1/4),double(1/4)),
+            Complexe(double(1.0/4.0),double(1.0/4.0)),
             Complexe(0.0, 0.0)
           ));
 
@@ -484,7 +484,7 @@ LstPoint.clear();
 
 
           LstPoint.push_back(PointMassique( //P3
-            Complexe(double(1/4),double(-1/4)),
+            Complexe(double(1.0/4.0),double(-1.0/4.0)),
             Complexe(0.0, 0.0)
           ));
           LstPoint.push_back(PointMassique( //P4=P0
@@ -535,7 +535,7 @@ void compileCourbe()
         traceBezierHomogaphiqueNnLineaire(courbesComplexe,nbIter);
       }
     }
-    else if(degre==3){
+    else {
       traceBezierHomogaphiqueNnLineaire(courbesComplexe,nbIter);
     }
 
@@ -595,6 +595,14 @@ void drawGUI()
     compileCourbe();
 
   }
+  ImGui::SameLine();
+
+  if(ImGui::Button("tracerAvecPoint")){
+    tracerAvecPoint = !tracerAvecPoint;
+    compileCourbe();
+
+  }
+  
 
   if(ImGui::Button("Linéaire")){
     casteljauLineaire = !casteljauLineaire;

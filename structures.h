@@ -14,6 +14,7 @@ using namespace std;
 extern bool okTxt;
 extern bool tracePCQ;
 extern bool tracePCI;
+extern bool tracerAvecPoint;
 struct PC {
     double x;
     double y;

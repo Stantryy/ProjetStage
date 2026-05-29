@@ -142,11 +142,17 @@ void traceBezierHomogaphiqueNnLineaire(vector<courbeC> courbesComplexe,int nbIte
     }
 }
 
-void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametreHC){   
-    glLineWidth(2.0);
-    glBegin(GL_LINE_STRIP);
-/*   glPointSize(4);
-glBegin(GL_POINTS);*/
+void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametreHC){
+    if(tracerAvecPoint){
+        glPointSize(4);
+        glBegin(GL_POINTS);
+    }
+    else{
+        glLineWidth(2.0);
+        glBegin(GL_LINE_STRIP);
+    }
+
+
     glColor3f(1.0,0.0,1.0); //couleur courbe avec les points P initiaux ROUGE
     for(int i = 0; i <= 100; i++){
 
@@ -189,8 +195,14 @@ void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe,int 
     {
 
         float* col = couleurs[j % 6]; //tourne sur 6 couleur sur une courbe
-        glLineWidth(2.0f);
-        glBegin(GL_LINE_STRIP);
+        if(tracerAvecPoint){
+            glPointSize(4);
+            glBegin(GL_POINTS);
+        }
+        else{
+            glLineWidth(2.0);
+            glBegin(GL_LINE_STRIP);
+        }
         glColor3f(col[0], col[1], col[2]);
 
         for (int k = 0; k <= 200; k++) {

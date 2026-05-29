@@ -73,12 +73,34 @@ PointMassique bezierComplexe(double t,courbeC courbeQ)
         .SommeMassique(
             PABC[4].MultiplicationMassique(tC));
     }
-    else{ //temporaire
-        return PABC[0].MultiplicationMassique(mt)
-        .SommeMassique(
-            PABC[1].MultiplicationMassique(tC));
+    else{ //deg4
+        PABC.push_back(
+            P[2].MultiplicationMassique(mt)
+            .SommeMassique(P[3].MultiplicationMassique(tC))
+        );
+        PABC.push_back(
+            P[3].MultiplicationMassique(mt)
+            .SommeMassique(P[4].MultiplicationMassique(tC))
+        );
+    
+        // Étage 2 : 3 points  (PABC[0..3])
+        PABC.push_back(PABC[0].MultiplicationMassique(mt)
+            .SommeMassique(PABC[1].MultiplicationMassique(tC)));
+        PABC.push_back(PABC[1].MultiplicationMassique(mt)
+            .SommeMassique(PABC[2].MultiplicationMassique(tC)));
+        PABC.push_back(PABC[2].MultiplicationMassique(mt)
+            .SommeMassique(PABC[3].MultiplicationMassique(tC)));
+    
+        // Étage 3 : 2 points  (PABC[4..6])
+        PABC.push_back(PABC[4].MultiplicationMassique(mt)
+            .SommeMassique(PABC[5].MultiplicationMassique(tC)));
+        PABC.push_back(PABC[5].MultiplicationMassique(mt)
+            .SommeMassique(PABC[6].MultiplicationMassique(tC)));
+    
+        // Étage 4 : point final  (PABC[7..8])
+        return PABC[7].MultiplicationMassique(mt)
+            .SommeMassique(PABC[8].MultiplicationMassique(tC));
     }
-
 }
 
 double changementPH(double u, PH hc){ // calcule du changement de paramètre homographique
@@ -151,6 +173,7 @@ double calculerB_h1(courbeC P)
     vector<double> binom;
     if      (degre == 2) binom = {1, 2, 1};
     else if (degre == 3) binom = {1, 3, 3, 1};
+    else if (degre == 4) binom = {1, 4, 6, 4, 1};
 
     double ws = 0.0;
     for (int k = 0; k <= degre; k++)
@@ -161,23 +184,14 @@ double calculerB_h1(courbeC P)
     if (fabs(ws) < 1e-12) return 1.0;
 
     if (degre == 2) {
-        // b² × ws = 1  →  b = √(1/|ws|)
         return sqrt(1.0 / ws);
     }
     else if (degre == 3) {
-        // si ws > 0 : b est négatif
-        // si ws < 0 : b est positif
-        double val = 1.0 / ws;          // = -b³
-        double absVal = fabs(val);
-        double b = cbrt(absVal);        // racine cubique réelle
-        if (val > 0)
-        {
-            return -b;
-        }
-        else
-        {
-            return b;
-        }    
+        return cbrt(-1.0 / ws);
+    }
+    else if (degre == 4) {
+
+        return pow(1.0 / fabs(ws), 0.25);
     }
 
     return 1.0;
@@ -256,6 +270,61 @@ courbeC sousCourbeH1(courbeC P) {
                 P.points[2].MultiplicationMassique(trois)
                 .SommeMassique(P.points[3])
                 .MultiplicationMassique(mb3)
+            )
+        );
+    }
+    else if (P.points.size()-1 == 4) {
+        b = calculerB_h1(P);
+    
+        Complexe bC(b, 0.0);
+        Complexe b2 = bC.Multiplication(bC);
+        Complexe b3 = b2.Multiplication(bC);
+        Complexe b4 = b3.Multiplication(bC);
+        Complexe deux(2.0, 0.0);
+        Complexe trois(3.0, 0.0);
+        Complexe quatre(4.0, 0.0);
+        Complexe six(6.0, 0.0);
+    
+        // Q0 = P0
+        LstPM.push_back(P.points[0]);
+    
+        // Q1 = b ⊙ (P0 ⊕ P1)
+        LstPM.push_back(
+            P.points[0]
+            .SommeMassique(P.points[1])
+            .MultiplicationMassique(bC)
+        );
+    
+        // Q2 = b² ⊙ (P0 ⊕ 2⊙P1 ⊕ P2)
+        LstPM.push_back(
+            P.points[0]
+            .SommeMassique(P.points[1].MultiplicationMassique(deux))
+            .SommeMassique(P.points[2])
+            .MultiplicationMassique(b2)
+        );
+    
+        // Q3 = b³ ⊙ (P0 ⊕ 3⊙P1 ⊕ 3⊙P2) ⊕ b³ ⊙ P3
+        LstPM.push_back(
+            P.points[0]
+            .SommeMassique(P.points[1].MultiplicationMassique(trois))
+            .SommeMassique(P.points[2].MultiplicationMassique(trois))
+            .MultiplicationMassique(b3)
+            .SommeMassique(
+                P.points[3]
+                .MultiplicationMassique(b3)
+            )
+        );
+    
+        // Q4 = b⁴ ⊙ (P0 ⊕ 4⊙P1 ⊕ 6⊙P2) ⊕ b⁴ ⊙ (4⊙P3 ⊕ P4)
+        LstPM.push_back(
+            P.points[0]
+            .SommeMassique(P.points[1].MultiplicationMassique(quatre))
+            .SommeMassique(P.points[2].MultiplicationMassique(six))
+            .MultiplicationMassique(b4)
+            .SommeMassique(
+                P.points[3].MultiplicationMassique(quatre)
+                .SommeMassique(P.points[4])
+                .MultiplicationMassique(b4)
             )
         );
     }
@@ -346,6 +415,55 @@ courbeC sousCourbeH2(courbeC P) {
     
         // R3 = P3
         LstPM2.push_back(P.points[3]);
+    }
+    else if (degre == 4) {
+        Complexe a4 = a2.Multiplication(a2);
+        Complexe a3 = a2.Multiplication(aC);
+        Complexe quatre(4.0, 0.0);
+        Complexe six(6.0, 0.0);
+    
+        // R0 = a⁴ ⊙ (P0 ⊕ 4⊙P1 ⊕ 6⊙P2) ⊕ a⁴ ⊙ (4⊙P3 ⊕ P4)
+        LstPM2.push_back(
+            P.points[0]
+            .SommeMassique(P.points[1].MultiplicationMassique(quatre))
+            .SommeMassique(P.points[2].MultiplicationMassique(six))
+            .MultiplicationMassique(a4)
+            .SommeMassique(
+                P.points[3].MultiplicationMassique(quatre)
+                .SommeMassique(P.points[4])
+                .MultiplicationMassique(a4)
+            )
+        );
+    
+        // R1 = a³ ⊙ (P1 ⊕ 3⊙P2 ⊕ 3⊙P3) ⊕ a³ ⊙ P4
+        LstPM2.push_back(
+            P.points[1]
+            .SommeMassique(P.points[2].MultiplicationMassique(trois))
+            .SommeMassique(P.points[3].MultiplicationMassique(trois))
+            .MultiplicationMassique(a3)
+            .SommeMassique(
+                P.points[4]
+                .MultiplicationMassique(a3)
+            )
+        );
+    
+        // R2 = a² ⊙ (P2 ⊕ 2⊙P3 ⊕ P4)
+        LstPM2.push_back(
+            P.points[2]
+            .SommeMassique(P.points[3].MultiplicationMassique(deux))
+            .SommeMassique(P.points[4])
+            .MultiplicationMassique(a2)
+        );
+    
+        // R3 = a ⊙ (P3 ⊕ P4)
+        LstPM2.push_back(
+            P.points[3]
+            .SommeMassique(P.points[4])
+            .MultiplicationMassique(aC)
+        );
+    
+        // R4 = P4
+        LstPM2.push_back(P.points[4]);
     }
 
 
