@@ -23,6 +23,7 @@ using namespace std;
 ////////////////////////////
 #include "printInfo.h"
 #include "traceBiblio.h"
+#include "calculeCourbe.h"
 /////////////////////:
 #include "imgui/imgui.h"
 #include "imgui/backends/imgui_impl_glut.h"
@@ -33,6 +34,12 @@ bool imguiReady = false;
 //complexe
 vector<courbeC> courbesComplexe; // contiens les courbes à tracer
 vector<PH> parametresHC; // contiens les courbes à tracer
+
+vector<double> pX  ;
+vector<double>  pY  ;
+vector<double>  pWX ;
+vector<double>  pWY ;
+
 bool tracePCQ=false;
 bool tracePCI=true;
 int nbIter=0;
@@ -338,7 +345,7 @@ LstPoint.clear();
           
           break;
 
-      case 3: //demi cercle //Problème de suitage avec la liste à fix demain
+      case 3: //demi cercle 
           cout << "Courbe 3" << endl;
           degre=2;
           double p0X,p0Y,p2X,p2Y,midX,midY,dx,dy,nx,ny,rayoncercleP2P0,p1X,p1Y,norme;
@@ -384,8 +391,26 @@ LstPoint.clear();
           
           break;  
 
-          case 4: 
+          case 4: // demi cercle
           cout << "Courbe 4" << endl;
+      
+          LstPoint.clear();
+      
+          for(int i = 0; i <= degre; i++) {
+              LstPoint.push_back(
+                  PointMassique(
+                      Complexe(pX[i], pY[i]),
+                      Complexe(pWX[i], pWY[i])
+                  )
+              );
+          }
+      
+          LstPoint = demiCercleDeg2(LstPoint);
+      
+          break;
+
+          case 5: 
+          cout << "Courbe 5" << endl;
           degre=3;
 
           
@@ -412,8 +437,8 @@ LstPoint.clear();
           
           break; 
 
-          case 5: //fig12
-          cout << "Courbe 5" << endl;
+          case 6: //fig12
+          cout << "Courbe 6" << endl;
           degre=3;
 
           
@@ -439,11 +464,53 @@ LstPoint.clear();
 
           
           break; 
+          case 7: //fig13
+          cout << "Courbe 7" << endl;
+          degre=4;
+
+          LstPoint.push_back(PointMassique( //P0=P4
+            Complexe(0.0 , 0.0),
+            Complexe(1.0, 0.0)
+          ));
+          LstPoint.push_back(PointMassique( //P1
+            Complexe(double(1/4),double(1/4)),
+            Complexe(0.0, 0.0)
+          ));
+
+          LstPoint.push_back( PointMassique( //P2
+            Complexe(0.0, 0.0),
+            Complexe(0.0, 0.0)
+          ));
+
+
+          LstPoint.push_back(PointMassique( //P3
+            Complexe(double(1/4),double(-1/4)),
+            Complexe(0.0, 0.0)
+          ));
+          LstPoint.push_back(PointMassique( //P4=P0
+            Complexe(0.0 , 0.0),
+            Complexe(1.0, 0.0)
+          ));
+
+          
+          break; 
 
       default:
           cout << "Courbe inconnu" << endl;
           break;
   }
+
+  pX.resize(degre + 1);
+pY.resize(degre + 1);
+pWX.resize(degre + 1);
+pWY.resize(degre + 1);
+
+for (int i = 0; i <= degre; i++) {
+    pX[i]  = LstPoint[i].getCP().getX();
+    pY[i]  = LstPoint[i].getCP().getIY();
+    pWX[i] = LstPoint[i].getCW().getX();
+    pWY[i] = LstPoint[i].getCW().getIY();
+}
 
   actualiseCourbe();
 
@@ -589,32 +656,48 @@ if (ImGui::CollapsingHeader("Point")) {
 
   for (int i = 0; i <= degre; i++) {
 
-      double pX  = LstPoint[i].getCP().getX();
-      double pY  = LstPoint[i].getCP().getIY();
-      double pWX = LstPoint[i].getCW().getX();
-      double pWY = LstPoint[i].getCW().getIY();
-
       ImGui::Separator();
       ImGui::Text("P%d", i);
 
-      ImGui::PushID(i); // ID unique
+      ImGui::PushID(i);
 
       bool changed = false;
 
-      changed |= ImGui::InputDouble("X", &pX, 0.01, 1.0, "%.4f");
-      changed |= ImGui::InputDouble("Y", &pY, 0.01, 1.0, "%.4f");
+      changed |= ImGui::InputDouble("X", &pX[i], 0.01, 1.0, "%.4f");
+      changed |= ImGui::InputDouble("Y", &pY[i], 0.01, 1.0, "%.4f");
 
-      changed |= ImGui::InputDouble("WX", &pWX, 0.01, 1.0, "%.4f");
-      changed |= ImGui::InputDouble("WY", &pWY, 0.01, 1.0, "%.4f");
+      changed |= ImGui::InputDouble("WX", &pWX[i], 0.01, 1.0, "%.4f");
+      changed |= ImGui::InputDouble("WY", &pWY[i], 0.01, 1.0, "%.4f");
 
-      ImGui::PopID(); //fin ID unique
+      ImGui::PopID();
+
       if (changed) {
-          LstPoint[i].setCP(Complexe(pX, pY));
-          LstPoint[i].setCW(Complexe(pWX, pWY));
 
-          compileCourbe();
-          glutPostRedisplay();
-      }
+        LstPoint[i].setCP(
+            Complexe(pX[i], pY[i])
+        );
+    
+        LstPoint[i].setCW(
+            Complexe(pWX[i], pWY[i])
+        );
+    
+        // recalcul uniquement du point automatique
+        if (numCourbe == 4) {
+            LstPoint = demiCercleDeg2(LstPoint);
+    
+            // sync GUI avec P1 recalculé
+            for(int j = 0; j <= degre; j++) {
+                pX[j]  = LstPoint[j].getCP().getX();
+                pY[j]  = LstPoint[j].getCP().getIY();
+                pWX[j] = LstPoint[j].getCW().getX();
+                pWY[j] = LstPoint[j].getCW().getIY();
+            }
+        }
+    
+        actualiseCourbe();
+        compileCourbe();
+        glutPostRedisplay();
+    }
   }
 }
 

@@ -415,4 +415,35 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
     return courbes;
 }
 
+vector<PointMassique> demiCercleDeg2(vector<PointMassique> LstPoint){
+    double p0X,p0Y,p2X,p2Y,midX,midY,dx,dy,nx,ny,rayoncercleP2P0,p1X,p1Y,norme;
+
+    p0X = LstPoint[0].getCP().getX();
+    p0Y = LstPoint[0].getCP().getIY();
+    
+    p2X = LstPoint[2].getCP().getX();
+    p2Y = LstPoint[2].getCP().getIY();
+    
+    // milieu
+    midX = (p0X + p2X) / 2.0; //X Y milieu de P0 P2
+    midY = (p0Y + p2Y) / 2.0;
+    
+    // vecteur P0 -> P2
+    dx = p2X - p0X;
+    dy = p2Y - p0Y;
+    
+    // rotation +90 si inverse -90
+    nx = -dy/2;
+    ny = dx/2;
+
+    // point de contrôle
+    p1X = midX + nx;
+    p1Y = midY + ny;
+
+    LstPoint[1].setCP( Complexe(p1X, p1Y));
+
+    return LstPoint;
+
+}
+
 

@@ -14,4 +14,6 @@ courbeC sousCourbeH1(courbeC P);
 courbeC sousCourbeH2(courbeC P);
 
 vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations);
+
+vector<PointMassique> demiCercleDeg2(vector<PointMassique> LstPoint);
 #endif
