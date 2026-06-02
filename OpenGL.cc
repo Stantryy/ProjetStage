@@ -613,8 +613,8 @@ void drawGUI()
   if(ImGui::CollapsingHeader("Vue")){
 
     if(ImGui::Button("+")){
-      dist=dist+1.5;
-      Scal=Scal+1.5;
+      dist=dist+2.5;
+      Scal=Scal+2.5;
       glutPostRedisplay();
     }
 
@@ -625,8 +625,8 @@ void drawGUI()
     }
     ImGui::SameLine();
     if(ImGui::Button("-")){
-      dist=dist-1.5;
-      Scal=Scal-1.5;
+      dist=dist-2.5;
+      Scal=Scal-2.5;
       glutPostRedisplay();
     }
 
