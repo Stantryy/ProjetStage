@@ -10,6 +10,6 @@ void traceBezierComplexe(int indiceCourbe,vector<courbeC> courbes,PH parametreHC
 void traceBezierComplexe2(int indiceCourbe,vector<courbeC> courbes,int nbIter);
 void tracePointsC(courbeC courbe,Couleur cool);
 
-void traceBezierHomogaphiqueLineaire(vector<courbeC> courbesComplexe,vector<PH> parametresHC);
-void traceBezierHomogaphiqueNnLineaire(vector<courbeC> courbesComplexe, int nbIter);
+void traceBezierHomogaphiqueNnLineaire(vector<courbeC> courbesComplexe,vector<PH> parametresHC);
+void traceBezierHomogaphiqueLineaire(vector<courbeC> courbesComplexe, int nbIter);
 #endif

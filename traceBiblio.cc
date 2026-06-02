@@ -125,7 +125,7 @@ void afficheT(double t, int indiceCourbe,vector<courbe> courbes)
 }
 */
 
-void traceBezierHomogaphiqueLineaire(vector<courbeC> courbesComplexe,vector<PH> parametresHC){
+void traceBezierHomogaphiqueNnLineaire(vector<courbeC> courbesComplexe,vector<PH> parametresHC){
     
     for (int i = 0; i < courbesComplexe.size(); i++){
         for (int j = 0; j < parametresHC.size(); j++){
@@ -135,7 +135,7 @@ void traceBezierHomogaphiqueLineaire(vector<courbeC> courbesComplexe,vector<PH> 
     }
 }
 
-void traceBezierHomogaphiqueNnLineaire(vector<courbeC> courbesComplexe,int nbIter){
+void traceBezierHomogaphiqueLineaire(vector<courbeC> courbesComplexe,int nbIter){
     
     for (int i = 0; i < courbesComplexe.size(); i++){
             traceBezierComplexe2(i, courbesComplexe, nbIter);

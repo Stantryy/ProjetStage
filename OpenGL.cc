@@ -529,14 +529,14 @@ void compileCourbe()
     glNewList(courbeList, GL_COMPILE);
     if(degre==2){
       if(casteljauLineaire){
-        traceBezierHomogaphiqueLineaire(courbesComplexe,parametresHC);
+        traceBezierHomogaphiqueNnLineaire(courbesComplexe,parametresHC);
       }
       else{
-        traceBezierHomogaphiqueNnLineaire(courbesComplexe,nbIter);
+        traceBezierHomogaphiqueLineaire(courbesComplexe,nbIter);
       }
     }
     else {
-      traceBezierHomogaphiqueNnLineaire(courbesComplexe,nbIter);
+      traceBezierHomogaphiqueLineaire(courbesComplexe,nbIter);
     }
 
     glEndList();
