@@ -16,10 +16,10 @@ void Complexe::afficher() const {
 }
 
 void Complexe::setIY(double v) { iy = v; }
-double Complexe::getIY() { return iy; }
+double Complexe::getIY() const { return iy; }
 
 void Complexe::setX(double v) { x = v; }
-double Complexe::getX() { return x; }
+double Complexe::getX() const { return x; }
 
 Complexe Complexe::Somme(Complexe b){
     return Complexe(x + b.x, iy + b.iy);
@@ -47,6 +47,10 @@ double Complexe::Argument(){
 // APRÈS (correct) : nul si le module est ~0
 bool Complexe::isNull() {
     return (x*x + iy*iy) < 1e-9f;
+}
+
+bool Complexe::isPoidComplexe() {
+    return iy!=0;
 }
 
 Complexe Complexe::Soustraction(const Complexe& b){

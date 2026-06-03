@@ -1,6 +1,8 @@
 #include "calculeCourbe.h"
 #include "structures.h"
 #include "traceBiblio.h"
+#include "exportData.h"
+
 
 PointMassique bezierComplexe(double t, int indiceCourbe, vector<courbeC> courbes)
 {
@@ -47,7 +49,7 @@ PointMassique bezierComplexe(double t,courbeC courbeQ)
         .SommeMassique(
             P[2].MultiplicationMassique(tC)
         ));
-    
+
     if(P.size()==3){
         return PABC[0].MultiplicationMassique(mt)
         .SommeMassique(
@@ -503,13 +505,14 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
             courbeC R = sousCourbeH2(c);  // [1/2 ; 1] //sous courbe 2
 
             if(iter==nbIterations-1){
+  
                 Couleur cool;
                 cool.r=1.0,
                 cool.g=0.0;
                 cool.b=1.0;
                 cout<<"Q controle :"<<endl;
 
-                tracePointsC(Q,cool);
+                tracePointsC(Q,cool); //trace point de contôle
                 for (int i = 0; i <Q.points.size(); i++) {
                     Q.points[i].afficher();
                 }
@@ -529,7 +532,9 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
 
         courbes = nouvelles; //charge les nouvelle courbe créer dans la  liste
         cout << courbes.size() << " courbes" << endl;
+        exportLatexCourbe(courbes);
     }
+
     return courbes;
 }
 

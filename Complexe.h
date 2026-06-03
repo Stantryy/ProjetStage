@@ -12,10 +12,10 @@ public:
     void afficher() const;
 
     void setX(double v);
-    double getX();
+    double getX() const;
 
     void setIY(double v);
-    double getIY();
+    double getIY() const;
 
     Complexe Somme(Complexe b);
     Complexe Multiplication(const Complexe& b);
@@ -27,6 +27,7 @@ public:
     double Argument();
 
     bool isNull();
+    bool isPoidComplexe() ;
 };
 
 #endif

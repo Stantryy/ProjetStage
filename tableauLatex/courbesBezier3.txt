@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Point & $x$ & $y$ & $w_x$ & $w_y$ \\
+\hline
+$P_{0}$ & 1.08113 & 2.44327 & 1 & 0 \\
+$P_{1}$ & 0.391601 & 1.76997 & 0.946113 & 0 \\
+$P_{2}$ & 0 & 0.884987 & 0.972683 & 0 \\
+$P_{3}$ & 0 & 0 & 1 & 0 \\
+\hline
+\end{tabular}
+\caption{Sous-courbe 3}
+\end{table}

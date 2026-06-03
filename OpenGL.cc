@@ -39,7 +39,7 @@ vector<double> pX  ;
 vector<double>  pY  ;
 vector<double>  pWX ;
 vector<double>  pWY ;
-
+bool PComplexe=false;
 bool tracePCQ=false;
 bool tracePCI=true;
 int nbIter=0;
@@ -280,6 +280,7 @@ LstPoint.clear();
   double w1 = std::sqrt(
     2*std::sqrt(3) + 4*std::sqrt(2) + 2
   ) / 2.0;
+  PComplexe=false;
 
 
   switch(numCourbe){
@@ -494,6 +495,19 @@ LstPoint.clear();
 
           
           break; 
+          case 8:
+          degre=1;
+          PComplexe=true;
+          LstPoint.push_back(PointMassique(
+            Complexe(2.0 , 0.0),
+            Complexe(1.0, 0.0)
+          ));
+          LstPoint.push_back(PointMassique(
+            Complexe(-2.0,0.0),
+            Complexe(0.0, 1.0)
+          ));
+
+          break;
 
       default:
           cout << "Courbe inconnu" << endl;
@@ -527,16 +541,21 @@ GLuint courbeList = 1;
 void compileCourbe()
 {
     glNewList(courbeList, GL_COMPILE);
-    if(degre==2){
-      if(casteljauLineaire){
-        traceBezierHomogaphiqueNnLineaire(courbesComplexe,parametresHC);
+    if(PComplexe){
+      traceAvecPoidComplexe(courbesComplexe);
+    }
+    else{
+      if(degre==2){
+        if(casteljauLineaire){
+          traceBezierHomogaphiqueNnLineaire(courbesComplexe,parametresHC);
+        }
+        else{
+          traceBezierHomogaphiqueLineaire(courbesComplexe,nbIter);
+        }
       }
-      else{
+      else {
         traceBezierHomogaphiqueLineaire(courbesComplexe,nbIter);
       }
-    }
-    else {
-      traceBezierHomogaphiqueLineaire(courbesComplexe,nbIter);
     }
 
     glEndList();
@@ -563,7 +582,7 @@ void drawGUI()
                 << std::endl;
   }
 
-  if (ImGui::SliderInt("SelectionCourbe", &numCourbe, 0, 7))
+  if (ImGui::SliderInt("SelectionCourbe", &numCourbe, 0, 10))
   {
       initCourbe(numCourbe);
       compileCourbe();  
@@ -729,8 +748,8 @@ if(ImGui::Button("actualiser")){
 
 
 
-void affichage()
-{
+void affichage(){
+
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     // RESET PROJECTION

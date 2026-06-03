@@ -14,15 +14,16 @@ class PointMassique {
         void afficher() const;
     
         void setCP(Complexe v);
-        Complexe getCP();
+        Complexe getCP() const;
     
         void setCW(Complexe v);
-        Complexe getCW();
+        Complexe getCW() const;
     
         PointMassique SommeMassique(PointMassique b);
         PointMassique MultiplicationMassique(const Complexe a);
 
-    
+        bool poidComplexe();
+
     };
     
 #endif

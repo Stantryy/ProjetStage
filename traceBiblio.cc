@@ -2,6 +2,36 @@
 #include "traceBiblio.h"
 #include "calculeCourbe.h"
 #include "PointMassique.h"
+#include "calculeAvecPoidC.h"
+void traceAvecPoidComplexe(vector<courbeC> courbesComplexe){
+    for (int j = 0; j < courbesComplexe.size(); j++)
+    {
+
+        if(tracerAvecPoint){
+            glPointSize(4);
+            glBegin(GL_POINTS);
+        }
+        else{
+            glLineWidth(2.0);
+            glBegin(GL_LINE_STRIP);
+        }
+        glColor3f(1.0,0.0,0.0);
+
+        for (int k = 0; k <= 200; k++) {
+            double u = k / 200.0;
+            PointMassique p = bezierComplexeDeg1(u, courbesComplexe[j]);
+            if (!p.getCW().isNull()) {
+                glVertex2f(
+                    p.getCP().getX(),
+                    p.getCP().getIY()
+                );
+            }
+        }
+        glEnd();
+
+    }
+
+}
 
 void tracePointsC(courbeC courbe,Couleur cool){
 

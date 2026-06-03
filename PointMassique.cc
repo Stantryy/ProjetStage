@@ -13,12 +13,12 @@ void PointMassique::afficher() const {
 
     
 }
-
+bool PointMassique::poidComplexe(){return cw.isPoidComplexe();}
 void PointMassique::setCP(Complexe v) { cp = v; }
-Complexe PointMassique::getCP() { return cp; }
+Complexe PointMassique::getCP() const { return cp; }
 
 void PointMassique::setCW(Complexe v) { cw = v; }
-Complexe PointMassique::getCW() { return cw; }
+Complexe PointMassique::getCW() const { return cw; }
 
 PointMassique PointMassique::SommeMassique(PointMassique b)
 {
