@@ -495,6 +495,7 @@ LstPoint.clear();
 
           
           break; 
+
           case 8:
           degre=1;
           PComplexe=true;
@@ -506,6 +507,31 @@ LstPoint.clear();
             Complexe(-2.0,0.0),
             Complexe(0.0, 1.0)
           ));
+          break;
+          
+          case 9:
+          degre=2;
+          PComplexe=true;
+          LstPoint.push_back(
+            PointMassique(
+                Complexe(1,0),
+                Complexe(1,0)
+            )
+          );
+        
+          LstPoint.push_back(
+              PointMassique(
+                  Complexe(0,0),
+                  Complexe(0,0)
+              )
+          );
+          
+          LstPoint.push_back(
+              PointMassique(
+                  Complexe(-1,0),
+                  Complexe(0,1) // i
+              )
+          );
 
           break;
 
