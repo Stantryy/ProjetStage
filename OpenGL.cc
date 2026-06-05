@@ -42,6 +42,7 @@ vector<double>  pWY ;
 bool PComplexe=false;
 bool tracePCQ=false;
 bool tracePCI=true;
+bool uneCourbe=true;
 int nbIter=0;
 PH parametreHC;
 vector<PointMassique> LstPoint;
@@ -259,7 +260,6 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 
 void actualiseCourbe(){
   courbeC cc;
-  courbesComplexe.clear();
   cc.couleur.r = 1.0;
   cc.couleur.g = 0.0;
   cc.couleur.b = 0.0;
@@ -270,12 +270,19 @@ void actualiseCourbe(){
     cc.points.push_back(LstPoint[i]);
 
   }
+  if(uneCourbe){
+    courbesComplexe.clear();
+  }
 
   courbesComplexe.push_back(cc);
 
 }
 
 void initCourbe(int numCourbe) {
+  if(uneCourbe){
+    courbesComplexe.clear();
+    glutPostRedisplay();
+  }
 LstPoint.clear();
   double w1 = std::sqrt(
     2*std::sqrt(3) + 4*std::sqrt(2) + 2
@@ -535,6 +542,32 @@ LstPoint.clear();
 
           break;
 
+          case 10:
+          degre=2;
+          PComplexe=true;
+          LstPoint.push_back(
+            PointMassique(
+                Complexe(1,0),
+                Complexe(1,0)
+            )
+          );
+        
+          LstPoint.push_back(
+              PointMassique(
+                  Complexe(0,0),
+                  Complexe(0,1)
+              )
+          );
+          
+          LstPoint.push_back(
+              PointMassique(
+                  Complexe(-1,0),
+                  Complexe(1,0) // i
+              )
+          );
+
+          break;
+
       default:
           cout << "Courbe inconnu" << endl;
           break;
@@ -707,6 +740,12 @@ void drawGUI()
 }
 if (ImGui::CollapsingHeader("Point")) {
 
+  if(ImGui::Button("Reset LStCourbe")){
+    uneCourbe=!uneCourbe;
+
+    glutPostRedisplay();
+  }
+
   for (int i = 0; i <= degre; i++) {
 
       ImGui::Separator();
@@ -747,8 +786,7 @@ if (ImGui::CollapsingHeader("Point")) {
             }
         }
     
-        actualiseCourbe();
-        compileCourbe();
+
         glutPostRedisplay();
     }
   }
