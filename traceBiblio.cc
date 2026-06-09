@@ -20,8 +20,7 @@ void traceAvecPoidComplexe(vector<courbeC> courbesComplexe){
         for (int k = 0; k <= 200; k++) {
             double u = k / 200.0;
             PointMassique p = bezierComplexeDeg(u, courbesComplexe[j]);
-            if(k==100){
-                cout<<"p :"<<" a u : "<<u<<" /"<<endl;p.afficher();
+            if(k==100 && okTxt){
                 debugCourbeComplexe(courbesComplexe[j],u,p);
             }
             if (!p.getCW().isNull()) {
@@ -267,5 +266,14 @@ void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe,int 
 
 
 
+}
+void trace_segment(double x0, double y0,double x1, double y1, double red, double green, double blue, double size)
+{
+        glColor3f(red,green,blue);//initialisation de la couleur
+	glLineWidth(size); // initialisation de la taille
+	glBegin(GL_LINES); // on trace un segment
+	  glVertex2f(x0,y0); // coordonnees du premier point
+    glVertex2f(x1,y1); // coordonnees du dernier point 
+	glEnd(); // fin de glBegin
 }
 

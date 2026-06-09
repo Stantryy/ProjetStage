@@ -68,7 +68,7 @@ double Scal=36;
 double T=0.0;
 double trX=0.0,trY=0.0,dist=0.;//,trZ=0.0 // pour ce déplacer sur le rendu
 char presse; // pour la souris
-int anglex,angley,x,y,xold,yold;
+int anglex=0,angley=0,x,y,xold,yold;
 
 /* Prototype des fonctions */
 void affichage();//  procedure a modifier en fonction de la scene
@@ -547,22 +547,22 @@ LstPoint.clear();
           PComplexe=true;
           LstPoint.push_back(
             PointMassique(
-                Complexe(1,0),
-                Complexe(1,0)
+                Complexe(1,1),
+                Complexe(0,0)
             )
           );
         
           LstPoint.push_back(
               PointMassique(
                   Complexe(0,0),
-                  Complexe(0,1)
+                  Complexe(1,0)
               )
           );
           
           LstPoint.push_back(
               PointMassique(
-                  Complexe(-1,0),
-                  Complexe(1,0) // i
+                  Complexe(1,-1),
+                  Complexe(0,0) 
               )
           );
 
@@ -594,11 +594,18 @@ void init()
   initParamH(0);       
 
 }   
-GLuint courbeList = 1;
+GLuint courbeList = 2;
 
 
 void compileCourbe()
 {
+  double xO=0.,yO=0.,xI=1.,yI=0.,xJ=0.,yJ=1.;
+
+  glNewList(1,GL_COMPILE_AND_EXECUTE);  //liste numero 2
+    trace_segment(xO,yO,xI,yI,1.0,0.0,1.0,2.0); // on trace [OI]
+    trace_segment(xO,yO,xJ,yJ,0.2,0.2,0.0,2.0);// on trace [OJ]
+  glEndList();
+
     glNewList(courbeList, GL_COMPILE);
     if(PComplexe){
       traceAvecPoidComplexe(courbesComplexe);
@@ -651,7 +658,7 @@ void drawGUI()
       compileCourbe();
 
   }
-  if (ImGui::SliderInt("Degrée", &degre, 2, 4))
+  if (ImGui::SliderInt("Degrée", &degre, 1, 4))
   {
       compileCourbe();
 
@@ -832,14 +839,12 @@ void affichage(){
     // CAMERA
     glTranslatef(0.0,0.0,dist);
 
-    glRotatef(-anglex+angley,0.0,0.0,1.0);
 
     glScalef(Scal,Scal,Scal);
 
-    glRotatef(180,0.0,1.0,0.0);
-    glRotatef(180,1.0,0.0,0.0);
-
     glTranslatef(-trX,trY,0.);
+    glCallList(0);
+    glCallList(1);
 
     glCallList(courbeList);
     // ---------- IMGUI ----------

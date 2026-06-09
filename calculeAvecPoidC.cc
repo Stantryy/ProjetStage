@@ -7,28 +7,41 @@ PointMassique bezierComplexeDeg1(double t, courbeC courbe)
 {
     auto& P = courbe.points;
 
-    Complexe z0 = P[0].getCP();
-    Complexe z1 = P[1].getCP();
+    vector<Complexe> z; 
+    vector<Complexe> w; 
+    vector<Complexe> W; 
+    for (int i=0;P.size()>i;i++)
+        z.push_back (P[i].getCP());
+    
+    for (int i=0;P.size()>i;i++)
+        w.push_back(P[i].getCW());
 
-    Complexe w0 = P[0].getCW();
-    Complexe w1 = P[1].getCW();
+    for(int i=0;i<w.size();i++){
+        if(w[i].isNull()){
+            W.push_back(Complexe(1.0,0.0));
+        }
+        else{
+            W.push_back(w[i]);
+        }
+
+    }
 
     double mt = 1.0 - t;
 
     // numérateur
     Complexe N =
-        w0.Multiplication(Complexe(mt,0))
-        .Multiplication(z0)
+        W[0].Multiplication(Complexe(mt,0))
+        .Multiplication(z[0])
         .Somme(
-            w1.Multiplication(Complexe(t,0))
-            .Multiplication(z1)
+            W[1].Multiplication(Complexe(t,0))
+            .Multiplication(z[1])
         );
 
     // dénominateur
     Complexe D =
-        w0.Multiplication(Complexe(mt,0))
+        w[0].Multiplication(Complexe(mt,0))
         .Somme(
-            w1.Multiplication(Complexe(t,0))
+            w[1].Multiplication(Complexe(t,0))
         );
 
     // division complexe
@@ -41,27 +54,39 @@ PointMassique bezierComplexeDeg1(double t, courbeC courbe)
 PointMassique bezierComplexeDeg2(double t, courbeC courbe)
 {
     auto& P = courbe.points;
-    Complexe z0 = P[0].getCP();
-    Complexe z1 = P[1].getCP();
-    Complexe z2 = P[2].getCP();
-    Complexe w0 = P[0].getCW();
-    Complexe w1 = P[1].getCW();
-    Complexe w2 = P[2].getCW();
+    vector<Complexe> z; 
+    vector<Complexe> w; 
+    vector<Complexe> W; 
+    for (int i=0;P.size()>i;i++)
+        z.push_back (P[i].getCP());
+    
+    for (int i=0;P.size()>i;i++)
+        w.push_back(P[i].getCW());
 
+    for(int i=0;i<w.size();i++){
+        if(w[i].isNull()){
+            W.push_back(Complexe(1.0,0.0));
+        }
+        else{
+            W.push_back(w[i]);
+        }
 
+    }
 
     double mt = 1.0 - t;
-    Complexe B0(mt*mt, 0);
-    Complexe B1(2*t*mt, 0);
-    Complexe B2(t*t, 0);
+    vector<Complexe> B;
+    B.push_back(Complexe(mt*mt, 0));
+    B.push_back(Complexe(2*t*mt, 0));
+    B.push_back(Complexe(t*t, 0));
 
     // Dénominateur
-    Complexe D = w0.Multiplication(B0)
-                 .Somme(w1.Multiplication(B1))
-                 .Somme(w2.Multiplication(B2));
-    Complexe N = w0.Multiplication(B0).Multiplication(z0)
-                 .Somme(w1.Multiplication(B1).Multiplication(z1))
-                 .Somme(w2.Multiplication(B2).Multiplication(z2));
+    Complexe D=Complexe(0.0,0.0);
+    for (int i=0;P.size()>i;i++)
+        D = D.Somme(w[i].Multiplication(B[i]));
+    
+    Complexe N=Complexe(0.0,0.0);
+    for (int i=0;P.size()>i;i++)
+        N = N.Somme(W[i].Multiplication(B[i]).Multiplication(z[i]));
 
     // Si D est nul, on retourne un vecteur
     if (D.isNull()) {
