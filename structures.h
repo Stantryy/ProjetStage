@@ -15,6 +15,7 @@ extern bool okTxt;
 extern bool tracePCQ;
 extern bool tracePCI;
 extern bool tracerAvecPoint;
+extern int pointSelec;
 struct PC {
     double x;
     double y;

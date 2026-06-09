@@ -3,4 +3,6 @@
 PointMassique bezierComplexeDeg1(double t, courbeC courbe);
 PointMassique bezierComplexeDeg2(double t, courbeC courbe);
 PointMassique bezierComplexeDeg(double t, courbeC courbe);
+void tracePoint(courbeC courbe);
+
 #endif

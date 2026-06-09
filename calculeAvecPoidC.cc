@@ -97,13 +97,35 @@ PointMassique bezierComplexeDeg2(double t, courbeC courbe)
     Complexe zt = N.Division(D);
     return PointMassique(zt, Complexe(1,0));
 }
+void tracePoint(courbeC courbe){
+    
+    glPointSize(6.0f);
+    glBegin(GL_POINTS);
+        for(int i=0;i<courbe.points.size();i++){
+            if (!courbe.points[i].getCW().isNull()){
+                if(i==pointSelec){
+                    glColor3f(0.0f, 1.0f, 0.0f);
+                }
+                else{
+                    glColor3f(0.0f, 0.0f, 1.0f);
+
+                }
+                glVertex2f(courbe.points[i].getCP().getX(),courbe.points[i].getCP().getIY());
+                //cout<<"Point"<<endl;
+            }
+        }
+    glEnd();
+}
 
 PointMassique bezierComplexeDeg(double t, courbeC courbe)
 {
+    
     if(courbe.points.size()==2){
         return bezierComplexeDeg1(t, courbe);
     }
     else{
         return bezierComplexeDeg2(t, courbe);
     }
+
 }
+

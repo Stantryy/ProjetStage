@@ -6,6 +6,7 @@
 void traceAvecPoidComplexe(vector<courbeC> courbesComplexe){
     for (int j = 0; j < courbesComplexe.size(); j++)
     {
+        tracePoint(courbesComplexe[j]);
 
         if(tracerAvecPoint){
             glPointSize(4);

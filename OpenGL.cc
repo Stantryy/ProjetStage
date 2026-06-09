@@ -44,6 +44,7 @@ bool tracePCQ=false;
 bool tracePCI=true;
 bool uneCourbe=true;
 int nbIter=0;
+int pointSelec=0;
 PH parametreHC;
 vector<PointMassique> LstPoint;
 bool okTxt = false;
@@ -767,6 +768,12 @@ if (ImGui::CollapsingHeader("Point")) {
 
       changed |= ImGui::InputDouble("WX", &pWX[i], 0.01, 1.0, "%.4f");
       changed |= ImGui::InputDouble("WY", &pWY[i], 0.01, 1.0, "%.4f");
+
+      if(ImGui::Button("Selectionner")){
+        pointSelec=i;
+        compileCourbe();
+        glutPostRedisplay();
+      }
 
       ImGui::PopID();
 
