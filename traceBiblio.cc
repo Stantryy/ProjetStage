@@ -20,8 +20,10 @@ void traceAvecPoidComplexe(vector<courbeC> courbesComplexe){
         for (int k = 0; k <= 200; k++) {
             double u = k / 200.0;
             PointMassique p = bezierComplexeDeg(u, courbesComplexe[j]);
-            if(u>0.495 && u<0.505){
-                cout<<"p :"<<" a u : "<<u<<" /"<<endl;p.afficher();}
+            if(k==100){
+                cout<<"p :"<<" a u : "<<u<<" /"<<endl;p.afficher();
+                debugCourbeComplexe(courbesComplexe[j],u,p);
+            }
             if (!p.getCW().isNull()) {
                 glVertex2f(
                     p.getCP().getX(),

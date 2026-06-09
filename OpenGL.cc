@@ -698,7 +698,7 @@ void drawGUI()
 
     ImGui::SameLine();
     if(ImGui::Button("^")){
-      trY-=0.25;  glutPostRedisplay(); 
+      trY+=0.25;  glutPostRedisplay(); 
       glutPostRedisplay();
     }
     ImGui::SameLine();
@@ -709,19 +709,19 @@ void drawGUI()
     }
 
     if(ImGui::Button("<")){
-      trX-=0.25;  glutPostRedisplay();  
+      trX+=0.25;  glutPostRedisplay();  
 
       glutPostRedisplay();
     }
 
     ImGui::SameLine();
     if(ImGui::Button("V")){
-      trY+=0.25;  glutPostRedisplay(); 
+      trY-=0.25;  glutPostRedisplay(); 
       glutPostRedisplay();
     }
     ImGui::SameLine();
     if(ImGui::Button(">")){
-      trX+=0.25;  glutPostRedisplay(); 
+      trX-=0.25;  glutPostRedisplay(); 
 
 
       glutPostRedisplay();
@@ -835,9 +835,9 @@ void affichage(){
     glRotatef(-anglex+angley,0.0,0.0,1.0);
 
     glScalef(Scal,Scal,Scal);
-/*
+
     glRotatef(180,0.0,1.0,0.0);
-    glRotatef(180,1.0,0.0,0.0);*/
+    glRotatef(180,1.0,0.0,0.0);
 
     glTranslatef(-trX,trY,0.);
 

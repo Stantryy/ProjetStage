@@ -1,5 +1,7 @@
 #include "PointMassique.h"
 #include "structures.h"
+#include "printInfo.h"
+
 
 PointMassique bezierComplexeDeg1(double t, courbeC courbe)
 {
@@ -31,7 +33,7 @@ PointMassique bezierComplexeDeg1(double t, courbeC courbe)
 
     // division complexe
     Complexe zt = N.Division(D);
-
+    
     // poids final = 1
     return PointMassique(zt, Complexe(1,0));
 }
@@ -45,6 +47,8 @@ PointMassique bezierComplexeDeg2(double t, courbeC courbe)
     Complexe w0 = P[0].getCW();
     Complexe w1 = P[1].getCW();
     Complexe w2 = P[2].getCW();
+
+
 
     double mt = 1.0 - t;
     Complexe B0(mt*mt, 0);

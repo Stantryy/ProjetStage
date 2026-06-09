@@ -479,3 +479,32 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //a
   
       cout << "\nNouvelle courbe générée avec succès." << endl;
   }
+
+  void debugCourbeComplexe(const courbeC& courbe,double u,const PointMassique& p){
+    cout << endl;
+    cout << "========== DEBUG =========="<< endl;
+
+    cout << "u = "<< u<< endl;
+
+    for(size_t i = 0;i < courbe.points.size();i++){
+        Complexe z =courbe.points[i].getCP();
+
+        Complexe w =courbe.points[i].getCW();
+
+        double module =sqrt(w.getX()*w.getX()+w.getIY()*w.getIY());
+
+        double angleDeg =atan2(w.getIY(),w.getX())* 180.0 / M_PI;
+        cout << endl;
+        cout << "Point "<< i<< endl;
+        cout << "Coordonnees : ";
+        z.afficher();
+        cout << "Poids : ";
+        w.afficher();
+        cout << "module = "<< module<< endl;
+        cout << "arg = "<< angleDeg<< " deg"<< endl;
+    }
+    cout << endl;
+    cout << "Point calcule :"<< endl;
+    p.afficher();
+    cout << "=========================="<< endl;
+}

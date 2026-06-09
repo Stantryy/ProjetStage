@@ -13,4 +13,6 @@ void afficheValPoint(int courbeSelect, int pointSelect,vector<courbe> courbes);
 void afficheLstPcCourbes(vector<courbe> courbes);
 void printMode(bool changeMode,int modeselect);
 void printCalculCourbe();
+void debugCourbeComplexe(const courbeC& courbe,double u,const PointMassique& p);
+
 #endif
