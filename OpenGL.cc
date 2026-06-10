@@ -45,6 +45,9 @@ bool tracePCI=true;
 bool uneCourbe=true;
 int nbIter=0;
 int pointSelec=0;
+int courbeSelec=0;
+
+
 PH parametreHC;
 vector<PointMassique> LstPoint;
 bool okTxt = false;
@@ -266,7 +269,7 @@ void actualiseCourbe(){
   cc.couleur.b = 0.0;
   cout<<"Point :"<<endl;
 
-  for(int i=0;i<=degre;i++){
+  for(int i=0;i<LstPoint.size();i++){
     LstPoint[i].afficher();
     cc.points.push_back(LstPoint[i]);
 
@@ -294,7 +297,6 @@ LstPoint.clear();
   switch(numCourbe){
       case 0:
           cout << "Courbe 0" << endl;
-         degre=2;
          LstPoint.push_back(PointMassique(
           Complexe(1.0, 1.0),
           Complexe(0.0, 0.0)
@@ -316,7 +318,6 @@ LstPoint.clear();
       case 1:
           cout << "Courbe 1" << endl;
 
-          degre=2;
           LstPoint.push_back(PointMassique(
             Complexe(2.0, 0.0),
             Complexe(1.0, 0.0)
@@ -335,7 +336,6 @@ LstPoint.clear();
 
       case 2:
           cout << "Courbe 2" << endl;
-          degre=2;
           LstPoint.push_back(PointMassique(
             Complexe(std::sqrt(2), 1.0),
             Complexe(1.0, 0.0)
@@ -356,7 +356,6 @@ LstPoint.clear();
 
       case 3: //demi cercle 
           cout << "Courbe 3" << endl;
-          degre=2;
           double p0X,p0Y,p2X,p2Y,midX,midY,dx,dy,nx,ny,rayoncercleP2P0,p1X,p1Y,norme;
           
           LstPoint.push_back(PointMassique(
@@ -405,11 +404,11 @@ LstPoint.clear();
       
           LstPoint.clear();
       
-          for(int i = 0; i <= degre; i++) {
+          for(int i = 0; i <= 2; i++) {
               LstPoint.push_back(
                   PointMassique(
-                      Complexe(pX[i], pY[i]),
-                      Complexe(pWX[i], pWY[i])
+                      Complexe(0, 0),
+                      Complexe(0,0)
                   )
               );
           }
@@ -420,7 +419,6 @@ LstPoint.clear();
 
           case 5: 
           cout << "Courbe 5" << endl;
-          degre=3;
 
           
           LstPoint.push_back(PointMassique(
@@ -448,8 +446,6 @@ LstPoint.clear();
 
           case 6: //fig12
           cout << "Courbe 6" << endl;
-          degre=3;
-
           
           LstPoint.push_back(PointMassique(
             Complexe(0.0, 0.0),
@@ -475,7 +471,6 @@ LstPoint.clear();
           break; 
           case 7: //fig13
           cout << "Courbe 7" << endl;
-          degre=4;
 
           LstPoint.push_back(PointMassique( //P0=P4
             Complexe(0.0 , 0.0),
@@ -505,7 +500,6 @@ LstPoint.clear();
           break; 
 
           case 8:
-          degre=1;
           PComplexe=true;
           LstPoint.push_back(PointMassique(
             Complexe(2.0 , 0.0),
@@ -518,7 +512,6 @@ LstPoint.clear();
           break;
           
           case 9:
-          degre=2;
           PComplexe=true;
           LstPoint.push_back(
             PointMassique(
@@ -544,7 +537,6 @@ LstPoint.clear();
           break;
 
           case 10:
-          degre=2;
           PComplexe=true;
           LstPoint.push_back(
             PointMassique(
@@ -573,8 +565,9 @@ LstPoint.clear();
           cout << "Courbe inconnu" << endl;
           break;
   }
-
-  pX.resize(degre + 1);
+  //cout<<"deg "<< degre <<endl;
+degre=LstPoint.size()-1;
+pX.resize(degre + 1);
 pY.resize(degre + 1);
 pWX.resize(degre + 1);
 pWY.resize(degre + 1);
@@ -612,18 +605,16 @@ void compileCourbe()
       traceAvecPoidComplexe(courbesComplexe);
     }
     else{
-      if(degre==2){
+      
         if(casteljauLineaire){
           traceBezierHomogaphiqueNnLineaire(courbesComplexe,parametresHC);
         }
         else{
           traceBezierHomogaphiqueLineaire(courbesComplexe,nbIter);
         }
-      }
-      else {
-        traceBezierHomogaphiqueLineaire(courbesComplexe,nbIter);
-      }
     }
+
+    
 
     glEndList();
 }
@@ -706,7 +697,7 @@ void drawGUI()
 
     ImGui::SameLine();
     if(ImGui::Button("^")){
-      trY+=0.25;  glutPostRedisplay(); 
+      trY-=0.25;  glutPostRedisplay(); 
       glutPostRedisplay();
     }
     ImGui::SameLine();
@@ -717,19 +708,19 @@ void drawGUI()
     }
 
     if(ImGui::Button("<")){
-      trX+=0.25;  glutPostRedisplay();  
+      trX-=0.25;  glutPostRedisplay();  
 
       glutPostRedisplay();
     }
 
     ImGui::SameLine();
     if(ImGui::Button("V")){
-      trY-=0.25;  glutPostRedisplay(); 
+      trY+=0.25;  glutPostRedisplay(); 
       glutPostRedisplay();
     }
     ImGui::SameLine();
     if(ImGui::Button(">")){
-      trX-=0.25;  glutPostRedisplay(); 
+      trX+=0.25;  glutPostRedisplay(); 
 
 
       glutPostRedisplay();
@@ -747,6 +738,26 @@ void drawGUI()
 
 }
 if (ImGui::CollapsingHeader("Point")) {
+
+  if (ImGui::SliderInt("courbeSelec", &courbeSelec, 0, courbesComplexe.size()-1))
+  {
+    degre=courbesComplexe[courbeSelec].points.size()-1;
+    LstPoint.clear();
+    LstPoint=courbesComplexe[courbeSelec].points;
+
+    pX.resize(degre + 1);
+    pY.resize(degre + 1);
+    pWX.resize(degre + 1);
+    pWY.resize(degre + 1);
+
+    for (int i = 0; i <= degre; i++) {
+        pX[i]  = LstPoint[i].getCP().getX();
+        pY[i]  = LstPoint[i].getCP().getIY();
+        pWX[i] = LstPoint[i].getCW().getX();
+        pWY[i] = LstPoint[i].getCW().getIY();
+    }
+
+  }
 
   if(ImGui::Button("Reset LStCourbe")){
     uneCourbe=!uneCourbe;
@@ -810,6 +821,15 @@ if(ImGui::Button("actualiser")){
   initParamH(mode);
 
   actualiseCourbe();
+  compileCourbe();  
+  glutPostRedisplay();
+
+
+}
+if(ImGui::Button("ajout")){
+  initParamH(mode);
+
+  //actualiseCourbe();
   compileCourbe();  
   glutPostRedisplay();
 
