@@ -262,7 +262,7 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 	glEnd();	// fin de glBegin
 }
 
-void actualiseCourbe(){
+void ajoutCourbe(){
   courbeC cc;
   cc.couleur.r = 1.0;
   cc.couleur.g = 0.0;
@@ -279,6 +279,18 @@ void actualiseCourbe(){
   }
 
   courbesComplexe.push_back(cc);
+
+}
+
+void actualiseCourbe(){
+  courbesComplexe[courbeSelec].points.clear();
+  for(int i=0;i<LstPoint.size();i++){
+    LstPoint[i].afficher();
+    courbesComplexe[courbeSelec].points.push_back(LstPoint[i]);
+
+  }
+
+
 
 }
 
@@ -579,7 +591,7 @@ for (int i = 0; i <= degre; i++) {
     pWY[i] = LstPoint[i].getCW().getIY();
 }
 
-  actualiseCourbe();
+  ajoutCourbe();
 
 }
 void init()
@@ -829,7 +841,7 @@ if(ImGui::Button("actualiser")){
 if(ImGui::Button("ajout")){
   initParamH(mode);
 
-  //actualiseCourbe();
+  ajoutCourbe();
   compileCourbe();  
   glutPostRedisplay();
 
