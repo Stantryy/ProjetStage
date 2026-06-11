@@ -16,7 +16,12 @@ void traceAvecPoidComplexe(vector<courbeC> courbesComplexe){
             glLineWidth(2.0);
             glBegin(GL_LINE_STRIP);
         }
-        glColor3f(1.0,0.0,0.0);
+        if(courbeSelec==j){
+            glColor3f(0.0,1.0,1.0);
+        }
+        else{
+            glColor3f(1.0,0.0,0.0);
+        }
 
         for (int k = 0; k <= 200; k++) {
             double u = k / 200.0;
@@ -185,9 +190,14 @@ void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametre
         glLineWidth(2.0);
         glBegin(GL_LINE_STRIP);
     }
+    if(courbeSelec==indiceCourbe){
+        glColor3f(0.0,1.0,1.0);
+    }
+    else{
+        glColor3f(1.0,0.0,1.0); //couleur courbe avec les points P initiaux ROUGE
+    }
 
 
-    glColor3f(1.0,0.0,1.0); //couleur courbe avec les points P initiaux ROUGE
     for(int i = 0; i <= 100; i++){
 
         double u = i / 100.0;
@@ -237,11 +247,20 @@ void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe,int 
             glLineWidth(2.0);
             glBegin(GL_LINE_STRIP);
         }
+        cout<<"courbeselec : "<<courbeSelec<<"/ indice courbe : "<<indiceCourbe<<endl;
+
+        
         glColor3f(col[0], col[1], col[2]);
 
         for (int k = 0; k <= 200; k++) {
             double u = k / 200.0;
             PointMassique p = bezierComplexe(u, sousCorbes[j]);
+            if(courbeSelec==indiceCourbe){
+                glColor3f(0.0,1.0,1.0);
+            }
+            else{
+                glColor3f(col[0], col[1], col[2]);
+            }
             if (!p.getCW().isNull()) {
                 glVertex2f(
                     p.getCP().getX(),

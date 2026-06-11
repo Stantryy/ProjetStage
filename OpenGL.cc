@@ -768,6 +768,7 @@ if (ImGui::CollapsingHeader("Point")) {
         pWX[i] = LstPoint[i].getCW().getX();
         pWY[i] = LstPoint[i].getCW().getIY();
     }
+    compileCourbe();
 
   }
 
