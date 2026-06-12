@@ -24,6 +24,8 @@ using namespace std;
 #include "printInfo.h"
 #include "traceBiblio.h"
 #include "calculeCourbe.h"
+#include "inversion.h"
+
 /////////////////////:
 #include "imgui/imgui.h"
 #include "imgui/backends/imgui_impl_glut.h"
@@ -43,6 +45,7 @@ bool PComplexe=false;
 bool tracePCQ=false;
 bool tracePCI=true;
 bool uneCourbe=false;
+bool inversionOK=false;
 int nbIter=0;
 int pointSelec=0;
 int courbeSelec=0;
@@ -551,7 +554,7 @@ void initCourbe(int numCourbe) {
           PComplexe=true;
           LstPoint.push_back(
             PointMassique(
-                Complexe(1,1),
+                Complexe(0,2),
                 Complexe(0,0)
             )
           );
@@ -565,7 +568,7 @@ void initCourbe(int numCourbe) {
           
           LstPoint.push_back(
               PointMassique(
-                  Complexe(1,-1),
+                  Complexe(2,0),
                   Complexe(0,0) 
               )
           );
@@ -612,6 +615,12 @@ void compileCourbe()
   glEndList();
 
     glNewList(courbeList, GL_COMPILE);
+    if(inversionOK){
+      Inversion inv;
+      inv.zOmega = Complexe(0,0);
+      inv.k = 2.0;
+      courbesComplexe[courbeSelec] = inverserCourbe(courbesComplexe[courbeSelec], inv);
+    }
     if(PComplexe){
       traceAvecPoidComplexe(courbesComplexe);
     }
@@ -851,6 +860,17 @@ if (ImGui::CollapsingHeader("Point")) {
 }
 
 if(ImGui::Button("actualiser")){
+  initParamH(mode);
+
+  actualiseCourbe();
+  compileCourbe();  
+  glutPostRedisplay();
+
+
+}
+
+if(ImGui::Button("inversion")){
+  inversionOK=!inversionOK;
   initParamH(mode);
 
   actualiseCourbe();
