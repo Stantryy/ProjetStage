@@ -42,12 +42,12 @@ vector<double>  pWY ;
 bool PComplexe=false;
 bool tracePCQ=false;
 bool tracePCI=true;
-bool uneCourbe=true;
+bool uneCourbe=false;
 int nbIter=0;
 int pointSelec=0;
 int courbeSelec=0;
 
-
+int nbCourbe=0;
 PH parametreHC;
 vector<PointMassique> LstPoint;
 bool okTxt = false;
@@ -295,16 +295,15 @@ void actualiseCourbe(){
 }
 
 void initCourbe(int numCourbe) {
-  if(uneCourbe){
-    courbesComplexe.clear();
-    glutPostRedisplay();
+  if(courbesComplexe.size()>0){
+    courbesComplexe.pop_back();
   }
-LstPoint.clear();
+
+  LstPoint.clear();
   double w1 = std::sqrt(
     2*std::sqrt(3) + 4*std::sqrt(2) + 2
   ) / 2.0;
   PComplexe=false;
-
 
   switch(numCourbe){
       case 0:
@@ -772,10 +771,31 @@ if (ImGui::CollapsingHeader("Point")) {
 
   }
 
+  if(ImGui::Button("garde que les ajouts")){
+    if (courbesComplexe.size() > nbCourbe) {
+        courbesComplexe.resize(nbCourbe);
+    }
+    compileCourbe();
+  }
   if(ImGui::Button("Reset LStCourbe")){
-    uneCourbe=!uneCourbe;
+    nbCourbe=0;
+  courbesComplexe.clear();
+  initCourbe(numCourbe);
+  compileCourbe();
+  glutPostRedisplay();
+  }
 
-    glutPostRedisplay();
+  if(ImGui::Button("supp")){
+
+    if (!courbesComplexe.empty() && courbeSelec >= 0 && courbeSelec < courbesComplexe.size()){
+        courbesComplexe.erase(courbesComplexe.begin() + courbeSelec);
+        if(courbeSelec<nbCourbe){
+          nbCourbe-=1;
+        }
+        compileCourbe();
+        glutPostRedisplay();
+    }
+
   }
 
   for (int i = 0; i <= degre; i++) {
@@ -841,7 +861,7 @@ if(ImGui::Button("actualiser")){
 }
 if(ImGui::Button("ajout")){
   initParamH(mode);
-
+  nbCourbe+=1;
   ajoutCourbe();
   compileCourbe();  
   glutPostRedisplay();
