@@ -41,6 +41,8 @@ struct courbe {
 struct courbeC {
     std::vector<PointMassique> points;
     Couleur couleur;
+    bool inverser;
+    
 };
 
 #endif

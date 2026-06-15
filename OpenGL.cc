@@ -270,12 +270,12 @@ void ajoutCourbe(){
   cc.couleur.r = 1.0;
   cc.couleur.g = 0.0;
   cc.couleur.b = 0.0;
-  cout<<"Point :"<<endl;
+  cc.inverser=false;
+  //cout<<"Point :"<<endl;
 
   for(int i=0;i<LstPoint.size();i++){
     LstPoint[i].afficher();
     cc.points.push_back(LstPoint[i]);
-
   }
   if(uneCourbe){
     courbesComplexe.clear();
@@ -607,34 +607,46 @@ GLuint courbeList = 2;
 
 void compileCourbe()
 {
-  double xO=0.,yO=0.,xI=1.,yI=0.,xJ=0.,yJ=1.;
+    double xO=0.,yO=0.,xI=1.,yI=0.,xJ=0.,yJ=1.;
 
-  glNewList(1,GL_COMPILE_AND_EXECUTE);  //liste numero 2
-    trace_segment(xO,yO,xI,yI,1.0,0.0,1.0,2.0); // on trace [OI]
-    trace_segment(xO,yO,xJ,yJ,0.2,0.2,0.0,2.0);// on trace [OJ]
-  glEndList();
+    glNewList(1, GL_COMPILE_AND_EXECUTE);
+        trace_segment(xO,yO,xI,yI, 1.0,0.0,1.0, 2.0);
+        trace_segment(xO,yO,xJ,yJ, 0.2,0.2,0.0, 2.0);
+    glEndList();
 
     glNewList(courbeList, GL_COMPILE);
-    if(inversionOK){
-      Inversion inv;
-      inv.zOmega = Complexe(0,0);
-      inv.k = 2.0;
-      courbesComplexe[courbeSelec] = inverserCourbe(courbesComplexe[courbeSelec], inv);
-    }
-    if(PComplexe){
-      traceAvecPoidComplexe(courbesComplexe);
-    }
-    else{
-      
-        if(casteljauLineaire){
-          traceBezierHomogaphiqueNnLineaire(courbesComplexe,parametresHC);
-        }
-        else{
-          traceBezierHomogaphiqueLineaire(courbesComplexe,nbIter);
+
+    // ── Copie de travail, l'original n'est jamais modifié ─────
+    vector<courbeC> courbesAffichees = courbesComplexe;
+
+    for (int i = 0; i < courbesAffichees.size(); i++) {
+        if (courbesAffichees[i].inverser) {
+            Inversion inv;
+            inv.zOmega = Complexe(0,0);
+            inv.k = 2.0;
+            courbesAffichees[i] = inverserCourbe(courbesAffichees[i], inv);
         }
     }
 
-    
+    cout << "////////////////////////::" << endl;
+    for(int i=0;i<courbesAffichees.size();i++){
+        cout<<"Courbe "<<i<<" : "<<endl;
+        for(int j=0;j<courbesAffichees[i].points.size();j++){
+            cout<<"Point "<<j<<" "<<endl;
+            courbesAffichees[i].points[j].afficher();
+        }
+    }
+
+    if (PComplexe) {
+        traceAvecPoidComplexe(courbesAffichees);
+    }
+    else {
+        if (casteljauLineaire) {
+            traceBezierHomogaphiqueNnLineaire(courbesAffichees, parametresHC);
+        } else {
+            traceBezierHomogaphiqueLineaire(courbesAffichees, nbIter);
+        }
+    }
 
     glEndList();
 }
@@ -870,14 +882,12 @@ if(ImGui::Button("actualiser")){
 }
 
 if(ImGui::Button("inversion")){
-  inversionOK=!inversionOK;
   initParamH(mode);
-
+  courbesComplexe[courbeSelec].inverser = !courbesComplexe[courbeSelec].inverser;
   actualiseCourbe();
-  compileCourbe();  
+
+  compileCourbe();
   glutPostRedisplay();
-
-
 }
 if(ImGui::Button("ajout")){
   initParamH(mode);
