@@ -1,7 +1,7 @@
 #ifndef INVERSION_H
 #define INVERSION_H
 #include "PointMassique.h"
-#include "structures.h"
+struct courbeC;   // déclaration anticipée
 #include "Complexe.h"
 struct Inversion {
     Complexe zOmega;  // pôle Ω

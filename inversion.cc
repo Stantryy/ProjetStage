@@ -1,5 +1,5 @@
 #include "inversion.h"
-
+#include "structures.h"
 
 
 Complexe xFonction(Complexe z) {

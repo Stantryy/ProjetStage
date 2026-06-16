@@ -1,7 +1,7 @@
 #ifndef STRUCTURES_H
 #define STRUCTURES_H
 
-
+#include "inversion.h"
 #include "Complexe.h"
 #include "PointMassique.h"
 
@@ -42,7 +42,8 @@ struct courbeC {
     std::vector<PointMassique> points;
     Couleur couleur;
     bool inverser;
-    
+    Inversion inv;
+
 };
 
 #endif

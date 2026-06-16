@@ -21,6 +21,8 @@ using namespace std;
 using namespace std;
 
 ////////////////////////////
+#include "structures.h"
+
 #include "printInfo.h"
 #include "traceBiblio.h"
 #include "calculeCourbe.h"
@@ -49,6 +51,7 @@ bool inversionOK=false;
 int nbIter=0;
 int pointSelec=0;
 int courbeSelec=0;
+Inversion inv;
 
 int nbCourbe=0;
 PH parametreHC;
@@ -271,6 +274,8 @@ void ajoutCourbe(){
   cc.couleur.g = 0.0;
   cc.couleur.b = 0.0;
   cc.inverser=false;
+
+  cc.inv=inv;
   //cout<<"Point :"<<endl;
 
   for(int i=0;i<LstPoint.size();i++){
@@ -598,6 +603,8 @@ for (int i = 0; i <= degre; i++) {
 }
 void init()
 { 
+  inv.zOmega = Complexe(0,0);
+  inv.k = 2.0;
   initCourbe(0); //initialise les valeurs des points de contrôle des courbes
   initParamH(0);       
 
@@ -621,10 +628,8 @@ void compileCourbe()
 
     for (int i = 0; i < courbesAffichees.size(); i++) {
         if (courbesAffichees[i].inverser) {
-            Inversion inv;
-            inv.zOmega = Complexe(0,0);
-            inv.k = 2.0;
-            courbesAffichees[i] = inverserCourbe(courbesAffichees[i], inv);
+
+            courbesAffichees[i] = inverserCourbe(courbesAffichees[i],courbesAffichees[i].inv);
         }
     }
 
@@ -869,6 +874,65 @@ if (ImGui::CollapsingHeader("Point")) {
         glutPostRedisplay();
     }
   }
+
+}
+
+if (ImGui::CollapsingHeader("Inversion"))
+{
+    if (!courbesComplexe.empty() &&
+        courbeSelec >= 0 &&
+        courbeSelec < courbesComplexe.size())
+    {
+        courbeC& courbe = courbesComplexe[courbeSelec];
+
+        bool changed = false;
+
+        changed |= ImGui::Checkbox(
+            "Activer inversion",
+            &courbe.inverser
+        );
+
+        if (courbe.inverser)
+        {
+            ImGui::Separator();
+            ImGui::Text("Parametres inversion");
+
+            // récupérer les valeurs actuelles
+            double omegaX = courbe.inv.zOmega.getX();
+            double omegaY = courbe.inv.zOmega.getIY();
+
+            changed |= ImGui::InputDouble(
+                "Omega X",
+                &omegaX,
+                0.01, 1.0, "%.4f"
+            );
+
+            changed |= ImGui::InputDouble(
+                "Omega Y",
+                &omegaY,
+                0.01, 1.0, "%.4f"
+            );
+
+            changed |= ImGui::InputDouble(
+                "k",
+                &courbe.inv.k,
+                0.01, 1.0, "%.4f"
+            );
+
+            // réécriture du complexe si modifié
+            if (changed)
+            {
+                courbe.inv.zOmega =
+                    Complexe(omegaX, omegaY);
+            }
+        }
+/*
+        if (changed)
+        {
+            compileCourbe();
+            glutPostRedisplay();
+        }*/
+    }
 }
 
 if(ImGui::Button("actualiser")){
@@ -881,14 +945,7 @@ if(ImGui::Button("actualiser")){
 
 }
 
-if(ImGui::Button("inversion")){
-  initParamH(mode);
-  courbesComplexe[courbeSelec].inverser = !courbesComplexe[courbeSelec].inverser;
-  actualiseCourbe();
 
-  compileCourbe();
-  glutPostRedisplay();
-}
 if(ImGui::Button("ajout")){
   initParamH(mode);
   nbCourbe+=1;
