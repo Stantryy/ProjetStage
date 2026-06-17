@@ -25,10 +25,9 @@ Complexe calculerNouveauPoids(PointMassique P, Inversion inv)
     // conjugué
     return diff.Conjugee();
 }
-Complexe calculerNouvellePosition(PointMassique P, Complexe varpi_j, Inversion inv)
-{
+Complexe calculerNouvellePosition(PointMassique P, Complexe varpi_j, Inversion inv){
     Complexe wj = P.getCW();
-    Complexe kC(inv.k, 0.0);
+    Complexe kC(sqrt(inv.k), 0.0);
 
     // zΩ × ϖj
     Complexe terme1 = inv.zOmega.Multiplication(varpi_j);
@@ -45,22 +44,32 @@ Complexe calculerNouvellePosition(PointMassique P, Complexe varpi_j, Inversion i
     return numerateur.Division(denominateur);
 }
 
-PointMassique inverserPoint(PointMassique P, Inversion inv)
-{
-    Complexe varpi_j = calculerNouveauPoids(P, inv);
-    Complexe Zj = calculerNouvellePosition(P, varpi_j, inv);
+PointMassique inverserPoint(PointMassique P,Inversion inv){
+    Complexe varpi_j =calculerNouveauPoids(P, inv);
 
-    return PointMassique(Zj, varpi_j);
+    cout << endl;
+    cout << "===== INV ====="
+         << endl;
+
+    cout << "P : ";
+    P.afficher();
+
+    Complexe Zj =calculerNouvellePosition(P,varpi_j,inv);
+
+
+    return PointMassique(Zj,varpi_j);
 }
 
 courbeC inverserCourbe(courbeC courbe, Inversion inv)
 {
     courbeC result;
     result.couleur = courbe.couleur;
+    result.inv=courbe.inv;
 
     for (auto& P : courbe.points) {
         result.points.push_back(inverserPoint(P, inv));
     }
+    
 
     return result;
 }

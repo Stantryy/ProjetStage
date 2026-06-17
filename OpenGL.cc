@@ -623,33 +623,24 @@ void compileCourbe()
 
     glNewList(courbeList, GL_COMPILE);
 
-    // ── Copie de travail, l'original n'est jamais modifié ─────
-    vector<courbeC> courbesAffichees = courbesComplexe;
-
-    for (int i = 0; i < courbesAffichees.size(); i++) {
-        if (courbesAffichees[i].inverser) {
-
-            courbesAffichees[i] = inverserCourbe(courbesAffichees[i],courbesAffichees[i].inv);
-        }
-    }
 
     cout << "////////////////////////::" << endl;
-    for(int i=0;i<courbesAffichees.size();i++){
+    for(int i=0;i<courbesComplexe.size();i++){
         cout<<"Courbe "<<i<<" : "<<endl;
-        for(int j=0;j<courbesAffichees[i].points.size();j++){
+        for(int j=0;j<courbesComplexe[i].points.size();j++){
             cout<<"Point "<<j<<" "<<endl;
-            courbesAffichees[i].points[j].afficher();
+            courbesComplexe[i].points[j].afficher();
         }
     }
 
     if (PComplexe) {
-        traceAvecPoidComplexe(courbesAffichees);
+        traceAvecPoidComplexe(courbesComplexe);
     }
     else {
         if (casteljauLineaire) {
-            traceBezierHomogaphiqueNnLineaire(courbesAffichees, parametresHC);
+            traceBezierHomogaphiqueNnLineaire(courbesComplexe, parametresHC);
         } else {
-            traceBezierHomogaphiqueLineaire(courbesAffichees, nbIter);
+            traceBezierHomogaphiqueLineaire(courbesComplexe, nbIter);
         }
     }
 
@@ -879,60 +870,39 @@ if (ImGui::CollapsingHeader("Point")) {
 
 if (ImGui::CollapsingHeader("Inversion"))
 {
-    if (!courbesComplexe.empty() &&
-        courbeSelec >= 0 &&
-        courbeSelec < courbesComplexe.size())
-    {
-        courbeC& courbe = courbesComplexe[courbeSelec];
+  if(ImGui::Button("inverser")){
+    courbesComplexe[courbeSelec] = inverserCourbe(courbesComplexe[courbeSelec],courbesComplexe[courbeSelec].inv);
 
-        bool changed = false;
+        compileCourbe();
+        glutPostRedisplay();
+  }
 
-        changed |= ImGui::Checkbox(
-            "Activer inversion",
-            &courbe.inverser
+  courbeC& courbe = courbesComplexe[courbeSelec];
+        ImGui::Separator();
+        ImGui::Text("Parametres inversion");
+
+        // récupérer les valeurs actuelles
+        double omegaX = courbe.inv.zOmega.getX();
+        double omegaY = courbe.inv.zOmega.getIY();
+
+        ImGui::InputDouble(
+            "Omega X",
+            &omegaX,
+            0.01, 1.0, "%.4f"
         );
 
-        if (courbe.inverser)
-        {
-            ImGui::Separator();
-            ImGui::Text("Parametres inversion");
+        ImGui::InputDouble(
+            "Omega Y",
+            &omegaY,
+            0.01, 1.0, "%.4f"
+        );
 
-            // récupérer les valeurs actuelles
-            double omegaX = courbe.inv.zOmega.getX();
-            double omegaY = courbe.inv.zOmega.getIY();
+        ImGui::InputDouble(
+            "k",
+            &courbe.inv.k,
+            0.01, 1.0, "%.4f"
+        );
 
-            changed |= ImGui::InputDouble(
-                "Omega X",
-                &omegaX,
-                0.01, 1.0, "%.4f"
-            );
-
-            changed |= ImGui::InputDouble(
-                "Omega Y",
-                &omegaY,
-                0.01, 1.0, "%.4f"
-            );
-
-            changed |= ImGui::InputDouble(
-                "k",
-                &courbe.inv.k,
-                0.01, 1.0, "%.4f"
-            );
-
-            // réécriture du complexe si modifié
-            if (changed)
-            {
-                courbe.inv.zOmega =
-                    Complexe(omegaX, omegaY);
-            }
-        }
-/*
-        if (changed)
-        {
-            compileCourbe();
-            glutPostRedisplay();
-        }*/
-    }
 }
 
 if(ImGui::Button("actualiser")){
