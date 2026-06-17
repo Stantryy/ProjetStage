@@ -7,8 +7,7 @@ using namespace std;
 
 #include <fstream>
 
-void exportLatexCourbe(vector<courbeC> courbes)
-{
+void exportLatexCourbe(vector<courbeC> courbes){ //tableu latex des courbes
     for(int j = 0; j < courbes.size(); j++)
     {
         string nomF =
