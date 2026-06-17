@@ -1,0 +1,303 @@
+#include "GUI.h"
+#include "structures.h"
+#include "initialisationSample.h"
+
+#include "imgui/imgui.h"
+
+void drawGUI(
+    int *mode,
+    int *numCourbe,
+    vector<PointMassique> *LstPoint,
+    bool *PComplexe,
+    int *degre,
+    vector<double> *pX,
+    vector<double> *pY,
+    vector<double> *pWX,
+    vector<double> *pWY,
+    int *nbIter,
+    bool *okTxt,
+    bool *tracePCI,
+    bool *tracePCQ,
+    bool *tracerAvecPoint,
+    bool *casteljauLineaire,
+    double *dist,
+    double *Scal,
+    double *trX,
+    double *trY,
+    int *anglex,
+    int *angley,
+    int *courbeSelec,
+    vector<courbeC> *courbesComplexe,
+    int *nbCourbe,
+    int *pointSelec
+)
+{
+  ImGui::SetNextWindowSize(ImVec2(400, 800), ImGuiCond_Once);
+
+  ImGui::Begin("Controle Courbe");
+  ImGui::SetWindowFontScale(1.3f); // 1.0 = normal
+
+  ImGui::Text("Parametre HC");
+
+  if (ImGui::SliderInt("mode", mode, 0, 4))
+  {
+      initParamH(*mode);
+
+      compileCourbe();
+
+      std::cout << "Mode changé : "
+                << *mode
+                << std::endl;
+  }
+
+  if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 10))
+  {
+    initCourbe(*numCourbe, LstPoint, PComplexe, degre, pX, pY, pWX, pWY);
+
+    actualiseCourbe();
+    compileCourbe();
+    glutPostRedisplay();
+  }
+  if (ImGui::SliderInt("Nombre D'iteration", nbIter, 0, 4))
+  {
+      compileCourbe();
+  }
+  if (ImGui::SliderInt("Degrée", degre, 1, 4))
+  {
+      compileCourbe();
+  }
+
+  if(ImGui::Button("Affiche debug")){
+    *okTxt = !(*okTxt);
+  }
+  ImGui::SameLine();
+
+  if(ImGui::Button("PCI")){
+    *tracePCI = !(*tracePCI);
+    compileCourbe();
+  }
+  ImGui::SameLine();
+
+  if(ImGui::Button("PCQ")){
+    *tracePCQ = !(*tracePCQ);
+    compileCourbe();
+  }
+  ImGui::SameLine();
+
+  if(ImGui::Button("tracerAvecPoint")){
+    *tracerAvecPoint = !(*tracerAvecPoint);
+    compileCourbe();
+  }
+
+  if(ImGui::Button("Linéaire")){
+    *casteljauLineaire = !(*casteljauLineaire);
+    compileCourbe();
+  }
+
+  if(ImGui::CollapsingHeader("Vue")){
+
+    if(ImGui::Button("+")){
+      *dist = *dist + 2.5;
+      *Scal = *Scal + 2.5;
+      glutPostRedisplay();
+    }
+
+    ImGui::SameLine();
+    if(ImGui::Button("^")){
+      *trY -= 0.25;  glutPostRedisplay();
+      glutPostRedisplay();
+    }
+    ImGui::SameLine();
+    if(ImGui::Button("-")){
+      *dist = *dist - 2.5;
+      *Scal = *Scal - 2.5;
+      glutPostRedisplay();
+    }
+
+    if(ImGui::Button("<")){
+      *trX -= 0.25;  glutPostRedisplay();
+
+      glutPostRedisplay();
+    }
+
+    ImGui::SameLine();
+    if(ImGui::Button("V")){
+      *trY += 0.25;  glutPostRedisplay();
+      glutPostRedisplay();
+    }
+    ImGui::SameLine();
+    if(ImGui::Button(">")){
+      *trX += 0.25;  glutPostRedisplay();
+
+      glutPostRedisplay();
+    }
+
+    if(ImGui::Button("Reset Vue")){
+      *Scal = 12;
+      *trX = 0;
+      *trY = 0;
+      *anglex = 0;
+      *angley = 0;
+      glutPostRedisplay();
+    }
+
+  }
+
+  if (ImGui::CollapsingHeader("Point")) {
+
+    if (ImGui::SliderInt("courbeSelec", courbeSelec, 0, courbesComplexe->size()-1))
+    {
+      *degre = (*courbesComplexe)[*courbeSelec].points.size()-1;
+      LstPoint->clear();
+      *LstPoint = (*courbesComplexe)[*courbeSelec].points;
+
+      pX->resize(*degre + 1);
+      pY->resize(*degre + 1);
+      pWX->resize(*degre + 1);
+      pWY->resize(*degre + 1);
+
+      for (int i = 0; i <= *degre; i++) {
+          (*pX)[i]  = (*LstPoint)[i].getCP().getX();
+          (*pY)[i]  = (*LstPoint)[i].getCP().getIY();
+          (*pWX)[i] = (*LstPoint)[i].getCW().getX();
+          (*pWY)[i] = (*LstPoint)[i].getCW().getIY();
+      }
+      compileCourbe();
+    }
+
+    if(ImGui::Button("garde que les ajouts")){
+      if (courbesComplexe->size() > (size_t)*nbCourbe) {
+          courbesComplexe->resize(*nbCourbe);
+      }
+      compileCourbe();
+    }
+    if(ImGui::Button("Reset LStCourbe")){
+      *nbCourbe = 0;
+      courbesComplexe->clear();
+      initCourbe(*numCourbe, LstPoint, PComplexe, degre, pX, pY, pWX, pWY);
+      ajoutCourbe();
+      compileCourbe();
+      glutPostRedisplay();
+    }
+
+    if(ImGui::Button("supp")){
+
+      if (!courbesComplexe->empty() && *courbeSelec >= 0 && *courbeSelec < (int)courbesComplexe->size()){
+          courbesComplexe->erase(courbesComplexe->begin() + *courbeSelec);
+          if(*courbeSelec < *nbCourbe){
+            *nbCourbe -= 1;
+          }
+          compileCourbe();
+          glutPostRedisplay();
+      }
+    }
+
+    for (int i = 0; i <= *degre; i++) {
+
+        ImGui::Separator();
+        ImGui::Text("P%d", i);
+
+        ImGui::PushID(i);
+
+        bool changed = false;
+
+        changed |= ImGui::InputDouble("X", &(*pX)[i], 0.01, 1.0, "%.4f");
+        changed |= ImGui::InputDouble("Y", &(*pY)[i], 0.01, 1.0, "%.4f");
+
+        changed |= ImGui::InputDouble("WX", &(*pWX)[i], 0.01, 1.0, "%.4f");
+        changed |= ImGui::InputDouble("WY", &(*pWY)[i], 0.01, 1.0, "%.4f");
+
+        if(ImGui::Button("Selectionner")){
+          *pointSelec = i;
+          compileCourbe();
+          glutPostRedisplay();
+        }
+
+        ImGui::PopID();
+
+        if (changed) {
+
+          (*LstPoint)[i].setCP(
+              Complexe((*pX)[i], (*pY)[i])
+          );
+
+          (*LstPoint)[i].setCW(
+              Complexe((*pWX)[i], (*pWY)[i])
+          );
+
+          // recalcul uniquement du point automatique
+          if (*numCourbe == 4) {
+              *LstPoint = demiCercleDeg2(*LstPoint);
+
+              // sync GUI avec P1 recalculé
+              for(int j = 0; j <= *degre; j++) {
+                  (*pX)[j]  = (*LstPoint)[j].getCP().getX();
+                  (*pY)[j]  = (*LstPoint)[j].getCP().getIY();
+                  (*pWX)[j] = (*LstPoint)[j].getCW().getX();
+                  (*pWY)[j] = (*LstPoint)[j].getCW().getIY();
+              }
+          }
+
+          glutPostRedisplay();
+        }
+    }
+
+  }
+
+  if (ImGui::CollapsingHeader("Inversion"))
+  {
+    if(ImGui::Button("inverser")){
+      (*courbesComplexe)[*courbeSelec] = inverserCourbe((*courbesComplexe)[*courbeSelec], (*courbesComplexe)[*courbeSelec].inv);
+
+          compileCourbe();
+          glutPostRedisplay();
+    }
+
+    courbeC& courbe = (*courbesComplexe)[*courbeSelec];
+          ImGui::Separator();
+          ImGui::Text("Parametres inversion");
+
+          // récupérer les valeurs actuelles
+          double omegaX = courbe.inv.zOmega.getX();
+          double omegaY = courbe.inv.zOmega.getIY();
+
+          ImGui::InputDouble(
+              "Omega X",
+              &omegaX,
+              0.01, 1.0, "%.4f"
+          );
+
+          ImGui::InputDouble(
+              "Omega Y",
+              &omegaY,
+              0.01, 1.0, "%.4f"
+          );
+
+          ImGui::InputDouble(
+              "k",
+              &courbe.inv.k,
+              0.01, 1.0, "%.4f"
+          );
+
+  }
+
+  if(ImGui::Button("actualiser")){
+    initParamH(*mode);
+
+    actualiseCourbe();
+    compileCourbe();
+    glutPostRedisplay();
+  }
+
+  if(ImGui::Button("ajout")){
+    initParamH(*mode);
+    *nbCourbe += 1;
+    ajoutCourbe();
+    compileCourbe();
+    glutPostRedisplay();
+  }
+  if(ImGui::Button("Quit")){
+    exit(0);
+  }
+    ImGui::End();
+}

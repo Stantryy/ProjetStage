@@ -11,6 +11,12 @@ using namespace std;
 #include <iostream>
 #include <math.h>
 
+
+void ajoutCourbe();
+void actualiseCourbe();
+void compileCourbe();
+void initParamH(int mode);
+
 extern bool okTxt;
 extern bool tracePCQ;
 extern bool tracePCI;
