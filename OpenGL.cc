@@ -315,8 +315,7 @@ void init(){
 GLuint courbeList = 2;
 
 
-void compileCourbe() //pour fix un bug il faut que je modifie mes appel au tracer pour faire tracer courbe par courbe (ajouter un bool complexe ou non dans la courbe)
-{
+void compileCourbe() {
     double xO=0.,yO=0.,xI=1.,yI=0.,xJ=0.,yJ=1.;
 
     glNewList(1, GL_COMPILE_AND_EXECUTE);

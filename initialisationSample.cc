@@ -289,24 +289,84 @@ void initCourbe(int numCourbe,
             *PComplexe=true;
             LstPoint->push_back(
               PointMassique(
-                  Complexe(0,2),
-                  Complexe(0,0)
+                  Complexe(-0.2,0),
+                  Complexe(1,0)
               )
             );
           
             LstPoint->push_back(
                 PointMassique(
                     Complexe(0,0),
-                    Complexe(1,0)
+                    Complexe(0.1,0)
                 )
             );
             
             LstPoint->push_back(
                 PointMassique(
-                    Complexe(2,0),
-                    Complexe(0,0) 
+                    Complexe(0,0.2),
+                    Complexe(1,0) 
                 )
             );
+            ajoutCourbe();
+            LstPoint->clear();
+
+            LstPoint->push_back(
+              PointMassique(
+                  Complexe(0,0.2),
+                  Complexe(1,0) 
+              )
+          );
+            LstPoint->push_back(
+              PointMassique(
+                  Complexe(0.15,0.25),
+                  Complexe(0,0) 
+              )
+          );
+            
+            LstPoint->push_back(
+              PointMassique(
+                  Complexe(0,0),
+                  Complexe(0,0)
+              )
+            );
+          
+            LstPoint->push_back(
+                PointMassique(
+                    Complexe(-0.15,0.25),
+                    Complexe(0,0)
+                )
+            );
+            
+            LstPoint->push_back(
+                PointMassique(
+                    Complexe(0,0.2),
+                    Complexe(1,0) 
+                )
+            );
+            ajoutCourbe();
+            LstPoint->clear();
+            LstPoint->push_back(
+              PointMassique(
+                  Complexe(0,0.2),
+                  Complexe(1,0)
+              )
+            );
+          
+            LstPoint->push_back(
+                PointMassique(
+                    Complexe(0,0),
+                    Complexe(0.1,0)
+                )
+            );
+            
+            LstPoint->push_back(
+                PointMassique(
+                    Complexe(0.2,0),
+                    Complexe(1,0) 
+                )
+            );
+            ajoutCourbe();
+            
 
             break;
 
