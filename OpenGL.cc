@@ -274,7 +274,8 @@ void ajoutCourbe(){
   cc.couleur.r = 1.0;
   cc.couleur.g = 0.0;
   cc.couleur.b = 0.0;
-  cc.inverser=false;
+  cc.isComplexe=PComplexe;
+  PComplexe=false;
 
   cc.inv=inv;
   //cout<<"Point :"<<endl;
@@ -334,16 +335,19 @@ void compileCourbe() //pour fix un bug il faut que je modifie mes appel au trace
             courbesComplexe[i].points[j].afficher();
         }
     }
+    for (int j = 0; j < courbesComplexe.size(); j++){
 
-    if (PComplexe) {
-        traceAvecPoidComplexe(courbesComplexe);
-    }
-    else {
-        if (casteljauLineaire) {
-            traceBezierHomogaphiqueNnLineaire(courbesComplexe, parametresHC);
-        } else {
-            traceBezierHomogaphiqueLineaire(courbesComplexe, nbIter);
-        }
+      if (courbesComplexe[j].isComplexe) {
+          traceAvecPoidComplexe(courbesComplexe[j],j);
+      }
+      else {
+          if (casteljauLineaire) {
+              traceBezierHomogaphiqueNnLineaire(j,courbesComplexe[j], parametresHC[j]);
+          } else {
+            cout<<"test"<<endl;
+              traceBezierHomogaphiqueLineaire(j,courbesComplexe[j], nbIter);
+          }
+      }
     }
 
     glEndList();

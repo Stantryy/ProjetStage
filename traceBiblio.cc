@@ -3,10 +3,9 @@
 #include "calculeCourbe.h"
 #include "PointMassique.h"
 #include "calculeAvecPoidC.h"
-void traceAvecPoidComplexe(vector<courbeC> courbesComplexe){
-    for (int j = 0; j < courbesComplexe.size(); j++)
-    {
-        tracePoint(courbesComplexe[j],j);
+void traceAvecPoidComplexe(courbeC courbes,int indice){
+
+        tracePoint(courbes,indice);
 
         if(tracerAvecPoint){
             glPointSize(4);
@@ -16,7 +15,7 @@ void traceAvecPoidComplexe(vector<courbeC> courbesComplexe){
             glLineWidth(2.0);
             glBegin(GL_LINE_STRIP);
         }
-        if(courbeSelec==j){
+        if(courbeSelec==indice){
             glColor3f(0.0,1.0,1.0);
         }
         else{
@@ -25,9 +24,9 @@ void traceAvecPoidComplexe(vector<courbeC> courbesComplexe){
 
         for (int k = 0; k <= 200; k++) {
             double u = k / 200.0;
-            PointMassique p = bezierComplexeDeg(u, courbesComplexe[j]);
+            PointMassique p = bezierComplexeDeg(u, courbes);
             if(k==100 && okTxt){
-                debugCourbeComplexe(courbesComplexe[j],u,p);
+                debugCourbeComplexe(courbes,u,p);
             }
             if (!p.getCW().isNull()) {
                 glVertex2f(
@@ -38,7 +37,7 @@ void traceAvecPoidComplexe(vector<courbeC> courbesComplexe){
         }
         glEnd();
 
-    }
+    
 
 }
 
@@ -56,8 +55,8 @@ void tracePointsC(courbeC courbe,Couleur cool){
     }
 
 }
-void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH parametreHC){
-    vector<PointMassique> PM = courbes[indiceCourbe].points;
+void tracePointsControleComplexe(int indiceCourbe,courbeC courbe, PH parametreHC){
+    vector<PointMassique> PM = courbe.points;
     if(tracePCI==true){
         glColor3f(1.0,0.0,0.0); //Rouge
         
@@ -71,7 +70,7 @@ void tracePointsControleComplexe(int indiceCourbe,vector<courbeC> courbes, PH pa
             glPopMatrix();
         }
     }
-    courbeC Q = calculerQ(courbes[indiceCourbe], parametreHC);
+    courbeC Q = calculerQ(courbe, parametreHC);
     cout<<"Point Q -:"<<endl;
     Q.points[0].afficher();
     Q.points[1].afficher();
@@ -164,24 +163,22 @@ void afficheT(double t, int indiceCourbe,vector<courbe> courbes)
 }
 */
 
-void traceBezierHomogaphiqueNnLineaire(vector<courbeC> courbesComplexe,vector<PH> parametresHC){
+void traceBezierHomogaphiqueNnLineaire(int indice,courbeC courbe,PH parametresHC){
     
-    for (int i = 0; i < courbesComplexe.size(); i++){
-        for (int j = 0; j < parametresHC.size(); j++){
-            traceBezierComplexe(i, courbesComplexe, parametresHC[j]);
 
-        }
-    }
+    traceBezierComplexe(indice, courbe, parametresHC);
+
+
 }
 
-void traceBezierHomogaphiqueLineaire(vector<courbeC> courbesComplexe,int nbIter){
+void traceBezierHomogaphiqueLineaire(int indice,courbeC courbe,int nbIter){
     
-    for (int i = 0; i < courbesComplexe.size(); i++){
-            traceBezierComplexe2(i, courbesComplexe, nbIter);
-    }
+
+            traceBezierComplexe2(indice, courbe, nbIter);
+    
 }
 
-void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametreHC){
+void traceBezierComplexe(int indiceCourbe, courbeC courbe, PH parametreHC){
     if(tracerAvecPoint){
         glPointSize(4);
         glBegin(GL_POINTS);
@@ -203,7 +200,7 @@ void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametre
         double u = i / 100.0;
         double t = changementPH(u, parametreHC);
     
-        PointMassique p =bezierComplexe(t, indiceCourbe, courbes); // calcule point de la courbe de bézier avec les points de controle initiaux
+        PointMassique p =bezierComplexe(t, indiceCourbe, courbe); // calcule point de la courbe de bézier avec les points de controle initiaux
         
         if(!p.getCW().isNull()){
             glVertex2f(
@@ -213,15 +210,15 @@ void traceBezierComplexe(int indiceCourbe, vector<courbeC> courbes, PH parametre
         }
     }
     glEnd();
-    tracePointsControleComplexe(indiceCourbe,courbes,parametreHC);
+    tracePointsControleComplexe(indiceCourbe,courbe,parametreHC);
 
 }
 
-void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe,int nbIter){
+void traceBezierComplexe2(int indiceCourbe,courbeC courbe,int nbIter){
     // Pour chaque courbe initiale, subdiviser et tracer
 
     vector<courbeC> sousCorbes = subdiviserCourbe(
-        courbesComplexe[indiceCourbe], 
+        courbe, 
         nbIter
     );
 
@@ -256,7 +253,7 @@ void traceBezierComplexe2(int indiceCourbe, vector<courbeC> courbesComplexe,int 
             double u = k / 200.0;
             PointMassique p = bezierComplexe(u, sousCorbes[j]);
             if(courbeSelec==indiceCourbe){
-                glColor3f(0.0,1.0,1.0);
+                glColor3f(col[0]*0.6, col[1]*0.6, col[2]*0.6);
             }
             else{
                 glColor3f(col[0], col[1], col[2]);

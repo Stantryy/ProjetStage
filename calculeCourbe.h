@@ -4,8 +4,8 @@
 
 double changementPH(double u, PH hc);
 
-PointMassique bezierComplexe(double t, int indiceCourbe, vector<courbeC> courbes);
-PointMassique bezierComplexe(double t,courbeC courbeQ);
+PointMassique bezierComplexe(double t, int indiceCourbe, courbeC courbes);
+PointMassique bezierComplexe(double t, courbeC courbeQ);
 courbeC calculerQ(courbeC P,PH hc);
 
 double calculerB_h1(courbeC P);

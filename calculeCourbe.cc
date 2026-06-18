@@ -4,9 +4,9 @@
 #include "exportData.h"
 
 
-PointMassique bezierComplexe(double t, int indiceCourbe, vector<courbeC> courbes)
+PointMassique bezierComplexe(double t, int indiceCourbe, courbeC courbe)
 {
-    vector<PointMassique> P = courbes[indiceCourbe].points;
+    vector<PointMassique> P = courbe.points;
 
     Complexe tC(t,0);
     Complexe mt(1-t,0);
