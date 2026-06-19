@@ -4,10 +4,9 @@
 #include "exportData.h"
 
 
-PointMassique bezierComplexe(double t, int indiceCourbe, courbeC courbe)
-{
+PointMassique bezierComplexe(double t, int indiceCourbe, courbeC courbe){
     vector<PointMassique> P = courbe.points;
-
+    //de casteljau
     Complexe tC(t,0);
     Complexe mt(1-t,0);
 
@@ -30,10 +29,9 @@ PointMassique bezierComplexe(double t, int indiceCourbe, courbeC courbe)
         );
 }
 
-PointMassique bezierComplexe(double t,courbeC courbeQ)
-{
+PointMassique bezierComplexe(double t,courbeC courbeQ){
     vector<PointMassique> P = courbeQ.points;
-
+    //de casteljau
     vector<PointMassique> PABC;
     Complexe tC(t,0);
     Complexe mt(1-t,0);
@@ -493,7 +491,7 @@ courbeC sousCourbeH2(courbeC P) {
 // Subdivision itérative 
 vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
     vector<courbeC> courbes = {courbeInit}; //charge la courbe mère
-
+int compt=0;
     for (int iter = 0; iter < nbIterations; iter++) {
         vector<courbeC> nouvelles; //clear buffer courbe
         cout << "── Itération " << iter+1
@@ -524,6 +522,13 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
                 for (int i = 0; i <R.points.size(); i++) {
                     R.points[i].afficher();
                 }
+                string nom="sousCourbeQ_"+to_string(compt)+"_courbe_Initial"+to_string(courbeSelec);
+                exportLatexCourbe(Q,nom);
+                nom="sousCourbeR_"+to_string(compt)+"_courbe_Initial"+to_string(courbeSelec);
+                exportLatexCourbe(R,nom);
+                compt+=1;
+
+
             }
     
             nouvelles.push_back(Q);
@@ -532,7 +537,6 @@ vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
 
         courbes = nouvelles; //charge les nouvelle courbe créer dans la  liste
         cout << courbes.size() << " courbes" << endl;
-        exportLatexCourbe(courbes);
     }
 
     return courbes;

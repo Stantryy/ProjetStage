@@ -3,6 +3,7 @@
 #include "calculeCourbe.h"
 #include "PointMassique.h"
 #include "calculeAvecPoidC.h"
+float nbPoints=50.0;
 void traceAvecPoidComplexe(courbeC courbes,int indice){
 
         tracePoint(courbes,indice);
@@ -22,8 +23,8 @@ void traceAvecPoidComplexe(courbeC courbes,int indice){
             glColor3f(1.0,0.0,0.0);
         }
 
-        for (int k = 0; k <= 200; k++) {
-            double u = k / 200.0;
+        for (int k = 0; k <= nbPoints; k++) {
+            double u = k / nbPoints;
             PointMassique p = bezierComplexeDeg(u, courbes);
             if(k==100 && okTxt){
                 debugCourbeComplexe(courbes,u,p);
@@ -41,20 +42,26 @@ void traceAvecPoidComplexe(courbeC courbes,int indice){
 
 }
 
-void tracePointsC(courbeC courbe,Couleur cool){
+void tracePointsC(courbeC courbe, Couleur cool)
+{
+    if(tracePCQ)
+    {
+        glColor3f(cool.r,cool.g,cool.b);
 
-    if(tracePCQ==true){
-    
-        for (int i = 0; i < courbe.points.size(); i++){ //trace les points Q de la couleur associé à la courbe
-            glColor3f(cool.r,cool.g,cool.b); 
+        for (int i = 0; i < courbe.points.size(); i++)
+        {
             glPushMatrix();
-            glTranslatef(courbe.points[i].getCP().getX(), courbe.points[i].getCP().getIY(), 0.0);
-            glutSolidSphere(0.02, 16, 16);
+            glTranslatef(
+                courbe.points[i].getCP().getX(),
+                courbe.points[i].getCP().getIY(),
+                0.0
+            );
+            glutSolidSphere(0.02,16,16);
             glPopMatrix();
         }
     }
-
 }
+
 void tracePointsControleComplexe(int indiceCourbe,courbeC courbe, PH parametreHC){
     vector<PointMassique> PM = courbe.points;
     if(tracePCI==true){
@@ -165,16 +172,13 @@ void afficheT(double t, int indiceCourbe,vector<courbe> courbes)
 
 void traceBezierHomogaphiqueNnLineaire(int indice,courbeC courbe,PH parametresHC){
     
-
     traceBezierComplexe(indice, courbe, parametresHC);
-
 
 }
 
 void traceBezierHomogaphiqueLineaire(int indice,courbeC courbe,int nbIter){
     
-
-            traceBezierComplexe2(indice, courbe, nbIter);
+    traceBezierComplexe2(indice, courbe, nbIter);
     
 }
 
@@ -249,8 +253,8 @@ void traceBezierComplexe2(int indiceCourbe,courbeC courbe,int nbIter){
         
         glColor3f(col[0], col[1], col[2]);
 
-        for (int k = 0; k <= 200; k++) {
-            double u = k / 200.0;
+        for (int k = 0; k <= nbPoints; k++) {
+            double u = k / nbPoints;
             PointMassique p = bezierComplexe(u, sousCorbes[j]);
             if(courbeSelec==indiceCourbe){
                 glColor3f(col[0]*0.6, col[1]*0.6, col[2]*0.6);

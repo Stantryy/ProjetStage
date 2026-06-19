@@ -4,6 +4,6 @@
 #include "structures.h"
 #include <string>
 
-void exportLatexCourbe(vector<courbeC> courbes);
+void exportLatexCourbe(courbeC courbes,string nom);
 
 #endif

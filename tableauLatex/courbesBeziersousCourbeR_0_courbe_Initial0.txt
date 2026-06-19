@@ -1,0 +1,13 @@
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Point & $x$ & $y$ & $w_x$ & $w_y$ \\
+\hline
+$P_{0}$ & 1.91388 & -0.580569 & 1 & 0 \\
+$P_{1}$ & 1.82776 & -0.864467 & 0.989177 & 0 \\
+$P_{2}$ & 1.66294 & -1.11114 & 1 & 0 \\
+\hline
+\end{tabular}
+\caption{Sous-courbe sousCourbeR_0_courbe_Initial0}
+\end{table}

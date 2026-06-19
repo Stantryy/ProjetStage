@@ -50,7 +50,7 @@ void drawGUI(
                 << std::endl;
   }
 
-  if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 15))
+  if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 12))
   {
     initCourbe(*numCourbe, LstPoint, PComplexe, degre, pX, pY, pWX, pWY);
 

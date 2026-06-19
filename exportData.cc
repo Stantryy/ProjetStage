@@ -7,12 +7,11 @@ using namespace std;
 
 #include <fstream>
 
-void exportLatexCourbe(vector<courbeC> courbes){ //tableu latex des courbes
-    for(int j = 0; j < courbes.size(); j++)
-    {
+void exportLatexCourbe(courbeC courbe,string nom){ //tableu latex des courbes
+
         string nomF =
             "tableauLatex/courbesBezier" +
-            to_string(j) +
+            nom +
             ".txt";
 
         ofstream fichier(nomF);
@@ -21,11 +20,11 @@ void exportLatexCourbe(vector<courbeC> courbes){ //tableu latex des courbes
         {
             cerr << "Erreur ouverture fichier : "
                  << nomF << endl;
-            continue;
+            return;
         }
 
         // courbe actuelle
-        const courbeC& C = courbes[j];
+        const courbeC& C =courbe;
 
         fichier << "\\begin{table}[H]" << endl;
         fichier << "\\centering" << endl;
@@ -52,10 +51,10 @@ void exportLatexCourbe(vector<courbeC> courbes){ //tableu latex des courbes
         fichier << "\\hline" << endl;
         fichier << "\\end{tabular}" << endl;
         fichier << "\\caption{Sous-courbe "
-                 << j
+                 << nom
                  << "}" << endl;
         fichier << "\\end{table}" << endl;
 
         fichier.close();
-    }
+    
 }

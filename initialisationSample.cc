@@ -369,6 +369,26 @@ void initCourbe(int numCourbe,
             
 
             break;
+            case 12:
+            cout << "Courbe 0" << endl;
+           LstPoint->push_back(PointMassique(
+            Complexe(-1.0, 0.0),
+            Complexe(1.0, 0.0)
+          ));
+
+
+          LstPoint->push_back(PointMassique(
+              Complexe(0.0, 1.0),
+              Complexe(1.0, 0.0)
+            ));
+
+
+            LstPoint->push_back(PointMassique(
+              Complexe(1.0, 0.0),
+              Complexe(1.0, 0.0)
+            ));
+
+            break;
 
         default:
             cout << "Courbe inconnu" << endl;

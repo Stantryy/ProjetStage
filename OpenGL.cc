@@ -29,6 +29,7 @@ using namespace std;
 #include "inversion.h"
 #include "initialisationSample.h"  
 #include "GUI.h"  
+#include "exportData.h"
 
 /////////////////////:
 #include "imgui/imgui.h"
@@ -194,7 +195,7 @@ void initParamH(int mode){
 
     parametreHC.a=0.0;
     parametreHC.b=0.5;
-    parametreHC.c= 2.0;
+    parametreHC.c= 1.0;
     parametreHC.d= 1.0;
     parametresHC.push_back(parametreHC);
 
@@ -300,8 +301,6 @@ void actualiseCourbe(){
 
   }
 
-
-
 }
 
 
@@ -334,20 +333,33 @@ void compileCourbe() {
             courbesComplexe[i].points[j].afficher();
         }
     }
+
+
     for (int j = 0; j < courbesComplexe.size(); j++){
+
+
 
       if (courbesComplexe[j].isComplexe) {
           traceAvecPoidComplexe(courbesComplexe[j],j);
       }
       else {
           if (casteljauLineaire) {
-              traceBezierHomogaphiqueNnLineaire(j,courbesComplexe[j], parametresHC[j]);
+              traceBezierHomogaphiqueNnLineaire(j,courbesComplexe[j], parametresHC[j]); // pour fix si plusieur PH sont appliquer à une même courbe ajouter liste ParametreHC dans CourbeC
           } else {
             cout<<"test"<<endl;
               traceBezierHomogaphiqueLineaire(j,courbesComplexe[j], nbIter);
           }
       }
+      Couleur cool;
+      cool.r=1.0,
+      cool.g=0.0;
+      cool.b=1.0;
+      tracePointsC(courbesComplexe[j],cool); //trace point de contôle
+      string nom="Courbe "+to_string(j)+"_Initial";
+      exportLatexCourbe(courbesComplexe[j],nom);
+
     }
+
 
     glEndList();
 }
