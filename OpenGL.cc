@@ -166,7 +166,7 @@ void initParamH(int mode){
 
     parametreHC.a=0.0;
     parametreHC.b=1.0/2.0;
-    parametreHC.c= 2.0;
+    parametreHC.c= 1.0;
     parametreHC.d= 1.0;
     parametresHC.push_back(parametreHC);
 
@@ -175,19 +175,19 @@ void initParamH(int mode){
   }
   else if(mode==2){
     
-    parametreHC.a=1.0;
+    parametreHC.a=0.5;
     parametreHC.b=1.0;
-    parametreHC.c=2.0;
+    parametreHC.c=1.0;
     parametreHC.d=1.0;
     parametresHC.push_back(parametreHC);
 
   }
   else if(mode==3){
     
-    parametreHC.a=-1.0;
+    parametreHC.a=0.0;
     parametreHC.b=1.0;
-    parametreHC.c= 0.1;
-    parametreHC.d= 0.1;
+    parametreHC.c= 1.0;
+    parametreHC.d= 1.0;
     parametresHC.push_back(parametreHC);
 
   }
