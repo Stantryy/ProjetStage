@@ -311,7 +311,7 @@ void init(){
   ajoutCourbe();
   initParamH(0);       
 }  
-GLuint courbeList = 2;
+GLuint courbeList = 3;
 
 
 void compileCourbe() {
@@ -320,6 +320,12 @@ void compileCourbe() {
     glNewList(1, GL_COMPILE_AND_EXECUTE);
         trace_segment(xO,yO,xI,yI, 1.0,0.0,1.0, 2.0);
         trace_segment(xO,yO,xJ,yJ, 0.2,0.2,0.0, 2.0);
+    glEndList();
+
+    glNewList(2, GL_COMPILE);
+    cout << "compileCourbe : courbeSelec = " << courbeSelec << endl;
+    cout << "Affichage courbe " << courbeSelec << endl;
+    afficheT(T,courbeSelec,courbesComplexe[courbeSelec]);
     glEndList();
 
     glNewList(courbeList, GL_COMPILE);
@@ -361,7 +367,10 @@ void compileCourbe() {
     }
 
 
+
     glEndList();
+
+
 }
 
 
@@ -392,6 +401,7 @@ void affichage(){
     glTranslatef(-trX,trY,0.);
     glCallList(0);
     glCallList(1);
+    glCallList(2);
 
     glCallList(courbeList);
     // ---------- IMGUI ----------
@@ -406,7 +416,7 @@ void affichage(){
       &pX, &pY, &pWX, &pWY, &nbIter, &okTxt, &tracePCI,
       &tracePCQ, &tracerAvecPoint, &casteljauLineaire,
       &dist, &Scal, &trX, &trY, &anglex, &angley,
-      &courbeSelec, &courbesComplexe, &nbCourbe, &pointSelec);
+      &courbeSelec, &courbesComplexe, &nbCourbe, &pointSelec,&T);
     ImGui::Render();
 
     ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());

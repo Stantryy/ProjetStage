@@ -99,37 +99,38 @@ void tracePointsControleComplexe(int indiceCourbe,courbeC courbe, PH parametreHC
 
 }
 
-/*
-void afficheT(double t, int indiceCourbe,vector<courbe> courbes)
+
+void afficheT(double t, int indiceCourbe,courbeC courbe)
 {
     const float h = 0.001f;
 
-    PC p      = bezierMassique(t, indiceCourbe,courbes);
+    //ici
+    PointMassique p      = bezierComplexe(t, indiceCourbe,courbe);
 
 
-    PC pMoins = bezierMassique(t - h,  indiceCourbe,courbes);
-    PC pPlus  = bezierMassique(t + h,  indiceCourbe,courbes);
+    PointMassique pMoins = bezierComplexe(t - h,  indiceCourbe,courbe);
+    PointMassique pPlus  = bezierComplexe(t + h,  indiceCourbe,courbe);
     float dt = 2.0f * h;
 
     // ── Sphère (position) ────────────────────────────────────────────
     glColor3f(1, 0, 1);
     glPushMatrix();
-        glTranslatef(p.x, p.y, 0.0);
+        glTranslatef(p.getCP().getX(), p.getCP().getIY(), 0.0);
         glutSolidSphere(0.05, 16, 16);
     glPopMatrix();
 
     // ── Vecteur vitesse (vert) ───────────────────────────────────────
 
-    float vx = (pPlus.x - pMoins.x) / dt;
-    float vy = (pPlus.y - pMoins.y) / dt;
+    float vx = (pPlus.getCP().getX() - pMoins.getCP().getX()) / dt;
+    float vy = (pPlus.getCP().getIY() - pMoins.getCP().getIY()) / dt;
 
-    float ex = p.x + vx ;
-    float ey = p.y + vy ;
+    float ex = p.getCP().getX() + vx ;
+    float ey = p.getCP().getIY() + vy ;
 
     glColor3f(0, 1, 0);
     glLineWidth(2.0f);
     glBegin(GL_LINES);
-        glVertex2f(p.x, p.y);
+        glVertex2f(p.getCP().getX(), p.getCP().getIY());
         glVertex2f(ex,  ey);
     glEnd();
     {
@@ -145,15 +146,15 @@ void afficheT(double t, int indiceCourbe,vector<courbe> courbes)
     }
 
     // ── Vecteur accélération (orange) ───────────────────────────────
-    float ax = (pPlus.x - 2.0f * p.x + pMoins.x) / (h * h);
-    float ay = (pPlus.y - 2.0f * p.y + pMoins.y) / (h * h);
-    float bx = p.x + ax ;
-    float by = p.y + ay ;
+    float ax = (pPlus.getCP().getX() - 2.0f * p.getCP().getX() + pMoins.getCP().getX()) / (h * h);
+    float ay = (pPlus.getCP().getIY() - 2.0f * p.getCP().getIY() + pMoins.getCP().getIY()) / (h * h);
+    float bx = p.getCP().getX() + ax ;
+    float by = p.getCP().getIY() + ay ;
 
     glColor3f(1, 0.5f, 0);
     glLineWidth(2.0f);
     glBegin(GL_LINES);
-        glVertex2f(p.x, p.y);
+        glVertex2f(p.getCP().getX(), p.getCP().getIY());
         glVertex2f(bx,  by);
     glEnd();
     {
@@ -168,7 +169,7 @@ void afficheT(double t, int indiceCourbe,vector<courbe> courbes)
         glEnd();
     }
 }
-*/
+
 
 void traceBezierHomogaphiqueNnLineaire(int indice,courbeC courbe,PH parametresHC){
     

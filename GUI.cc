@@ -29,7 +29,8 @@ void drawGUI(
     int *courbeSelec,
     vector<courbeC> *courbesComplexe,
     int *nbCourbe,
-    int *pointSelec
+    int *pointSelec,
+    double *T
 )
 {
   ImGui::SetNextWindowSize(ImVec2(400, 800), ImGuiCond_Once);
@@ -50,7 +51,7 @@ void drawGUI(
                 << std::endl;
   }
 
-  if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 12))
+  if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 13))
   {
     initCourbe(*numCourbe, LstPoint, PComplexe, degre, pX, pY, pWX, pWY);
 
@@ -280,6 +281,28 @@ void drawGUI(
           );
 
   }
+  if (ImGui::CollapsingHeader("cinématique"))
+  {
+      if (ImGui::InputDouble("T", T, 0.01, 1.0, "%.4f"))
+      {
+          if (*T > 1.0)
+          {
+              *T = 0.0;
+              if (*courbeSelec < static_cast<int>(courbesComplexe->size()) - 1)
+                  (*courbeSelec)++;
+          }
+          else if (*T < 0.0)
+          {
+              *T = 1.0;
+              if (*courbeSelec > 0)
+                  (*courbeSelec)--;
+          }
+          cout << "T = " << *T
+     << "  courbeSelec = " << *courbeSelec << endl;
+          compileCourbe();
+          glutPostRedisplay();
+      }
+  }
 
   if(ImGui::Button("actualiser")){
     initParamH(*mode);
@@ -296,6 +319,7 @@ void drawGUI(
     compileCourbe();
     glutPostRedisplay();
   }
+
   if(ImGui::Button("Quit")){
     exit(0);
   }

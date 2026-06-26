@@ -28,7 +28,8 @@ void drawGUI(
     int *courbeSelec,
     vector<courbeC> *courbesComplexe,
     int *nbCourbe,
-    int *pointSelec
+    int *pointSelec,
+    double *T
 );
 
 #endif
