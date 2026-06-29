@@ -276,7 +276,7 @@ void ajoutCourbe(){
   cc.couleur.g = 0.0;
   cc.couleur.b = 0.0;
   cc.isComplexe=PComplexe;
-  PComplexe=false;
+
 
   cc.inv=inv;
   //cout<<"Point :"<<endl;
@@ -308,7 +308,7 @@ void init(){
   inv.zOmega = Complexe(0,0);
   inv.k = 2.0;
   initCourbe(0, &LstPoint, &PComplexe, &degre, &pX, &pY, &pWX, &pWY);
-  ajoutCourbe();
+  //ajoutCourbe();
   initParamH(0);       
 }  
 GLuint courbeList = 3;

@@ -55,7 +55,7 @@ void drawGUI(
   {
     initCourbe(*numCourbe, LstPoint, PComplexe, degre, pX, pY, pWX, pWY);
 
-    actualiseCourbe();
+    //actualiseCourbe();
     compileCourbe();
     glutPostRedisplay();
   }
@@ -176,7 +176,7 @@ void drawGUI(
       *nbCourbe = 0;
       courbesComplexe->clear();
       initCourbe(*numCourbe, LstPoint, PComplexe, degre, pX, pY, pWX, pWY);
-      ajoutCourbe();
+      //ajoutCourbe();
       compileCourbe();
       glutPostRedisplay();
     }
