@@ -3,7 +3,12 @@
 #include "initialisationSample.h"
 
 #include "imgui/imgui.h"
-
+void cleanner(vector<courbeC> *courbesComplexe,int *nbCourbe){
+  if (courbesComplexe->size() > (size_t)*nbCourbe+1) {
+    courbesComplexe->resize(*nbCourbe);
+  }
+  compileCourbe();
+}
 void drawGUI(
     int *mode,
     int *numCourbe,
@@ -53,6 +58,7 @@ void drawGUI(
 
   if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 13))
   {
+    cleanner(courbesComplexe,nbCourbe);
     initCourbe(*numCourbe, LstPoint, PComplexe, degre, pX, pY, pWX, pWY);
 
     //actualiseCourbe();

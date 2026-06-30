@@ -285,9 +285,7 @@ void ajoutCourbe(){
     LstPoint[i].afficher();
     cc.points.push_back(LstPoint[i]);
   }
-  if(uneCourbe){
-    courbesComplexe.clear();
-  }
+
 
   courbesComplexe.push_back(cc);
 
@@ -322,11 +320,6 @@ void compileCourbe() {
         trace_segment(xO,yO,xJ,yJ, 0.2,0.2,0.0, 2.0);
     glEndList();
 
-    glNewList(2, GL_COMPILE);
-    cout << "compileCourbe : courbeSelec = " << courbeSelec << endl;
-    cout << "Affichage courbe " << courbeSelec << endl;
-    afficheT(T,courbeSelec,courbesComplexe[courbeSelec]);
-    glEndList();
 
     glNewList(courbeList, GL_COMPILE);
 
@@ -345,7 +338,7 @@ void compileCourbe() {
 
 
 
-      if (courbesComplexe[j].isComplexe) {
+      if (courbesComplexe[j].isComplexe && courbesComplexe[j].points.size()<4) {
           traceAvecPoidComplexe(courbesComplexe[j],j);
       }
       else {
@@ -370,6 +363,11 @@ void compileCourbe() {
 
     glEndList();
 
+    glNewList(2, GL_COMPILE);
+    cout << "compileCourbe : courbeSelec = " << courbeSelec << endl;
+    cout << "Affichage courbe " << courbeSelec << endl;
+    afficheT(T,courbeSelec,courbesComplexe[courbeSelec]);
+    glEndList();
 
 }
 

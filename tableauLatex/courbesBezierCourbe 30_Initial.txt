@@ -1,0 +1,13 @@
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Point & $x$ & $y$ & $w_x$ & $w_y$ \\
+\hline
+$P_{0}$ & 0 & 0.2 & 3 & -1 \\
+$P_{1}$ & 0 & 3 & 0 & 0 \\
+$P_{2}$ & 0 & 0.2 & 1 & 1 \\
+\hline
+\end{tabular}
+\caption{Sous-courbe Courbe 30_Initial}
+\end{table}

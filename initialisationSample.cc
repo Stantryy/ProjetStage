@@ -1,6 +1,8 @@
 #include "structures.h"
 #include "calculeCourbe.h"
 
+
+
 void initCourbe(int numCourbe,
     vector<PointMassique> *LstPoint,
     bool *PComplexe,
@@ -34,6 +36,7 @@ void initCourbe(int numCourbe,
               Complexe(1.0, -1.0),
               Complexe(0.0, 0.0)
             ));
+            ajoutCourbe();
 
             break;
         case 1:
@@ -52,7 +55,8 @@ void initCourbe(int numCourbe,
               Complexe(0.0, 2.0),
               Complexe(1.0, 0.0)
             ));
-            
+            ajoutCourbe();
+
             break;
 
         case 2:
@@ -72,7 +76,8 @@ void initCourbe(int numCourbe,
               Complexe(2.0 , -std::sqrt(3)),
               Complexe(1.0, 0.0)
             ));
-            
+            ajoutCourbe();
+
             break;
 
         case 3: { //demi cercle 
@@ -117,7 +122,8 @@ void initCourbe(int numCourbe,
             p1Y = midY + ny;
 
             (*LstPoint)[1].setCP( Complexe(p1X, p1Y));
-            
+            ajoutCourbe();
+
             break;
         }
 
@@ -136,7 +142,8 @@ void initCourbe(int numCourbe,
             }
         
             *LstPoint = demiCercleDeg2(*LstPoint);
-        
+            ajoutCourbe();
+
             break;
 
         case 5: 
@@ -162,6 +169,7 @@ void initCourbe(int numCourbe,
               Complexe(0.0 , 1.0),
               Complexe(0.0, 0.0)
             ));
+            ajoutCourbe();
 
             
             break; 
@@ -189,7 +197,8 @@ void initCourbe(int numCourbe,
               Complexe(1.0, 0.0)
             ));
 
-            
+            ajoutCourbe();
+
             break; 
 
         case 7: //fig13
@@ -218,6 +227,7 @@ void initCourbe(int numCourbe,
               Complexe(0.0 , 0.0),
               Complexe(1.0, 0.0)
             ));
+            ajoutCourbe();
 
             
             break; 
@@ -233,6 +243,8 @@ void initCourbe(int numCourbe,
               Complexe(0.0, 1.0)
             ));
             break;
+            ajoutCourbe();
+
             
         case 9:
             *PComplexe=true;
@@ -256,6 +268,7 @@ void initCourbe(int numCourbe,
                     Complexe(0,1) // i
                 )
             );
+            ajoutCourbe();
 
             break;
 
@@ -281,6 +294,7 @@ void initCourbe(int numCourbe,
                     Complexe(0,0) 
                 )
             );
+            ajoutCourbe();
 
             break;
             
@@ -364,7 +378,8 @@ void initCourbe(int numCourbe,
                     Complexe(1,0) 
                 )
             );
-            
+            ajoutCourbe();
+
 
             break;
             case 12:
@@ -385,6 +400,7 @@ void initCourbe(int numCourbe,
               Complexe(1.0, 0.0),
               Complexe(1.0, 0.0)
             ));
+            ajoutCourbe();
 
             break;
 

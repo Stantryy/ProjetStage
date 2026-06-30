@@ -32,4 +32,7 @@ void drawGUI(
     double *T
 );
 
+void cleanner(vector<courbeC> *courbesComplexe,int *nbCourbe);
+
+
 #endif

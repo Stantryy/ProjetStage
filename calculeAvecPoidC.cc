@@ -126,5 +126,6 @@ PointMassique bezierComplexeDeg(double t, courbeC courbe)
         return bezierComplexeDeg2(t, courbe);
     }
 
+
 }
 
