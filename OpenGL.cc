@@ -402,6 +402,7 @@ void affichage(){
     glCallList(2);
 
     glCallList(courbeList);
+    //cout<<"test"<<endl;
     // ---------- IMGUI ----------
 
     ImGui_ImplOpenGL2_NewFrame();

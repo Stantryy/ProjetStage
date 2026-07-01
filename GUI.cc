@@ -56,7 +56,7 @@ void drawGUI(
                 << std::endl;
   }
 
-  if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 13))
+  if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 17))
   {
     cleanner(courbesComplexe,nbCourbe);
     initCourbe(*numCourbe, LstPoint, PComplexe, degre, pX, pY, pWX, pWY);

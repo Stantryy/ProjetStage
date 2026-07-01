@@ -404,27 +404,116 @@ void initCourbe(int numCourbe,
 
             break;
 
-            case 13:
+            case 13: //l
               *PComplexe=true;
               LstPoint->clear();
-              LstPoint->push_back(PointMassique(Complexe(-0.2,0),  Complexe(1,0)));
+              LstPoint->push_back(PointMassique(Complexe(-0.1,0),  Complexe(1,0)));
               LstPoint->push_back(PointMassique(Complexe(0,0),     Complexe(0.1,0)));
-              LstPoint->push_back(PointMassique(Complexe(0,0.2),   Complexe(1,0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0.1),   Complexe(1,0)));
               ajoutCourbe();
 
               LstPoint->clear(); //boucle
-              LstPoint->push_back(PointMassique(Complexe(0,0.2),   Complexe(3,-1)));
-              LstPoint->push_back(PointMassique(Complexe(0.0,3.0), Complexe(0,0)));
-              LstPoint->push_back(PointMassique(Complexe(0,0.2),   Complexe(1,1)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),   Complexe(3.0,1.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,2.0), Complexe(0.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0.1),   Complexe(1.5,0.0)));
+              ajoutCourbe();
+
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(0,0.1),   Complexe(1,0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0),     Complexe(0.1,0)));
+              LstPoint->push_back(PointMassique(Complexe(0.1,0),   Complexe(1,0)));
+              ajoutCourbe();
+
+              break;
+
+              case 14: //a
+              *PComplexe=true;
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.5,0.6),     Complexe(-0.7071,0)));
+              LstPoint->push_back(PointMassique(Complexe(0,1.1),   Complexe(1.0,0.0)));
+              ajoutCourbe();
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(0.0,1.1),  Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,1.0),     Complexe(0.0,0.1)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
+              ajoutCourbe();
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.15,-0.1),     Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.3,0.1),   Complexe(1.0,0.0)));
+              ajoutCourbe();
+
+
+              break;
+
+              case 15: //d
+              *PComplexe=true;
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.5,0.6),     Complexe(-0.7071,0)));
+              LstPoint->push_back(PointMassique(Complexe(0,1.1),   Complexe(1.0,0.0)));
+              ajoutCourbe();
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(0.0,2.1),  Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,1.0),     Complexe(0.0,0.1)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
+              ajoutCourbe();
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.15,-0.1),     Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.3,0.1),   Complexe(1.0,0.0)));
+              ajoutCourbe();
+
+
+              break;
+
+              case 16: //f
+              *PComplexe=true;
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(-0.1,0),  Complexe(1,0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0),     Complexe(0.1,0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0.1),   Complexe(1,0)));
+              ajoutCourbe();
+
+              LstPoint->clear(); //boucle
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),   Complexe(3.0,1.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,2.0), Complexe(0.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0.1),   Complexe(1.5,0.0)));
+              ajoutCourbe();
+
+              LstPoint->clear(); //boucle basse
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),   Complexe(3.0,1.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.5,-2.0), Complexe(0.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0.1),   Complexe(1.5,0.0)));
+              ajoutCourbe();
+
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(0,0.1),   Complexe(1,0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0),     Complexe(0.1,0)));
+              LstPoint->push_back(PointMassique(Complexe(0.1,0),   Complexe(1,0)));
+              ajoutCourbe();
+
+              break;
+
+              case 17: //e
+              *PComplexe=true;
+
+
+              LstPoint->clear(); //boucle
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.2),   Complexe(0.0,2.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.6), Complexe(0.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0.2),   Complexe(2.0,0.0)));
               ajoutCourbe();
 
               LstPoint->clear();
               LstPoint->push_back(PointMassique(Complexe(0,0.2),   Complexe(1,0)));
-              LstPoint->push_back(PointMassique(Complexe(0,0),     Complexe(0.1,0)));
-              LstPoint->push_back(PointMassique(Complexe(0.2,0),   Complexe(1,0)));
+              LstPoint->push_back(PointMassique(Complexe(0.05,-0.15),     Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.3,0.1),   Complexe(1,0)));
               ajoutCourbe();
 
               break;
+
         default:
             cout << "Courbe inconnu" << endl;
             break;
