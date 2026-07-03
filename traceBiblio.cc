@@ -14,9 +14,9 @@ void traceCourbe(PointMassique p ){
     }
     
 }
-void traceAvecPoidComplexe(courbeC& courbes,int indice){
+void traceAvecPoidComplexe(courbeC& courbe,int indice){
 
-        tracePoint(courbes,indice);
+        tracePoint(courbe,indice);
 
         if(tracerAvecPoint){
             glPointSize(4);
@@ -27,22 +27,24 @@ void traceAvecPoidComplexe(courbeC& courbes,int indice){
             glBegin(GL_LINE_STRIP);
         }
         if(courbeSelec==indice){
-            glColor3f(0.0,1.0,1.0);
+            glColor3f(courbe.couleur.r * 0.6,
+                courbe.couleur.g * 0.6,
+                courbe.couleur.b * 0.6);            
         }
         else{
             glColor3f(1.0,0.0,0.0);
         }
-        courbes.echantillons.clear(); //faut passer référence
+        courbe.echantillons.clear(); //faut passer référence
 
 
         for (int k = 0; k <= nbPoints; k++) {
             double u = k / nbPoints;
-            PointMassique p = bezierComplexeDeg(u, courbes);
+            PointMassique p = bezierComplexeDeg(u, courbe);
 
-            courbes.echantillons.push_back(p.getCP());
+            courbe.echantillons.push_back(p.getCP());
 
             if(k==100 && okTxt){
-                debugCourbeComplexe(courbes,u,p);
+                debugCourbeComplexe(courbe,u,p);
             }
             traceCourbe(p);
 
@@ -128,7 +130,7 @@ void afficheT(double t, int indiceCourbe,courbeC& courbe)
     glColor3f(1, 0, 1);
     glPushMatrix();
         glTranslatef(p.getCP().getX(), p.getCP().getIY(), 0.0);
-        glutSolidSphere(0.05, 16, 16);
+        glutSolidSphere(0.02, 16, 16);
     glPopMatrix();
 
     // ── Vecteur vitesse (vert) ───────────────────────────────────────
@@ -205,7 +207,7 @@ void traceBezierComplexe(int indiceCourbe, courbeC& courbe, PH parametreHC){
         glBegin(GL_LINE_STRIP);
     }
     if(courbeSelec==indiceCourbe){
-        glColor3f(0.0,1.0,1.0);
+        glColor3f(courbe.couleur.r*0.6,courbe.couleur.g*0.6, courbe.couleur.b*0.6);
     }
     else{
         glColor3f(1.0,0.0,1.0); //couleur courbe avec les points P initiaux ROUGE
@@ -278,12 +280,8 @@ void traceBezierComplexe2(int indiceCourbe,courbeC& courbe,int nbIter){
             else{
                 glColor3f(col[0], col[1], col[2]);
             }
-            if (!p.getCW().isNull()) {
-                glVertex2f(
-                    p.getCP().getX(),
-                    p.getCP().getIY()
-                );
-            }
+            traceCourbe(p);
+
         }
         glEnd();
 

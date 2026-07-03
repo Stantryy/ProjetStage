@@ -30,6 +30,7 @@ using namespace std;
 #include "initialisationSample.h"  
 #include "GUI.h"  
 #include "exportData.h"
+#include "Cornic.h"
 
 /////////////////////:
 #include "imgui/imgui.h"
@@ -51,9 +52,11 @@ bool tracePCQ=false;
 bool tracePCI=true;
 bool uneCourbe=false;
 bool inversionOK=false;
+bool AffichePointDominant=false;
 int nbIter=0;
 int pointSelec=0;
 int courbeSelec=0;
+int selectionAlgoPD=0;
 Inversion inv;
 
 int nbCourbe=0;
@@ -353,6 +356,9 @@ void compileCourbe() {
       cool.r=1.0,
       cool.g=0.0;
       cool.b=1.0;
+      if(AffichePointDominant)
+        calculPointsDominantsCornic(courbesComplexe[j], 1,110);
+
       tracePointsC(courbesComplexe[j],cool); //trace point de contôle
       string nom="Courbe "+to_string(j)+"_Initial";
       exportLatexCourbe(courbesComplexe[j],nom);
@@ -415,7 +421,7 @@ void affichage(){
       &pX, &pY, &pWX, &pWY, &nbIter, &okTxt, &tracePCI,
       &tracePCQ, &tracerAvecPoint, &casteljauLineaire,
       &dist, &Scal, &trX, &trY, &anglex, &angley,
-      &courbeSelec, &courbesComplexe, &nbCourbe, &pointSelec,&T);
+      &courbeSelec, &courbesComplexe, &nbCourbe, &pointSelec,&T,&selectionAlgoPD);
     ImGui::Render();
 
     ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());

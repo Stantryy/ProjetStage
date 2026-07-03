@@ -35,7 +35,8 @@ void drawGUI(
     vector<courbeC> *courbesComplexe,
     int *nbCourbe,
     int *pointSelec,
-    double *T
+    double *T,
+    int *selectionAlgoPD
 )
 {
   ImGui::SetNextWindowSize(ImVec2(400, 800), ImGuiCond_Once);
@@ -93,6 +94,15 @@ void drawGUI(
 
   if(ImGui::Button("tracerAvecPoint")){
     *tracerAvecPoint = !(*tracerAvecPoint);
+    compileCourbe();
+  }
+  if (ImGui::SliderInt("Choix algo Point Dominants (pa implémenter pour le moment)", selectionAlgoPD, 0, 4))
+  {
+      compileCourbe();
+  }
+  
+  if(ImGui::Button("AffichePointDominant")){
+    AffichePointDominant = !(AffichePointDominant);
     compileCourbe();
   }
 

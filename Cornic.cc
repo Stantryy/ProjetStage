@@ -1,4 +1,4 @@
-#include "pointDominant.h"
+#include "Cornic.h"
 #include "printInfo.h"
 #include "traceBiblio.h"
 #include "calculeCourbe.h"
@@ -11,12 +11,13 @@
 // ── Code de Freeman ──────────────────────────────────────────────
 // 0=droite, 1=haut-droite, 2=haut, 3=haut-gauche,
 // 4=gauche, 5=bas-gauche, 6=bas, 7=bas-droite
-int codeFreeman(const Complexe& a, const Complexe& b)
-{
+int codeFreeman(const Complexe& a, const Complexe& b){
+    //calcue du vecteur ab
     double dx = b.getX()  - a.getX();
     double dy = b.getIY() - a.getIY();
-
+    //calcule angle (-180;180)
     double angle = atan2(dy, dx) * 180.0 / M_PI;
+    //angle [0;360[
     if (angle < 0) angle += 360.0;
 
     // quantifie en 8 directions
@@ -71,8 +72,7 @@ double kCosine(const vector<Complexe>& E, int i, int k)
 }
 
 // ── Algorithme principal de Cornic ───────────────────────────────
-void calculPointsDominantsCornic(courbeC& courbe, int k, double seuilCos)
-{
+void calculPointsDominantsCornic(courbeC& courbe, int k, double seuilCos){
     courbe.pointsDominants.clear();
 
     const auto& E = courbe.echantillons;
@@ -117,7 +117,7 @@ void calculPointsDominantsCornic(courbeC& courbe, int k, double seuilCos)
     // ── Étape 3 : k-cosine pour filtrage fin ─────────────────────
     vector<double> cosines(n);
     for (int i = 0; i < n; i++) {
-        cosines[i] = kCosine(E, i, k);
+        cosines[i] = kCosine(E, i, k); // calcule angle entre 2 vec (i,i-k) et (i,i+k)
     }
 
     // ── Étape 4 : sélection des candidats ────────────────────────
@@ -174,6 +174,8 @@ void calculPointsDominantsCornic(courbeC& courbe, int k, double seuilCos)
              << " cos=" << cosines[id]
              << " courb=" << courbureLocale[id] << endl;
     }
+    affichePointsDominants(courbe);
+
 }
 
 // ── Affichage OpenGL ─────────────────────────────────────────────
@@ -187,7 +189,7 @@ void affichePointsDominants(courbeC& courbe)
         const Complexe& p = courbe.echantillons[id];
         glPushMatrix();
             glTranslatef(p.getX(), p.getIY(), 0.0);
-            glutSolidSphere(0.05, 16, 16);
+            glutSolidSphere(0.01, 16, 16);
         glPopMatrix();
     }
 }

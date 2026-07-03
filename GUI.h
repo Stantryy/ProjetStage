@@ -29,7 +29,8 @@ void drawGUI(
     vector<courbeC> *courbesComplexe,
     int *nbCourbe,
     int *pointSelec,
-    double *T
+    double *T,
+    int *selectionAlgoPD
 );
 
 void cleanner(vector<courbeC> *courbesComplexe,int *nbCourbe);

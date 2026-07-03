@@ -21,8 +21,10 @@ extern bool okTxt;
 extern bool tracePCQ;
 extern bool tracePCI;
 extern bool tracerAvecPoint;
+extern bool AffichePointDominant;
 extern int pointSelec;
 extern int courbeSelec;
+extern int selectionAlgoPD;
 struct PC {
     double x;
     double y;
