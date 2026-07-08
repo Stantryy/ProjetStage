@@ -142,7 +142,7 @@ void calculPointsDominantsCornic(courbeC& courbe, int k, double seuilCos){
             if (!garde[b]) continue;
 
             int dist = abs(candidats[a] - candidats[b]);
-            if (dist > n/2) dist = n - dist;  // distance circulaire
+            if (dist > n/2) dist = n - dist;  // distance circulaire bien pour boucle
 
             if (dist < k) {
                 // garde celui avec le cosine le plus petit (angle le plus marqué)

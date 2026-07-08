@@ -429,19 +429,19 @@ void initCourbe(int numCourbe,
               case 14: //a
               *PComplexe=true;
               LstPoint->clear();
-              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,1.1),  Complexe(1.0,0.0)));
               LstPoint->push_back(PointMassique(Complexe(0.5,0.6),     Complexe(-0.7071,0)));
-              LstPoint->push_back(PointMassique(Complexe(0,1.1),   Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0.1),   Complexe(1.0,0.0)));
+              ajoutCourbe();
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.0),     Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,1.1),  Complexe(1.0,0.0)));
               ajoutCourbe();
               LstPoint->clear();
               LstPoint->push_back(PointMassique(Complexe(0.0,1.1),  Complexe(1.0,0.0)));
-              LstPoint->push_back(PointMassique(Complexe(0.0,1.0),     Complexe(0.0,0.1)));
-              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
-              ajoutCourbe();
-              LstPoint->clear();
-              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
-              LstPoint->push_back(PointMassique(Complexe(0.15,-0.1),     Complexe(1.0,0.0)));
-              LstPoint->push_back(PointMassique(Complexe(0.3,0.1),   Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.0),     Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.3,0.0),   Complexe(1.0,0.0)));
               ajoutCourbe();
 
 
@@ -450,19 +450,19 @@ void initCourbe(int numCourbe,
               case 15: //d
               *PComplexe=true;
               LstPoint->clear();
-              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,1.1),  Complexe(1.0,0.0)));
               LstPoint->push_back(PointMassique(Complexe(0.5,0.6),     Complexe(-0.7071,0)));
-              LstPoint->push_back(PointMassique(Complexe(0,1.1),   Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0.1),   Complexe(1.0,0.0)));
+              ajoutCourbe();
+              LstPoint->clear();
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.0),     Complexe(0.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,2.1),  Complexe(1.0,0.0)));
               ajoutCourbe();
               LstPoint->clear();
               LstPoint->push_back(PointMassique(Complexe(0.0,2.1),  Complexe(1.0,0.0)));
-              LstPoint->push_back(PointMassique(Complexe(0.0,1.0),     Complexe(0.0,0.1)));
-              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
-              ajoutCourbe();
-              LstPoint->clear();
-              LstPoint->push_back(PointMassique(Complexe(0.0,0.1),  Complexe(1.0,0.0)));
-              LstPoint->push_back(PointMassique(Complexe(0.15,-0.1),     Complexe(1.0,0.0)));
-              LstPoint->push_back(PointMassique(Complexe(0.3,0.1),   Complexe(1.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.0,0.0),     Complexe(10.0,0.0)));
+              LstPoint->push_back(PointMassique(Complexe(0.3,0.1),   Complexe(10.0,-10.0)));
               ajoutCourbe();
 
 
