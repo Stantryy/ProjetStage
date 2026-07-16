@@ -407,8 +407,8 @@ void initCourbe(int numCourbe,
             case 13: //l
               *PComplexe=true;
               LstPoint->clear();
-              LstPoint->push_back(PointMassique(Complexe(-0.1,0),  Complexe(1,0)));
-              LstPoint->push_back(PointMassique(Complexe(0,0),     Complexe(0.1,0)));
+              LstPoint->push_back(PointMassique(Complexe(-0.1,0),  Complexe(1.0,1.0)));
+              LstPoint->push_back(PointMassique(Complexe(0,0),     Complexe(0.0,0)));
               LstPoint->push_back(PointMassique(Complexe(0,0.1),   Complexe(1,0)));
               ajoutCourbe();
 
