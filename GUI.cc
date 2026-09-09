@@ -277,18 +277,26 @@ void drawGUI(
           // récupérer les valeurs actuelles
           double omegaX = courbe.inv.zOmega.getX();
           double omegaY = courbe.inv.zOmega.getIY();
+          
 
-          ImGui::InputDouble(
-              "Omega X",
-              &omegaX,
-              0.01, 1.0, "%.4f"
+          bool changedOmegaX = ImGui::InputDouble(
+            "Omega X",
+            &omegaX,
+            0.01, 1.0, "%.4f"
           );
-
-          ImGui::InputDouble(
-              "Omega Y",
-              &omegaY,
-              0.01, 1.0, "%.4f"
+        
+        bool changedOmegaY = ImGui::InputDouble(
+            "Omega Y",
+            &omegaY,
+            0.01, 1.0, "%.4f"
           );
+        
+        if (changedOmegaX || changedOmegaY){
+          courbe.inv.zOmega.setX(omegaX);
+        }
+        if (changedOmegaY){
+          courbe.inv.zOmega.setIY(omegaY);
+        }
 
           ImGui::InputDouble(
               "k",
