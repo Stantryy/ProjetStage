@@ -356,9 +356,12 @@ void compileCourbe() {
       cool.r=1.0,
       cool.g=0.0;
       cool.b=1.0;
-      if(AffichePointDominant)
+      if(AffichePointDominant){
         calculPointsDominantsCornic(courbesComplexe[j], 1,110);
-
+        //exportPointDoinant
+        exportPointDominant(courbesComplexe[j],"PD"+to_string(j));
+      
+      }
       tracePointsC(courbesComplexe[j],cool); //trace point de contôle
       string nom="Courbe "+to_string(j)+"_Initial";
       exportLatexCourbe(courbesComplexe[j],nom);

@@ -272,6 +272,7 @@ void traceBezierComplexe2(int indiceCourbe,courbeC& courbe,int nbIter){
 
         for (int k = 0; k <= nbPoints; k++) {
             double u = k / nbPoints;
+
             PointMassique p = bezierComplexe(u, sousCorbes[j]);
             courbe.echantillons.push_back(p.getCP());
             if(courbeSelec==indiceCourbe){

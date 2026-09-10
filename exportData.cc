@@ -58,3 +58,39 @@ void exportLatexCourbe(courbeC courbe,string nom){ //tableu latex des courbes
         fichier.close();
     
 }
+
+void exportPointDominant(courbeC courbe, string nom)
+{
+    string nomF =
+        "stockPointDominant/PointDominant" +
+        nom +
+        ".txt";
+
+    ofstream fichier(nomF);
+
+    if (!fichier.is_open())
+    {
+        cerr << "Erreur ouverture fichier : "
+             << nomF << endl;
+        return;
+    }
+
+
+    for (int id : courbe.pointsDominants)
+{
+    const PointMassique& p = courbe.points[id];
+
+    double x  = p.getCP().getX();
+    double y  = p.getCP().getIY();
+    double wx = p.getCW().getX();
+    double wy = p.getCW().getIY();
+
+    fichier << id << "/" 
+            << x << "/" 
+            << y << "/" 
+            << wx << "/" 
+            << wy << endl;
+}
+
+    fichier.close();
+}

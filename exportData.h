@@ -5,5 +5,6 @@
 #include <string>
 
 void exportLatexCourbe(courbeC courbes,string nom);
+void exportPointDominant(courbeC courbe,string nom);
 
 #endif

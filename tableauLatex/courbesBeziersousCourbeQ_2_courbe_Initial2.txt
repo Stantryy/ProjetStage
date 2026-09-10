@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Point & $x$ & $y$ & $w_x$ & $w_y$ \\
+\hline
+$P_{0}$ & 0 & 1.2 & 1 & 0 \\
+$P_{1}$ & -0.0516266 & 1.2 & 0.959758 & 0 \\
+$P_{2}$ & -0.100283 & 1.17124 & 0.948414 & 0 \\
+$P_{3}$ & -0.140838 & 1.11841 & 0.96261 & 0 \\
+$P_{4}$ & -0.17003 & 1.04775 & 1 & 0 \\
+\hline
+\end{tabular}
+\caption{Sous-courbe sousCourbeQ_2_courbe_Initial2}
+\end{table}
