@@ -9,6 +9,7 @@ void cleanner(vector<courbeC> *courbesComplexe,int *nbCourbe){
   }
   compileCourbe();
 }
+int selectM=0;
 void drawGUI(
     int *mode,
     int *numCourbe,
@@ -36,13 +37,26 @@ void drawGUI(
     int *nbCourbe,
     int *pointSelec,
     double *T,
-    int *selectionAlgoPD
+    int *selectionAlgoPD,
+    char *textePD
 )
 {
   ImGui::SetNextWindowSize(ImVec2(400, 800), ImGuiCond_Once);
 
   ImGui::Begin("Controle Courbe");
   ImGui::SetWindowFontScale(1.3f); // 1.0 = normal
+  if (ImGui::SliderInt("CB/PD", &selectM, 0, 1))
+  {
+
+  }
+  if(selectM==0){
+    ImGui::Text("NomFichierPD");
+
+        ImGui::InputText(
+            "##ecriture",
+            textePD,
+            256
+        );
 
   ImGui::Text("Parametre HC");
 
@@ -348,4 +362,28 @@ void drawGUI(
     exit(0);
   }
     ImGui::End();
+}
+else
+{
+    ImGui::Text("Écriture");
+
+    static char texte[256] = "";
+
+    ImGui::InputText(
+        "##ecriture",
+        texte,
+        sizeof(texte)
+    );
+
+    if (ImGui::Button("Lancer"))
+    {
+        std::cout << "Texte écrit : " << texte << std::endl;
+        loadData(texte,LstPoint);
+        compileCourbe();
+        glutPostRedisplay();
+        // Ton traitement ici
+    }
+
+    ImGui::End();
+}
 }

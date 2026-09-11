@@ -17,6 +17,7 @@ void actualiseCourbe();
 void compileCourbe();
 void initParamH(int mode);
 
+extern double nbPoints;
 extern bool okTxt;
 extern bool tracePCQ;
 extern bool tracePCI;

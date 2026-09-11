@@ -3,8 +3,8 @@
 
 #include "structures.h"
 #include <string>
-
+#include <iomanip>
 void exportLatexCourbe(courbeC courbes,string nom);
-void exportPointDominant(courbeC courbe,string nom);
+void exportPointDominant(courbeC courbe, string nom, double dt);
 
 #endif

@@ -42,7 +42,7 @@ bool imguiReady = false;
 //complexe
 vector<courbeC> courbesComplexe; // contiens les courbes à tracer
 vector<PH> parametresHC; // contiens les courbes à tracer
-
+char textePD[256] = "";
 vector<double> pX  ;
 vector<double>  pY  ;
 vector<double>  pWX ;
@@ -275,9 +275,10 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 
 void ajoutCourbe(){
   courbeC cc;
-  cc.couleur.r = 1.0;
-  cc.couleur.g = 0.0;
-  cc.couleur.b = 0.0;
+    cc.couleur.r = 1.0;
+    cc.couleur.g = 0.0;
+    cc.couleur.b = 0.0;
+
   cc.isComplexe=PComplexe;
 
 
@@ -357,9 +358,9 @@ void compileCourbe() {
       cool.g=0.0;
       cool.b=1.0;
       if(AffichePointDominant){
-        calculPointsDominantsCornic(courbesComplexe[j], 1,110);
+        calculPointsDominantsCornic(courbesComplexe[j], 1,110,j,textePD);
         //exportPointDoinant
-        exportPointDominant(courbesComplexe[j],"PD"+to_string(j));
+        //exportPointDominant(courbesComplexe[j],"PD"+to_string(j));
       
       }
       tracePointsC(courbesComplexe[j],cool); //trace point de contôle
@@ -424,7 +425,7 @@ void affichage(){
       &pX, &pY, &pWX, &pWY, &nbIter, &okTxt, &tracePCI,
       &tracePCQ, &tracerAvecPoint, &casteljauLineaire,
       &dist, &Scal, &trX, &trY, &anglex, &angley,
-      &courbeSelec, &courbesComplexe, &nbCourbe, &pointSelec,&T,&selectionAlgoPD);
+      &courbeSelec, &courbesComplexe, &nbCourbe, &pointSelec,&T,&selectionAlgoPD,textePD);
     ImGui::Render();
 
     ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());

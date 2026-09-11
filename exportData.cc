@@ -59,8 +59,21 @@ void exportLatexCourbe(courbeC courbe,string nom){ //tableu latex des courbes
     
 }
 
-void exportPointDominant(courbeC courbe, string nom)
+void exportPointDominant(courbeC courbe, string nom, double dt)
 {
+
+    //////////////////////////
+    dt=1/dt;
+    cout << "Nombre de PD : "
+     << courbe.pointsDominants.size()
+     << endl;
+
+for (int id : courbe.pointsDominants)
+{
+    cout << "PD : " << id << endl;
+}
+
+    ////////////////////
     string nomF =
         "stockPointDominant/PointDominant" +
         nom +
@@ -75,21 +88,41 @@ void exportPointDominant(courbeC courbe, string nom)
         return;
     }
 
+    // Écriture en décimal avec 12 chiffres après la virgule
+    fichier << fixed << setprecision(12);
 
-    for (int id : courbe.pointsDominants)
-{
-    const PointMassique& p = courbe.points[id];
+    for (int id : courbe.pointsDominants){
+        
+    if (id < 0 || id >= (int)courbe.echantillons.size())
+    {
+        cerr << "Indice invalide : " << id << endl;
+        continue;
+    }
 
-    double x  = p.getCP().getX();
-    double y  = p.getCP().getIY();
-    double wx = p.getCW().getX();
-    double wy = p.getCW().getIY();
+    double x = courbe.echantillons[id].getX();
+    double y = courbe.echantillons[id].getIY();
 
-    fichier << id << "/" 
-            << x << "/" 
-            << y << "/" 
-            << wx << "/" 
-            << wy << endl;
+    double vx = 0.0;
+    double vy = 0.0;
+
+    if (id > 0 && id < (int)courbe.echantillons.size() - 1)
+    {
+        vx =
+            (courbe.echantillons[id + 1].getX()
+            - courbe.echantillons[id - 1].getX())
+            / (2.0 * dt);
+
+        vy =
+            (courbe.echantillons[id + 1].getIY()
+            - courbe.echantillons[id - 1].getIY())
+            / (2.0 * dt);
+    }
+
+    fichier << x << "/"
+            << y << "#"
+            << vx << "/"
+            << vy
+            << endl;
 }
 
     fichier.close();

@@ -2,6 +2,7 @@
 #define GUI_H
 
 #include "structures.h"
+#include "loadData.h"
 
 void drawGUI(
     int *mode,
@@ -30,7 +31,8 @@ void drawGUI(
     int *nbCourbe,
     int *pointSelec,
     double *T,
-    int *selectionAlgoPD
+    int *selectionAlgoPD,
+    char *textePD
 );
 
 void cleanner(vector<courbeC> *courbesComplexe,int *nbCourbe);

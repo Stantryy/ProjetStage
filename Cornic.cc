@@ -4,6 +4,8 @@
 #include "calculeCourbe.h"
 #include "PointMassique.h"
 #include "calculeAvecPoidC.h"
+#include "exportData.h"
+
 #include <cmath>
 #include <vector>
 #include <algorithm>
@@ -72,7 +74,7 @@ double kCosine(const vector<Complexe>& E, int i, int k)
 }
 
 // ── Algorithme principal de Cornic ───────────────────────────────
-void calculPointsDominantsCornic(courbeC& courbe, int k, double seuilCos){
+void calculPointsDominantsCornic(courbeC& courbe, int k, double seuilCos,int indice,char *textePD){
     courbe.pointsDominants.clear();
 
     const auto& E = courbe.echantillons;
@@ -175,6 +177,8 @@ void calculPointsDominantsCornic(courbeC& courbe, int k, double seuilCos){
              << " courb=" << courbureLocale[id] << endl;
     }
     affichePointsDominants(courbe);
+    double dtReel = 1.0 / (courbe.echantillons.size() - 1); // ou .size() si courbe fermée
+    exportPointDominant(courbe, std::string("PDCornic") + textePD + std::to_string(indice), dtReel);
 
 }
 
