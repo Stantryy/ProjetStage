@@ -19,7 +19,7 @@ void traceCourbe(PointMassique p)
 }
 
 
-void traceAvecPoidComplexe(courbeC& courbe, int indice)
+void traceAvecPoidComplexe(Courbe& courbe, int indice)
 {
     tracePoint(courbe, indice);
 
@@ -76,7 +76,7 @@ void traceAvecPoidComplexe(courbeC& courbe, int indice)
 }
 
 
-void tracePointsC(courbeC& courbe, Couleur cool)
+void tracePointsC(Courbe& courbe, Couleur cool)
 {
     if (tracePCQ)
     {
@@ -110,7 +110,7 @@ void tracePointsC(courbeC& courbe, Couleur cool)
 
 void tracePointsControleComplexe(
     int indiceCourbe,
-    courbeC& courbe,
+    Courbe& courbe,
     PH parametreHC
 )
 {
@@ -145,7 +145,7 @@ void tracePointsControleComplexe(
         }
     }
 
-    courbeC Q =
+    Courbe Q =
         calculerQ(
             courbe,
             parametreHC
@@ -192,7 +192,7 @@ void tracePointsControleComplexe(
 void afficheT(
     double t,
     int indiceCourbe,
-    courbeC& courbe
+    Courbe& courbe
 )
 {
     const float h = 0.001f;
@@ -431,7 +431,7 @@ void afficheT(
 
 void traceBezierHomogaphiqueNnLineaire(
     int indice,
-    courbeC& courbe,
+    Courbe& courbe,
     PH parametresHC
 )
 {
@@ -445,7 +445,7 @@ void traceBezierHomogaphiqueNnLineaire(
 
 void traceBezierHomogaphiqueLineaire(
     int indice,
-    courbeC& courbe,
+    Courbe& courbe,
     int nbIter
 )
 {
@@ -459,7 +459,7 @@ void traceBezierHomogaphiqueLineaire(
 
 void traceBezierComplexe(
     int indiceCourbe,
-    courbeC& courbe,
+    Courbe& courbe,
     PH parametreHC
 )
 {
@@ -536,11 +536,11 @@ void traceBezierComplexe(
 
 void traceBezierComplexe2(
     int indiceCourbe,
-    courbeC& courbe,
+    Courbe& courbe,
     int nbIter
 )
 {
-    vector<courbeC> sousCorbes =
+    vector<Courbe> sousCorbes =
         subdiviserCourbe(
             courbe,
             nbIter

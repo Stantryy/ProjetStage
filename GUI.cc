@@ -3,7 +3,7 @@
 #include "initialisationSample.h"
 
 #include "imgui/imgui.h"
-void cleanner(vector<courbeC> *courbesComplexe,int *nbCourbe){
+void cleanner(vector<Courbe> *courbesComplexe,int *nbCourbe){
   if (courbesComplexe->size() > (size_t)*nbCourbe+1) {
     courbesComplexe->resize(*nbCourbe);
   }
@@ -33,7 +33,7 @@ void drawGUI(
     int *anglex,
     int *angley,
     int *courbeSelec,
-    vector<courbeC> *courbesComplexe,
+    vector<Courbe> *courbesComplexe,
     int *nbCourbe,
     int *pointSelec,
     double *T,
@@ -284,7 +284,7 @@ void drawGUI(
           glutPostRedisplay();
     }
 
-    courbeC& courbe = (*courbesComplexe)[*courbeSelec];
+    Courbe& courbe = (*courbesComplexe)[*courbeSelec];
           ImGui::Separator();
           ImGui::Text("Parametres inversion");
 

@@ -7,7 +7,7 @@ using namespace std;
 
 #include <fstream>
 
-void exportLatexCourbe(courbeC courbe,string nom){ //tableu latex des courbes
+void exportLatexCourbe(Courbe courbe,string nom){ //tableu latex des courbes
 
         string nomF =
             "tableauLatex/courbesBezier" +
@@ -24,7 +24,7 @@ void exportLatexCourbe(courbeC courbe,string nom){ //tableu latex des courbes
         }
 
         // courbe actuelle
-        const courbeC& C =courbe;
+        const Courbe& C =courbe;
 
         fichier << "\\begin{table}[H]" << endl;
         fichier << "\\centering" << endl;
@@ -59,7 +59,7 @@ void exportLatexCourbe(courbeC courbe,string nom){ //tableu latex des courbes
     
 }
 
-void exportPointDominant(courbeC courbe, string nom, double dt)
+void exportPointDominant(Courbe courbe, string nom, double dt)
 {
 
     //////////////////////////

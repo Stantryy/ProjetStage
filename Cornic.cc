@@ -74,7 +74,7 @@ double kCosine(const vector<Complexe>& E, int i, int k)
 }
 
 // ── Algorithme principal de Cornic ───────────────────────────────
-void calculPointsDominantsCornic(courbeC& courbe, int k, double seuilCos,int indice,char *textePD){
+void calculPointsDominantsCornic(Courbe& courbe, int k, double seuilCos,int indice,char *textePD){
     courbe.pointsDominants.clear();
 
     const auto& E = courbe.echantillons;
@@ -183,7 +183,7 @@ void calculPointsDominantsCornic(courbeC& courbe, int k, double seuilCos,int ind
 }
 
 // ── Affichage OpenGL ─────────────────────────────────────────────
-void affichePointsDominants(courbeC& courbe)
+void affichePointsDominants(Courbe& courbe)
 {
     glColor3f(0.0f, 1.0f, 0.0f);  // vert
 

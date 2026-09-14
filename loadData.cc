@@ -74,8 +74,6 @@ vector<DataPD> loadData(const string& nomFichier, vector<PointMassique> *LstPoin
     }
 
     fichier.close();
-
-    courbeC courbeR;
     
     for(int i=0;i<donnees.size()-1;i++){
         LstPoint->clear();

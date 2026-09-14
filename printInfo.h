@@ -2,6 +2,7 @@
 #define PRINTINFO_H
 
 
+#include "Courbe.h"
 
 #include "structures.h"
 
@@ -13,6 +14,6 @@ void afficheValPoint(int courbeSelect, int pointSelect,vector<courbe> courbes);
 void afficheLstPcCourbes(vector<courbe> courbes);
 void printMode(bool changeMode,int modeselect);
 void printCalculCourbe();
-void debugCourbeComplexe(const courbeC& courbe,double u,const PointMassique& p);
+void debugCourbeComplexe(const Courbe& courbe,double u,const PointMassique& p);
 
 #endif

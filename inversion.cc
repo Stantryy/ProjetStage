@@ -1,5 +1,6 @@
 #include "inversion.h"
 #include "structures.h"
+#include "Courbe.h"
 
 
 Complexe xFonction(Complexe z) {
@@ -60,16 +61,15 @@ PointMassique inverserPoint(PointMassique P,Inversion inv){
     return PointMassique(Zj,varpi_j);
 }
 
-courbeC inverserCourbe(courbeC courbe, Inversion inv)
+Courbe inverserCourbe(const Courbe& courbe, Inversion inv)
 {
-    courbeC result;
+    Courbe result;
     result.couleur = courbe.couleur;
-    result.inv=courbe.inv;
+    result.inv = courbe.inv;
 
-    for (auto& P : courbe.points) {
+    for (const auto& P : courbe.points) {
         result.points.push_back(inverserPoint(P, inv));
     }
-    
 
     return result;
 }

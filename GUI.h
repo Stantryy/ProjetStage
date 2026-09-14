@@ -27,7 +27,7 @@ void drawGUI(
     int *anglex,
     int *angley,
     int *courbeSelec,
-    vector<courbeC> *courbesComplexe,
+    vector<Courbe> *courbesComplexe,
     int *nbCourbe,
     int *pointSelec,
     double *T,
@@ -35,7 +35,7 @@ void drawGUI(
     char *textePD
 );
 
-void cleanner(vector<courbeC> *courbesComplexe,int *nbCourbe);
+void cleanner(vector<Courbe> *courbesComplexe,int *nbCourbe);
 
 
 #endif

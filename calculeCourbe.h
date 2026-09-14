@@ -1,19 +1,20 @@
 #ifndef CALCULECOURBE_H
 #define CALCULECOURBE_H
 #include "structures.h"
+#include "Courbe.h"
 
 double changementPH(double u, PH hc);
 
-PointMassique bezierComplexe(double t, int indiceCourbe, courbeC courbes);
-PointMassique bezierComplexe(double t, courbeC courbeQ);
-courbeC calculerQ(courbeC P,PH hc);
+PointMassique bezierComplexe(double t, int indiceCourbe, Courbe courbes);
+PointMassique bezierComplexe(double t, Courbe courbeQ);
+Courbe calculerQ(Courbe P,PH hc);
 
-double calculerB_h1(courbeC P);
-double calculerA_h2(courbeC P);
-courbeC sousCourbeH1(courbeC P);
-courbeC sousCourbeH2(courbeC P);
+double calculerB_h1(Courbe P);
+double calculerA_h2(Courbe P);
+Courbe sousCourbeH1(Courbe P);
+Courbe sousCourbeH2(Courbe P);
 
-vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations);
+vector<Courbe> subdiviserCourbe(Courbe courbeInit, int nbIterations);
 
 vector<PointMassique> demiCercleDeg2(vector<PointMassique> LstPoint);
 #endif

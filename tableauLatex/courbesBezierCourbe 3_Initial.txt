@@ -5,8 +5,8 @@
 Point & $x$ & $y$ & $w_x$ & $w_y$ \\
 \hline
 $P_{0}$ & 0 & 0.1 & 1 & 0 \\
-$P_{1}$ & 0 & 0.1 & 1 & 0 \\
-$P_{2}$ & 0.176028 & 0.991953 & 1 & 0 \\
+$P_{1}$ & 0 & 0 & 0.1 & 0 \\
+$P_{2}$ & 0.1 & 0 & 1 & 0 \\
 \hline
 \end{tabular}
 \caption{Sous-courbe Courbe 3_Initial}

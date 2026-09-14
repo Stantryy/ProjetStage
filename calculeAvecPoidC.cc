@@ -3,7 +3,7 @@
 #include "printInfo.h"
 
 
-PointMassique bezierComplexeDeg1(double t, courbeC courbe)
+PointMassique bezierComplexeDeg1(double t, Courbe courbe)
 {
     auto& P = courbe.points;
 
@@ -51,7 +51,7 @@ PointMassique bezierComplexeDeg1(double t, courbeC courbe)
     return PointMassique(zt, Complexe(1,0));
 }
 
-PointMassique bezierComplexeDeg2(double t, courbeC courbe)
+PointMassique bezierComplexeDeg2(double t, Courbe courbe)
 {
     auto& P = courbe.points;
     vector<Complexe> z; 
@@ -97,7 +97,7 @@ PointMassique bezierComplexeDeg2(double t, courbeC courbe)
     Complexe zt = N.Division(D);
     return PointMassique(zt, Complexe(1,0));
 }
-void tracePoint(courbeC courbe,int indexC){
+void tracePoint(Courbe courbe,int indexC){
     
     glPointSize(6.0f);
     glBegin(GL_POINTS);
@@ -116,7 +116,7 @@ void tracePoint(courbeC courbe,int indexC){
     glEnd();
 }
 
-PointMassique bezierComplexeDeg(double t, courbeC courbe)
+PointMassique bezierComplexeDeg(double t, Courbe courbe)
 {
     
     if(courbe.points.size()==2){

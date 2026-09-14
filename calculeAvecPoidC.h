@@ -1,8 +1,10 @@
 #ifndef CALCULEAVECPOIDC_H
 #define CALCULEAVECPOIDC_H
-PointMassique bezierComplexeDeg1(double t, courbeC courbe);
-PointMassique bezierComplexeDeg2(double t, courbeC courbe);
-PointMassique bezierComplexeDeg(double t, courbeC courbe);
-void tracePoint(courbeC courbe,int indexC);
+#include "Courbe.h"
+
+PointMassique bezierComplexeDeg1(double t, Courbe courbe);
+PointMassique bezierComplexeDeg2(double t, Courbe courbe);
+PointMassique bezierComplexeDeg(double t, Courbe courbe);
+void tracePoint(Courbe courbe,int indexC);
 
 #endif

@@ -4,7 +4,7 @@
 #include "inversion.h"
 #include "Complexe.h"
 #include "PointMassique.h"
-
+#include "Couleur.h"
 #include <GL/glut.h>
 using namespace std;
 #include <vector>
@@ -26,6 +26,7 @@ extern bool AffichePointDominant;
 extern int pointSelec;
 extern int courbeSelec;
 extern int selectionAlgoPD;
+
 struct PC {
     double x;
     double y;
@@ -39,15 +40,6 @@ struct PH {
 
     PH(double a_, double b_, double c_, double d_)
         : a(a_), b(b_), c(c_), d(d_) {}
-};
-
-struct Couleur {
-    double r, g, b;
-
-    Couleur() : r(0), g(0), b(0) {}
-
-    Couleur(double r_, double g_, double b_)
-        : r(r_), g(g_), b(b_) {}
 };
 
 struct courbe {

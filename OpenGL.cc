@@ -22,6 +22,7 @@ using namespace std;
 
 ////////////////////////////
 #include "structures.h"
+#include "Courbe.h"
 
 #include "printInfo.h"
 #include "traceBiblio.h"
@@ -40,7 +41,7 @@ using namespace std;
 bool imguiReady = false;
 ////////////////////
 //complexe
-vector<courbeC> courbesComplexe; // contiens les courbes à tracer
+vector<Courbe> courbesComplexe; // contiens les courbes à tracer
 vector<PH> parametresHC; // contiens les courbes à tracer
 char textePD[256] = "";
 vector<double> pX  ;
@@ -274,7 +275,7 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 }
 
 void ajoutCourbe(){
-  courbeC cc;
+  Courbe cc;
     cc.couleur.r = 1.0;
     cc.couleur.g = 0.0;
     cc.couleur.b = 0.0;
@@ -347,7 +348,7 @@ void compileCourbe() {
       }
       else {
           if (casteljauLineaire) {
-              traceBezierHomogaphiqueNnLineaire(j,courbesComplexe[j], parametresHC[j]); // pour fix si plusieur PH sont appliquer à une même courbe ajouter liste ParametreHC dans CourbeC
+              traceBezierHomogaphiqueNnLineaire(j,courbesComplexe[j], parametresHC[j]); // pour fix si plusieur PH sont appliquer à une même courbe ajouter liste ParametreHC dans Courbe
           } else {
             cout<<"test"<<endl;
               traceBezierHomogaphiqueLineaire(j,courbesComplexe[j], nbIter);

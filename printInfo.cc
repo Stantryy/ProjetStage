@@ -172,11 +172,11 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //a
 
   void printCalculCourbe()
   {
-      vector<courbeC> courbesComplexe;
+      vector<Courbe> courbesComplexe;
       PH parametreHC;
   
       PointMassique P0, P1, P2;
-      courbeC cc;
+      Courbe cc;
   
       cout << "\n==================================================" << endl;
       cout << "        INITIALISATION DES POINTS MASSIQUES       " << endl;
@@ -473,14 +473,14 @@ void printselectionEtat(bool courbeChange,int courbeSelect,int pointSelect){ //a
       cout << "\nQ2 :" << endl;
       Q2.afficher();
   
-      courbeC result;
+      Courbe result;
       result.couleur = cc.couleur;
       result.points = {Q0, Q1, Q2};
   
       cout << "\nNouvelle courbe générée avec succès." << endl;
   }
 
-  void debugCourbeComplexe(const courbeC& courbe,double u,const PointMassique& p){
+  void debugCourbeComplexe(const Courbe& courbe,double u,const PointMassique& p){
     cout << endl;
     cout << "========== DEBUG =========="<< endl;
 

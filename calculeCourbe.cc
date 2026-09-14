@@ -4,7 +4,7 @@
 #include "exportData.h"
 
 
-PointMassique bezierComplexe(double t, int indiceCourbe, courbeC courbe){
+PointMassique bezierComplexe(double t, int indiceCourbe, Courbe courbe){
     vector<PointMassique> P = courbe.points;
     //de casteljau
     Complexe tC(t,0);
@@ -29,7 +29,7 @@ PointMassique bezierComplexe(double t, int indiceCourbe, courbeC courbe){
         );
 }
 
-PointMassique bezierComplexe(double t,courbeC courbeQ){
+PointMassique bezierComplexe(double t,Courbe courbeQ){
     vector<PointMassique> P = courbeQ.points;
     //de casteljau
     vector<PointMassique> PABC;
@@ -115,7 +115,7 @@ double changementPH(double u, PH hc){ // calcule du changement de paramètre hom
 
 }
 
-courbeC calculerQ(courbeC P, PH hc) {
+Courbe calculerQ(Courbe P, PH hc) {
     Complexe a = Complexe(hc.a,0.0), b = Complexe(hc.b,0.0),c = Complexe(hc.c,0.0),d = Complexe(hc.d,0.0);
 
     Complexe ca = c.Somme(a.Multiplication(Complexe(-1, 0)));  // c - a
@@ -144,7 +144,7 @@ courbeC calculerQ(courbeC P, PH hc) {
         .SommeMassique(P.points[1].MultiplicationMassique(deux.Multiplication(b).Multiplication(db)))
         .SommeMassique(P.points[2].MultiplicationMassique(b.Multiplication(b)));
 
-    courbeC result;
+    Courbe result;
     result.couleur = P.couleur;
     /*
     cout<<"Debut Q :"<<endl;
@@ -166,7 +166,7 @@ courbeC calculerQ(courbeC P, PH hc) {
 // avec a=0, d=2b
 // Corollaire 1 : h1(0)=0, h1(1)=1/2
 // ─────────────────────────────────────────────────────────────────
-double calculerB_h1(courbeC P)
+double calculerB_h1(Courbe P)
 {
     int degre = P.points.size() - 1;
 
@@ -203,7 +203,7 @@ double calculerB_h1(courbeC P)
 // avec b=d=1, c=2a
 // Corollaire 2 : h2(0)=1/2, h2(1)=1
 // ─────────────────────────────────────────────────────────────────
-double calculerA_h2(courbeC P) {
+double calculerA_h2(Courbe P) {
     // Symétrique de h1 → même calcul
     return calculerB_h1(P);
 }
@@ -211,7 +211,7 @@ double calculerA_h2(courbeC P) {
 // ─────────────────────────────────────────────────────────────────
 // première sous courbe
 // ─────────────────────────────────────────────────────────────────
-courbeC sousCourbeH1(courbeC P) {
+Courbe sousCourbeH1(Courbe P) {
     vector<PointMassique> LstPM;
     double b;
     if(P.points.size()-1==2){ //degree 2
@@ -342,7 +342,7 @@ courbeC sousCourbeH1(courbeC P) {
          << " c=" << ph.c
          << " d=" << ph.d << endl;
 
-    courbeC result;
+    Courbe result;
     result.couleur = P.couleur;
     for(int i=0;i<=P.points.size()-1;i++){
         result.points.push_back(LstPM[i]);
@@ -356,7 +356,7 @@ courbeC sousCourbeH1(courbeC P) {
 // Q1 = a  ⊙ (P1 ⊕ P2)
 // Q2 = P2
 // ─────────────────────────────────────────────────────────────────
-courbeC sousCourbeH2(courbeC P) {
+Courbe sousCourbeH2(Courbe P) {
     double a = calculerA_h2(P); //a = bh1
     Complexe aC(a, 0.0);
     Complexe ma(-a,0.0);
@@ -480,7 +480,7 @@ courbeC sousCourbeH2(courbeC P) {
          << " c=" << ph.c
          << " d=" << ph.d << endl;
 
-    courbeC result;
+    Courbe result;
     result.couleur = P.couleur;
     for(int i=0;i<=P.points.size()-1;i++){
         result.points.push_back(LstPM2[i]);
@@ -489,18 +489,18 @@ courbeC sousCourbeH2(courbeC P) {
 }
 
 // Subdivision itérative 
-vector<courbeC> subdiviserCourbe(courbeC courbeInit, int nbIterations) {
-    vector<courbeC> courbes = {courbeInit}; //charge la courbe mère
+vector<Courbe> subdiviserCourbe(Courbe courbeInit, int nbIterations) {
+    vector<Courbe> courbes = {courbeInit}; //charge la courbe mère
 int compt=0;
     for (int iter = 0; iter < nbIterations; iter++) {
-        vector<courbeC> nouvelles; //clear buffer courbe
+        vector<Courbe> nouvelles; //clear buffer courbe
         cout << "── Itération " << iter+1
              << " : " << courbes.size()
              << " courbe(s) → ";
 
         for (auto& c : courbes) { //itére sur la liste original ou sur les nouvelle si pas la première itération
-            courbeC Q = sousCourbeH1(c);  // [0 ; 1/2] //sous courbe 1
-            courbeC R = sousCourbeH2(c);  // [1/2 ; 1] //sous courbe 2
+            Courbe Q = sousCourbeH1(c);  // [0 ; 1/2] //sous courbe 1
+            Courbe R = sousCourbeH2(c);  // [1/2 ; 1] //sous courbe 2
 
             if(iter==nbIterations-1){
   
