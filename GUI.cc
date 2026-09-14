@@ -3,6 +3,36 @@
 #include "initialisationSample.h"
 
 #include "imgui/imgui.h"
+
+void updateCourbeGUI()
+{
+    if (courbesComplexe.empty())
+        return;
+
+    if (courbeSelec < 0 ||
+        courbeSelec >= (int)courbesComplexe.size())
+        return;
+
+    Courbe& courbe = courbesComplexe[courbeSelec];
+
+    LstPoint = courbe.points;
+    degre = (int)LstPoint.size() - 1;
+
+    pX.resize(degre + 1);
+    pY.resize(degre + 1);
+    pWX.resize(degre + 1);
+    pWY.resize(degre + 1);
+
+    for (int i = 0; i <= degre; i++)
+    {
+        pX[i]  = LstPoint[i].getCP().getX();
+        pY[i]  = LstPoint[i].getCP().getIY();
+        pWX[i] = LstPoint[i].getCW().getX();
+        pWY[i] = LstPoint[i].getCW().getIY();
+    }
+}
+
+
 void cleanner(vector<Courbe> *courbesComplexe,int *nbCourbe){
   if (courbesComplexe->size() > (size_t)*nbCourbe+1) {
     courbesComplexe->resize(*nbCourbe);
@@ -62,8 +92,7 @@ void drawGUI(
 
   if (ImGui::SliderInt("mode", mode, 0, 4))
   {
-      initParamH(*mode);
-
+    initParamH(*mode, (*courbesComplexe)[*numCourbe]);
       compileCourbe();
 
       std::cout << "Mode changé : "
@@ -73,12 +102,12 @@ void drawGUI(
 
   if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 17))
   {
-    cleanner(courbesComplexe,nbCourbe);
-    initCourbe(*numCourbe, LstPoint, PComplexe, degre, pX, pY, pWX, pWY);
-
-    //actualiseCourbe();
-    compileCourbe();
-    glutPostRedisplay();
+      cleanner(courbesComplexe, nbCourbe);
+  
+      initCourbe(*numCourbe, courbesComplexe);
+  
+      compileCourbe();
+      glutPostRedisplay();
   }
   if (ImGui::SliderInt("Nombre D'iteration", nbIter, 0, 4))
   {
@@ -205,7 +234,7 @@ void drawGUI(
     if(ImGui::Button("Reset LStCourbe")){
       *nbCourbe = 0;
       courbesComplexe->clear();
-      initCourbe(*numCourbe, LstPoint, PComplexe, degre, pX, pY, pWX, pWY);
+      initCourbe(*numCourbe, courbesComplexe);
       //ajoutCourbe();
       compileCourbe();
       glutPostRedisplay();
@@ -343,17 +372,15 @@ void drawGUI(
   }
 
   if(ImGui::Button("actualiser")){
-    initParamH(*mode);
-
+    initParamH(*mode, (*courbesComplexe)[*numCourbe]);
     actualiseCourbe();
     compileCourbe();
     glutPostRedisplay();
   }
 
   if(ImGui::Button("ajout")){
-    initParamH(*mode);
-    *nbCourbe += 1;
-    ajoutCourbe();
+    initParamH(*mode, (*courbesComplexe)[*numCourbe]);    *nbCourbe += 1;
+    ajouterCourbe(*LstPoint, *PComplexe, courbesComplexe);
     compileCourbe();
     glutPostRedisplay();
   }
@@ -378,7 +405,7 @@ else
     if (ImGui::Button("Lancer"))
     {
         std::cout << "Texte écrit : " << texte << std::endl;
-        loadData(texte,LstPoint);
+        loadData(texte,LstPoint, courbesComplexe);
         compileCourbe();
         glutPostRedisplay();
         // Ton traitement ici

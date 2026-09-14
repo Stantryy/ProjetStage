@@ -3,7 +3,8 @@
 #include "structures.h"
 #include "calculeCourbe.h"
 #include "Courbe.h"
+#include "inversion.h"
+void ajouterCourbe(std::vector<PointMassique>& LstPoint, bool PComplexe,std::vector<Courbe>* courbesComplexe);
 
-void initCourbe(int numCourbe,
-    vector<PointMassique> *LstPoint,bool *PComplexe,int *degre,vector<double> *pX,vector<double> *pY,vector<double> *pWX,vector<double> *pWY);
+void initCourbe(int numCourbe,std::vector<Courbe>* courbesComplexe);
 #endif

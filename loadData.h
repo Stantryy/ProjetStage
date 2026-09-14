@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 #include "structures.h"
+#include "Courbe.h"
+#include "initialisationSample.h"
 
 struct DataPD
 {
@@ -14,6 +16,6 @@ struct DataPD
     double vy;
 };
 
-std::vector<DataPD> loadData(const std::string& nomFichier,vector<PointMassique> *LstPoint);
+std::vector<DataPD> loadData(const std::string& nomFichier,vector<PointMassique> *LstPoint,vector<Courbe>* courbesComplexe);
 
 #endif

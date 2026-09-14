@@ -41,6 +41,7 @@ using namespace std;
 bool imguiReady = false;
 ////////////////////
 //complexe
+
 vector<Courbe> courbesComplexe; // contiens les courbes à tracer
 vector<PH> parametresHC; // contiens les courbes à tracer
 char textePD[256] = "";
@@ -58,7 +59,6 @@ int nbIter=0;
 int pointSelec=0;
 int courbeSelec=0;
 int selectionAlgoPD=0;
-Inversion inv;
 
 int nbCourbe=0;
 PH parametreHC;
@@ -151,68 +151,72 @@ int main(int argc,char **argv)
 }
 
 
-void initParamH(int mode){
-  double w1= LstPoint[1].getCW().getX();
-  double w2= LstPoint[2].getCW().getX();
+void initParamH(int mode, const Courbe& courbe)
+{
+    if (courbe.points.size() < 3)
+    {
+        cerr << "Erreur initParamH : la courbe contient seulement "
+             << courbe.points.size() << " points." << endl;
+        return;
+    }
 
-  parametresHC.clear();
-  if(mode==0){
+    double w1 = courbe.points[1].getCW().getX();
+    double w2 = courbe.points[2].getCW().getX();
 
-    parametreHC.a=(1-w1+sqrt(w1*w1-w2))/(1-2*w1+w2);
-    parametreHC.b=(1-w1-sqrt(w1*w1-w2))/(1-2*w1+w2);
-    parametreHC.c= 1.0;
-    parametreHC.d= 1.0;
+    parametresHC.clear();
 
-    parametresHC.push_back(parametreHC);
+    if(mode == 0)
+    {
+        parametreHC.a = (1-w1+sqrt(w1*w1-w2))/(1-2*w1+w2);
+        parametreHC.b = (1-w1-sqrt(w1*w1-w2))/(1-2*w1+w2);
+        parametreHC.c = 1.0;
+        parametreHC.d = 1.0;
 
-  }
-  else if(mode==1){
+        parametresHC.push_back(parametreHC);
+    }
+    else if(mode == 1)
+    {
+        parametreHC.a = 0.0;
+        parametreHC.b = 1.0/2.0;
+        parametreHC.c = 1.0;
+        parametreHC.d = 1.0;
 
-    parametreHC.a=0.0;
-    parametreHC.b=1.0/2.0;
-    parametreHC.c= 1.0;
-    parametreHC.d= 1.0;
-    parametresHC.push_back(parametreHC);
+        parametresHC.push_back(parametreHC);
+    }
+    else if(mode == 2)
+    {
+        parametreHC.a = 0.5;
+        parametreHC.b = 1.0;
+        parametreHC.c = 1.0;
+        parametreHC.d = 1.0;
 
+        parametresHC.push_back(parametreHC);
+    }
+    else if(mode == 3)
+    {
+        parametreHC.a = 0.0;
+        parametreHC.b = 1.0;
+        parametreHC.c = 1.0;
+        parametreHC.d = 1.0;
 
+        parametresHC.push_back(parametreHC);
+    }
+    else
+    {
+        parametreHC.a = 0.0;
+        parametreHC.b = 0.5;
+        parametreHC.c = 1.0;
+        parametreHC.d = 1.0;
 
-  }
-  else if(mode==2){
-    
-    parametreHC.a=0.5;
-    parametreHC.b=1.0;
-    parametreHC.c=1.0;
-    parametreHC.d=1.0;
-    parametresHC.push_back(parametreHC);
+        parametresHC.push_back(parametreHC);
 
-  }
-  else if(mode==3){
-    
-    parametreHC.a=0.0;
-    parametreHC.b=1.0;
-    parametreHC.c= 1.0;
-    parametreHC.d= 1.0;
-    parametresHC.push_back(parametreHC);
+        parametreHC.a = 1.0;
+        parametreHC.b = 1.0;
+        parametreHC.c = 2.0;
+        parametreHC.d = 1.0;
 
-  }
-  else{
-
-    parametreHC.a=0.0;
-    parametreHC.b=0.5;
-    parametreHC.c= 1.0;
-    parametreHC.d= 1.0;
-    parametresHC.push_back(parametreHC);
-
-
-    parametreHC.a=1.0;
-    parametreHC.b=1.0;
-    parametreHC.c=2.0;
-    parametreHC.d=1.0;
-    parametresHC.push_back(parametreHC);
-
-
-  }
-
+        parametresHC.push_back(parametreHC);
+    }
 }
 
 
@@ -274,27 +278,7 @@ void openGL(double x, double y, double r0,double g0, double b0, double size)
 	glEnd();	// fin de glBegin
 }
 
-void ajoutCourbe(){
-  Courbe cc;
-    cc.couleur.r = 1.0;
-    cc.couleur.g = 0.0;
-    cc.couleur.b = 0.0;
 
-  cc.isComplexe=PComplexe;
-
-
-  cc.inv=inv;
-  //cout<<"Point :"<<endl;
-
-  for(int i=0;i<LstPoint.size();i++){
-    LstPoint[i].afficher();
-    cc.points.push_back(LstPoint[i]);
-  }
-
-
-  courbesComplexe.push_back(cc);
-
-}
 
 void actualiseCourbe(){
   courbesComplexe[courbeSelec].points.clear();
@@ -307,13 +291,13 @@ void actualiseCourbe(){
 }
 
 
-void init(){ 
-  inv.zOmega = Complexe(0,0);
-  inv.k = 2.0;
-  initCourbe(0, &LstPoint, &PComplexe, &degre, &pX, &pY, &pWX, &pWY);
-  //ajoutCourbe();
-  initParamH(0);       
-}  
+void init()
+{
+    initCourbe(0, &courbesComplexe);
+
+    if (!courbesComplexe.empty())
+        initParamH(0, courbesComplexe[0]);
+}
 GLuint courbeList = 3;
 
 

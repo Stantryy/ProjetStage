@@ -3,7 +3,8 @@
 
 #include "structures.h"
 #include "loadData.h"
-
+#include "initialisationSample.h"
+void updateCourbeGUI();
 void drawGUI(
     int *mode,
     int *numCourbe,

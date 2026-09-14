@@ -6,7 +6,7 @@
 
 using namespace std;
 
-vector<DataPD> loadData(const string& nomFichier, vector<PointMassique> *LstPoint)
+vector<DataPD> loadData(const string& nomFichier, vector<PointMassique> *LstPoint,vector<Courbe>* courbesComplexe)
 {
     vector<DataPD> donnees;
     string cheminFichier = "stockPointDominant/" + nomFichier;
@@ -92,8 +92,8 @@ vector<DataPD> loadData(const string& nomFichier, vector<PointMassique> *LstPoin
         Complexe(donnees[i+1].x,donnees[i+1].y),
         Complexe(1.0, 0.0)
         ));
-        ajoutCourbe();
-
+        
+        ajouterCourbe(*LstPoint, true, courbesComplexe);
     }
     
 

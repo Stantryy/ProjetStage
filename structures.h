@@ -12,11 +12,9 @@ using namespace std;
 #include <math.h>
 
 
-void ajoutCourbe();
 void actualiseCourbe();
 void compileCourbe();
-void initParamH(int mode);
-
+void initParamH(int mode, const Courbe& courbe);
 extern double nbPoints;
 extern bool okTxt;
 extern bool tracePCQ;
@@ -26,6 +24,14 @@ extern bool AffichePointDominant;
 extern int pointSelec;
 extern int courbeSelec;
 extern int selectionAlgoPD;
+
+extern vector<Courbe> courbesComplexe;
+extern vector<PointMassique> LstPoint;
+extern int degre;
+extern vector<double> pX;
+extern vector<double> pY;
+extern vector<double> pWX;
+extern vector<double> pWY;
 
 struct PC {
     double x;
