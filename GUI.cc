@@ -88,17 +88,24 @@ void drawGUI(
             256
         );
 
-  ImGui::Text("Parametre HC");
+        ImGui::Text("Parametre HC");
 
-  if (ImGui::SliderInt("mode", mode, 0, 4))
-  {
-    initParamH(*mode, (*courbesComplexe)[*numCourbe]);
-      compileCourbe();
+        if (ImGui::SliderInt("mode", mode, 0, 4))
+        {
+            if (!courbesComplexe->empty() &&
+                *courbeSelec >= 0 &&
+                *courbeSelec < (int)courbesComplexe->size())
+            {
+                initParamH(*mode, (*courbesComplexe)[*courbeSelec]);
 
-      std::cout << "Mode changé : "
-                << *mode
-                << std::endl;
-  }
+                
+                compileCourbe();
+        
+                std::cout << "Mode changé : "
+                          << *mode
+                          << std::endl;
+            }
+        }
 
   if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 17))
   {

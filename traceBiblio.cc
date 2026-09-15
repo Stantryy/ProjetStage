@@ -110,8 +110,7 @@ void tracePointsC(Courbe& courbe, Couleur cool)
 
 void tracePointsControleComplexe(
     int indiceCourbe,
-    Courbe& courbe,
-    PH parametreHC
+    Courbe& courbe
 )
 {
     vector<PointMassique> PM =
@@ -148,7 +147,7 @@ void tracePointsControleComplexe(
     Courbe Q =
         calculerQ(
             courbe,
-            parametreHC
+            courbe.parametreHC
         );
 
     cout << "Point Q -:" << endl;
@@ -429,20 +428,6 @@ void afficheT(
 }
 
 
-void traceBezierHomogaphiqueNnLineaire(
-    int indice,
-    Courbe& courbe,
-    PH parametresHC
-)
-{
-    traceBezierComplexe(
-        indice,
-        courbe,
-        parametresHC
-    );
-}
-
-
 void traceBezierHomogaphiqueLineaire(
     int indice,
     Courbe& courbe,
@@ -456,11 +441,17 @@ void traceBezierHomogaphiqueLineaire(
     );
 }
 
+void traceBezierHomogaphiqueNnLineaire(int indice,Courbe& courbe){
+    traceBezierComplexe(
+        indice,
+        courbe
+    );
+}
+
 
 void traceBezierComplexe(
     int indiceCourbe,
-    Courbe& courbe,
-    PH parametreHC
+    Courbe& courbe
 )
 {
     if (tracerAvecPoint)
@@ -495,21 +486,32 @@ void traceBezierComplexe(
 
     for (int i = 0; i <= nbPoints; i++)
     {
-        double u =
-            i / nbPoints;
+        double u = i / nbPoints;
 
-        double t =
-            changementPH(
-                u,
-                parametreHC
-            );
+        double t = changementPH(
+            u,
+            courbe.parametreHC
+        );
 
-        PointMassique p =
-            bezierComplexe(
-                t,
-                indiceCourbe,
-                courbe
-            );
+        if (i == 25)
+{
+    std::cout
+        << "mode PH : "
+        << courbe.parametreHC.a << ", "
+        << courbe.parametreHC.b << ", "
+        << courbe.parametreHC.c << ", "
+        << courbe.parametreHC.d
+        << " | u = " << u
+        << " | t = " << t
+        << std::endl;
+}
+
+
+        PointMassique p = bezierComplexe(
+            t,
+            indiceCourbe,
+            courbe
+        );
 
         courbe.echantillons.push_back(
             p.getCP()
@@ -528,11 +530,9 @@ void traceBezierComplexe(
 
     tracePointsControleComplexe(
         indiceCourbe,
-        courbe,
-        parametreHC
+        courbe
     );
 }
-
 
 void traceBezierComplexe2(
     int indiceCourbe,

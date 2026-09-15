@@ -14,7 +14,7 @@ using namespace std;
 
 void actualiseCourbe();
 void compileCourbe();
-void initParamH(int mode, const Courbe& courbe);
+void initParamH(int mode, Courbe& courbe);
 extern double nbPoints;
 extern bool okTxt;
 extern bool tracePCQ;

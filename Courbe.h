@@ -2,7 +2,7 @@
 #define COURBE_H
 
 #include <vector>
-
+#include "structures.h"
 #include "PointMassique.h"
 #include "Complexe.h"
 #include "Couleur.h"
@@ -15,6 +15,8 @@ public:
     std::vector<PointMassique> points;
     std::vector<Complexe> echantillons;
     std::vector<int> pointsDominants;
+    
+    PH parametreHC;
 
     Couleur couleur;
     bool isComplexe;

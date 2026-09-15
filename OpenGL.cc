@@ -43,7 +43,6 @@ bool imguiReady = false;
 //complexe
 
 vector<Courbe> courbesComplexe; // contiens les courbes à tracer
-vector<PH> parametresHC; // contiens les courbes à tracer
 char textePD[256] = "";
 vector<double> pX  ;
 vector<double>  pY  ;
@@ -61,7 +60,6 @@ int courbeSelec=0;
 int selectionAlgoPD=0;
 
 int nbCourbe=0;
-PH parametreHC;
 vector<PointMassique> LstPoint;
 bool okTxt = false;
 int numCourbe=0;
@@ -151,37 +149,29 @@ int main(int argc,char **argv)
 }
 
 
-void initParamH(int mode, const Courbe& courbe)
+void initParamH(int mode, Courbe& courbe)
 {
     if (courbe.points.size() < 3)
-    {
-        cerr << "Erreur initParamH : la courbe contient seulement "
-             << courbe.points.size() << " points." << endl;
         return;
-    }
 
     double w1 = courbe.points[1].getCW().getX();
     double w2 = courbe.points[2].getCW().getX();
 
-    parametresHC.clear();
+    PH& parametreHC = courbe.parametreHC;
 
     if(mode == 0)
     {
-        parametreHC.a = (1-w1+sqrt(w1*w1-w2))/(1-2*w1+w2);
-        parametreHC.b = (1-w1-sqrt(w1*w1-w2))/(1-2*w1+w2);
-        parametreHC.c = 1.0;
-        parametreHC.d = 1.0;
-
-        parametresHC.push_back(parametreHC);
+      parametreHC.a = 0.0;
+      parametreHC.b = 1.0;
+      parametreHC.c = 1.0;
+      parametreHC.d = 1.0;
     }
     else if(mode == 1)
     {
         parametreHC.a = 0.0;
-        parametreHC.b = 1.0/2.0;
+        parametreHC.b = 0.5;
         parametreHC.c = 1.0;
         parametreHC.d = 1.0;
-
-        parametresHC.push_back(parametreHC);
     }
     else if(mode == 2)
     {
@@ -189,8 +179,6 @@ void initParamH(int mode, const Courbe& courbe)
         parametreHC.b = 1.0;
         parametreHC.c = 1.0;
         parametreHC.d = 1.0;
-
-        parametresHC.push_back(parametreHC);
     }
     else if(mode == 3)
     {
@@ -198,27 +186,32 @@ void initParamH(int mode, const Courbe& courbe)
         parametreHC.b = 1.0;
         parametreHC.c = 1.0;
         parametreHC.d = 1.0;
-
-        parametresHC.push_back(parametreHC);
     }
     else
     {
-        parametreHC.a = 0.0;
-        parametreHC.b = 0.5;
-        parametreHC.c = 1.0;
-        parametreHC.d = 1.0;
+      parametreHC.a =
+      (1-w1+sqrt(w1*w1-w2))
+      /
+      (1-2*w1+w2);
 
-        parametresHC.push_back(parametreHC);
+  parametreHC.b =
+      (1-w1-sqrt(w1*w1-w2))
+      /
+      (1-2*w1+w2);
 
-        parametreHC.a = 1.0;
-        parametreHC.b = 1.0;
-        parametreHC.c = 2.0;
-        parametreHC.d = 1.0;
-
-        parametresHC.push_back(parametreHC);
+  parametreHC.c = 1.0;
+  parametreHC.d = 1.0;
     }
-}
 
+    std::cout
+        << "PH mode " << mode
+        << " : "
+        << parametreHC.a << ", "
+        << parametreHC.b << ", "
+        << parametreHC.c << ", "
+        << parametreHC.d
+        << std::endl;
+}
 
 
 
@@ -328,11 +321,16 @@ void compileCourbe() {
 
 
       if (courbesComplexe[j].isComplexe && courbesComplexe[j].points.size()<4) {
+          if (casteljauLineaire) {
+            traceAvecPoidComplexe(courbesComplexe[j],j);
+          } else {
+          traceAvecPoidComplexe(courbesComplexe[j],j);
+        }
           traceAvecPoidComplexe(courbesComplexe[j],j);
       }
       else {
           if (casteljauLineaire) {
-              traceBezierHomogaphiqueNnLineaire(j,courbesComplexe[j], parametresHC[j]); // pour fix si plusieur PH sont appliquer à une même courbe ajouter liste ParametreHC dans Courbe
+              traceBezierHomogaphiqueNnLineaire(j,courbesComplexe[j]); // pour fix si plusieur PH sont appliquer à une même courbe ajouter liste ParametreHC dans Courbe
           } else {
             cout<<"test"<<endl;
               traceBezierHomogaphiqueLineaire(j,courbesComplexe[j], nbIter);
