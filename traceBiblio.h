@@ -15,5 +15,6 @@ void traceBezierHomogaphiqueNnLineaire(int indice,Courbe& courbe);
 void traceBezierHomogaphiqueLineaire(int indice,Courbe& courbe,int nbIter);
 void traceAvecPoidComplexe(Courbe& courbe,int indice);
 void traceCourbe(PointMassique p );
+void traceAvecPoidComplexePH(Courbe& courbe, int indice);
 
 #endif

@@ -322,11 +322,12 @@ void compileCourbe() {
 
       if (courbesComplexe[j].isComplexe && courbesComplexe[j].points.size()<4) {
           if (casteljauLineaire) {
+            traceAvecPoidComplexePH(courbesComplexe[j],j);        
+
+          }
+          else {
             traceAvecPoidComplexe(courbesComplexe[j],j);
-          } else {
-          traceAvecPoidComplexe(courbesComplexe[j],j);
-        }
-          traceAvecPoidComplexe(courbesComplexe[j],j);
+          }
       }
       else {
           if (casteljauLineaire) {

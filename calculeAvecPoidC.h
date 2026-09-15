@@ -2,6 +2,7 @@
 #define CALCULEAVECPOIDC_H
 #include "Courbe.h"
 
+PointMassique bezierComplexeAvecPH(double u, Courbe courbe);
 PointMassique bezierComplexeDeg1(double t, Courbe courbe);
 PointMassique bezierComplexeDeg2(double t, Courbe courbe);
 PointMassique bezierComplexeDeg(double t, Courbe courbe);

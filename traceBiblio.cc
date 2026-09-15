@@ -18,6 +18,49 @@ void traceCourbe(PointMassique p)
     }
 }
 
+void traceAvecPoidComplexePH(Courbe& courbe, int indice)
+{
+    tracePoint(courbe, indice);
+
+    if (tracerAvecPoint)
+    {
+        glPointSize(4);
+        glBegin(GL_POINTS);
+    }
+    else
+    {
+        glLineWidth(2.0);
+        glBegin(GL_LINE_STRIP);
+    }
+
+    if (courbeSelec == indice)
+    {
+        glColor3f(
+            courbe.couleur.r * 0.6,
+            courbe.couleur.g * 0.6,
+            courbe.couleur.b * 0.6
+        );
+    }
+    else
+    {
+        glColor3f(1.0, 0.0, 0.0);
+    }
+
+    courbe.echantillons.clear();
+
+    for (int k = 0; k <= nbPoints; k++){
+
+        double u = static_cast<double>(k) / nbPoints;
+        PointMassique p = bezierComplexeAvecPH(u, courbe);
+
+        courbe.echantillons.push_back(p.getCP());
+
+        traceCourbe(p);
+    }
+
+    glEnd();
+}
+
 
 void traceAvecPoidComplexe(Courbe& courbe, int indice)
 {

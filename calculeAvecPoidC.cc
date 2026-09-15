@@ -1,6 +1,8 @@
 #include "PointMassique.h"
 #include "structures.h"
 #include "printInfo.h"
+#include "calculeCourbe.h"
+
 
 
 PointMassique bezierComplexeDeg1(double t, Courbe courbe)
@@ -127,5 +129,12 @@ PointMassique bezierComplexeDeg(double t, Courbe courbe)
     }
 
 
+}
+
+PointMassique bezierComplexeAvecPH(double u, Courbe courbe)
+{
+    double t = changementPH(u, courbe.parametreHC);
+
+    return bezierComplexeDeg(t, courbe);
 }
 
