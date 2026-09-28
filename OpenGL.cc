@@ -63,9 +63,19 @@ int nbCourbe=0;
 vector<PointMassique> LstPoint;
 bool okTxt = false;
 int numCourbe=0;
-int degre=2;
-bool casteljauLineaire=false;
-bool tracerAvecPoint=false;
+int degre = 2;
+
+enum MethodeCalcul {
+    CASTELJAU,
+    BERNSTEIN,
+    CASTELJAU_PH,
+    BERNSTEIN_PH,
+    SUBDIVISION
+};
+
+int methodeCalcul = CASTELJAU;
+
+bool tracerAvecPoint = false;
 ///////////////////////////
 
 bool changeMode=false; //activation ou non de changement de paramètre homographique
@@ -290,11 +300,17 @@ void init()
 
     if (!courbesComplexe.empty())
         initParamH(0, courbesComplexe[0]);
+
+    compileCourbe();
 }
 GLuint courbeList = 3;
 
 
 void compileCourbe() {
+  if (courbesComplexe.empty()) return;
+  if (courbeSelec < 0 || courbeSelec >= (int)courbesComplexe.size())
+      courbeSelec = 0;
+  
     double xO=0.,yO=0.,xI=1.,yI=0.,xJ=0.,yJ=1.;
 
     glNewList(1, GL_COMPILE_AND_EXECUTE);
@@ -320,23 +336,61 @@ void compileCourbe() {
 
 
 
-      if (courbesComplexe[j].isComplexe && courbesComplexe[j].points.size()<4) {
-          if (casteljauLineaire) {
-            traceAvecPoidComplexePH(courbesComplexe[j],j);        
+      switch (methodeCalcul){
+        case CASTELJAU:
+          cout << " -> CASTELJAU" << endl;
+          traceAvecPoidComplexeCasteljau(
+              courbesComplexe[j],
+              j
+          );
 
-          }
-          else {
-            traceAvecPoidComplexe(courbesComplexe[j],j);
-          }
+          break;
+
+
+        case BERNSTEIN:
+          cout << " -> BERNSTEIN" << endl;
+            traceAvecPoidComplexeBernstein(
+                courbesComplexe[j],
+                j
+            );
+
+            break;
+
+
+        case CASTELJAU_PH:
+          cout << " -> CASTELJAU_PH" << endl;
+
+            traceAvecPoidComplexePH(
+                courbesComplexe[j],
+                j
+            );
+
+            break;
+
+
+        case BERNSTEIN_PH:
+          cout << " -> BERNSTEIN_PH" << endl;
+
+            traceAvecPoidComplexeBernsteinPH(
+                courbesComplexe[j],
+                j
+            );
+
+            break;
+
+
+        case SUBDIVISION:
+          cout << " -> SUBDIVISION" << endl;
+
+            traceBezierHomogaphiqueLineaire(
+                j,
+                courbesComplexe[j],
+                nbIter
+            );
+
+            break;
       }
-      else {
-          if (casteljauLineaire) {
-              traceBezierHomogaphiqueNnLineaire(j,courbesComplexe[j]); // pour fix si plusieur PH sont appliquer à une même courbe ajouter liste ParametreHC dans Courbe
-          } else {
-            cout<<"test"<<endl;
-              traceBezierHomogaphiqueLineaire(j,courbesComplexe[j], nbIter);
-          }
-      }
+
       Couleur cool;
       cool.r=1.0,
       cool.g=0.0;
@@ -391,7 +445,6 @@ void affichage(){
     glScalef(Scal,Scal,Scal);
 
     glTranslatef(-trX,trY,0.);
-    glCallList(0);
     glCallList(1);
     glCallList(2);
 
@@ -407,7 +460,7 @@ void affichage(){
 
     drawGUI(&mode, &numCourbe, &LstPoint, &PComplexe, &degre,
       &pX, &pY, &pWX, &pWY, &nbIter, &okTxt, &tracePCI,
-      &tracePCQ, &tracerAvecPoint, &casteljauLineaire,
+      &tracePCQ, &tracerAvecPoint, &methodeCalcul,
       &dist, &Scal, &trX, &trY, &anglex, &angley,
       &courbeSelec, &courbesComplexe, &nbCourbe, &pointSelec,&T,&selectionAlgoPD,textePD);
     ImGui::Render();

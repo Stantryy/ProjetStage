@@ -33,6 +33,7 @@ extern vector<double> pY;
 extern vector<double> pWX;
 extern vector<double> pWY;
 
+
 struct PC {
     double x;
     double y;

@@ -131,10 +131,45 @@ PointMassique bezierComplexeDeg(double t, Courbe courbe)
 
 }
 
+// Casteljau + PH : vrai Casteljau (gère les degrés 2, 3, 4)
 PointMassique bezierComplexeAvecPH(double u, Courbe courbe)
 {
     double t = changementPH(u, courbe.parametreHC);
-
-    return bezierComplexeDeg(t, courbe);
+    return bezierComplexe(t, courbe);
 }
 
+
+PointMassique bezierComplexeDegN(double t, const Courbe& courbe)
+{
+    const auto& P = courbe.points;
+    int n = (int)P.size() - 1;
+    double mt = 1.0 - t;
+
+    Complexe N(0.0, 0.0);
+    Complexe D(0.0, 0.0);
+
+    double binom = 1.0;
+    for (int i = 0; i <= n; i++)
+    {
+        if (i > 0)
+            binom = binom * (n - i + 1) / i;      // C(n,i)
+
+        Complexe b(binom * pow(t, i) * pow(mt, n - i), 0.0);
+
+        Complexe w = P[i].getCW();
+        Complexe W = w.isNull() ? Complexe(1.0, 0.0) : w;
+
+        D = D.Somme(w.Multiplication(b));
+        N = N.Somme(W.Multiplication(b).Multiplication(P[i].getCP()));
+    }
+
+    if (D.isNull())
+        return PointMassique(N, Complexe(0.0, 0.0));
+
+    return PointMassique(N.Division(D), Complexe(1.0, 0.0));
+}
+
+PointMassique bezierBernstein(double t, Courbe courbe)
+{
+    return bezierComplexeDegN(t, courbe);
+}

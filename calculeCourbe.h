@@ -17,4 +17,7 @@ Courbe sousCourbeH2(Courbe P);
 vector<Courbe> subdiviserCourbe(Courbe courbeInit, int nbIterations);
 
 vector<PointMassique> demiCercleDeg2(vector<PointMassique> LstPoint);
+
+PointMassique bezierBernstein(double t, Courbe courbe);
+
 #endif

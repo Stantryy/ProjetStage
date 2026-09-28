@@ -33,11 +33,9 @@ void updateCourbeGUI()
 }
 
 
-void cleanner(vector<Courbe> *courbesComplexe,int *nbCourbe){
-  if (courbesComplexe->size() > (size_t)*nbCourbe+1) {
+void cleanner(vector<Courbe> *courbesComplexe, int *nbCourbe){
+  if (courbesComplexe->size() > (size_t)*nbCourbe)
     courbesComplexe->resize(*nbCourbe);
-  }
-  compileCourbe();
 }
 int selectM=0;
 void drawGUI(
@@ -55,7 +53,7 @@ void drawGUI(
     bool *tracePCI,
     bool *tracePCQ,
     bool *tracerAvecPoint,
-    bool *casteljauLineaire,
+    int *methodeCalcul,
     double *dist,
     double *Scal,
     double *trX,
@@ -75,7 +73,7 @@ void drawGUI(
 
   ImGui::Begin("Controle Courbe");
   ImGui::SetWindowFontScale(1.3f); // 1.0 = normal
-  if (ImGui::SliderInt("CB/PD", &selectM, 0, 1))
+  if (ImGui::SliderInt("ExportVisu/import", &selectM, 0, 1))
   {
 
   }
@@ -107,14 +105,14 @@ void drawGUI(
             }
         }
 
-  if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 17))
-  {
-      cleanner(courbesComplexe, nbCourbe);
-  
-      initCourbe(*numCourbe, courbesComplexe);
-  
-      compileCourbe();
-      glutPostRedisplay();
+if (ImGui::SliderInt("SelectionCourbe", numCourbe, 0, 17))
+     {
+     cleanner(courbesComplexe, nbCourbe);
+     initCourbe(*numCourbe, courbesComplexe);    
+     *courbeSelec = 0;
+     updateCourbeGUI();      // recharge LstPoint, pX, pY, pWX, pWY
+     compileCourbe();
+     glutPostRedisplay();
   }
   if (ImGui::SliderInt("Nombre D'iteration", nbIter, 0, 4))
   {
@@ -156,10 +154,22 @@ void drawGUI(
     compileCourbe();
   }
 
-  if(ImGui::Button("Linéaire")){
-    *casteljauLineaire = !(*casteljauLineaire);
-    compileCourbe();
-  }
+  const char* methodes[] = {
+    "De Casteljau",
+    "Bernstein",
+    "De Casteljau + PH",
+    "Bernstein + PH",
+    "Subdivision"
+};
+
+if (ImGui::Combo(
+  "Methode de calcul",
+  methodeCalcul,
+  methodes,
+  IM_ARRAYSIZE(methodes)))
+{
+  compileCourbe();
+}
 
   if(ImGui::CollapsingHeader("Vue")){
 
@@ -378,7 +388,7 @@ void drawGUI(
       }
   }
 
-  if(ImGui::Button("actualiser")){
+  if(ImGui::Button("actualiser") && !courbesComplexe->empty()){
     initParamH(*mode, (*courbesComplexe)[*numCourbe]);
     actualiseCourbe();
     compileCourbe();

@@ -574,3 +574,7 @@ vector<PointMassique> demiCercleDeg2(vector<PointMassique> LstPoint){
 }
 
 
+
+
+
+

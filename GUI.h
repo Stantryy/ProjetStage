@@ -20,7 +20,7 @@ void drawGUI(
     bool *tracePCI,
     bool *tracePCQ,
     bool *tracerAvecPoint,
-    bool *casteljauLineaire,
+    int *methodeCalcul,
     double *dist,
     double *Scal,
     double *trX,
